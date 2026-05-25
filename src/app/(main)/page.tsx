@@ -1,7 +1,7 @@
 export default function Page() {
   return (
     <div>
-      <h1>Home Page</h1>
+      <h1>พัฒนาทักษะการสัมภาษณ์งานด้วย AI</h1>
     </div>
   )
 }
