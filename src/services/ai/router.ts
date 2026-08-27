@@ -1,13 +1,13 @@
 import { generateText } from 'ai';
 import { hrSystemPrompt } from './prompts/interview';
 import { geminiModel } from './providers/gemini';
-import { groqModel } from './providers/groq';
-import { openRouterModel } from './providers/openRouter';
+import { compoundModel, gptOssModel, qwenModel } from './providers/groq';
 
 const aiProviders = [
-  { name: 'Gemini 3.1 Flash-Lite (Primary)', model: geminiModel },
-  { name: 'Groq Llama-3 70B (Fallback 1)', model: groqModel },
-  { name: 'OpenRouter GPT-OSS 120B (Fallback 2)', model: openRouterModel }
+    { name: 'Gemini 3.5 Flash-Lite (Primary)', model: geminiModel },
+    { name: 'Groq Qwen 3.8 27B (Fallback 1)', model: qwenModel },
+    { name: 'Groq GPT-OSS 120B (Fallback 2)', model: gptOssModel },
+    { name: 'Groq Compound (Fallback 3)', model: compoundModel },
 ];
 
 export async function getHRResponse(
@@ -31,11 +31,13 @@ export async function getHRResponse(
         system: hrSystemPrompt(jobTitle, userSkills), 
         prompt: finalPrompt,
       });
+      // Remove <think>...</think> reasoning blocks from models like Qwen
+      const cleanText = text.replace(/<think>[\s\S]*?<\/think>\n*/g, '').trim();
 
       console.log(`[AI Router] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
       
       try {
-        const parsedObject = JSON.parse(text);
+        const parsedObject = JSON.parse(cleanText);
         return parsedObject; 
       } catch (parseError) {
         console.warn(`[AI Router] ⚠️ Parse JSON พัง! ข้ามไปค่ายถัดไป...`);
