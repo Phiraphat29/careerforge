@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -10,54 +13,85 @@ import {
 } from 'lucide-react';
 
 export default function Page() {
+  const [bentoInView, setBentoInView] = useState(false);
+  const bentoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setBentoInView(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    if (bentoRef.current) {
+      observer.observe(bentoRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex flex-col overflow-x-hidden">
       {/* Hero Section */}
-      <section className="w-full bg-slate-50/50 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-100">
+      <section className="relative w-full bg-slate-50/50 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-100 overflow-hidden">
+        {/* Subtle Ambient Decorative Glows */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl -z-10 animate-glow" />
+        <div className="pointer-events-none absolute top-1/2 -right-24 w-96 h-96 bg-indigo-200/25 rounded-full blur-3xl -z-10 animate-glow delay-500" />
+
         <div className="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Column */}
           <div className="flex flex-col items-start">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <div className="animate-fade-in-up inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-6 shadow-xs hover:bg-blue-100/60 transition-colors">
+              <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
               <span>เตรียมสัมภาษณ์งานยุคใหม่ด้วย AI</span>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+            <h1 className="animate-fade-in-up delay-150 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
               <span className="inline-block">พิชิตทุกการสัมภาษณ์งาน</span> <br />
-              <span className="inline-block">อย่างมั่นใจด้วยพลัง AI</span>
+              <span className="inline-block bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                อย่างมั่นใจด้วยพลัง AI
+              </span>
             </h1>
 
             {/* Description */}
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-lg mb-8">
+            <p className="animate-fade-in-up delay-250 text-slate-600 text-base sm:text-lg leading-relaxed max-w-lg mb-8">
               ระบบจำลองการสัมภาษณ์งานอัจฉริยะที่ออกแบบคำถามเฉพาะทางตามสายงานและระดับประสบการณ์ 
               พร้อมประเมินทักษะการสื่อสาร ความตรงประเด็น และไหวพริบอย่างเป็นกลาง
             </p>
 
             {/* CTA Button */}
-            <Link
-              href="/sign-in"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-linear-to-r from-blue-700 via-blue-600 to-blue-500 hover:opacity-90 text-white font-medium text-base transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-            >
-              <span>เริ่มต้นใช้งาน</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="animate-fade-in-up delay-300">
+              <Link
+                href="/sign-in"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-linear-to-r from-blue-700 via-blue-600 to-blue-500 hover:opacity-95 text-white font-medium text-base transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              >
+                <span>เริ่มต้นใช้งาน</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
 
           {/* Right Column / Hero Media Card */}
-          <div className="relative flex justify-center md:justify-end w-full">
+          <div className="relative flex justify-center md:justify-end w-full animate-fade-in-scale delay-200">
             {/* Background Offset Card Accent */}
             <div className="relative w-full max-w-125">
-              <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-full h-full bg-slate-200/50 rounded-[2rem] -z-10" />
+              <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-full h-full bg-slate-200/60 rounded-[2rem] -z-10" />
 
               {/* Main Card Container */}
-              <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden relative">
+              <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden relative group transition-all duration-500 hover:shadow-2xl">
                 {/* Window top bar */}
                 <div className="h-8 bg-slate-50/90 border-b border-slate-100 flex items-center px-4 gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-rose-300/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-300/80" />
                 </div>
 
                 {/* Candidate Interview Image */}
@@ -68,11 +102,11 @@ export default function Page() {
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 500px"
-                    className="object-cover object-center"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-103"
                   />
 
                   {/* Floating AI Feedback Badge */}
-                  <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white/95 backdrop-blur-md rounded-xl p-3.5 shadow-lg border border-slate-100/90 max-w-65 z-10">
+                  <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white/95 backdrop-blur-md rounded-xl p-3.5 shadow-xl border border-slate-100/90 max-w-65 z-10 animate-fade-in-up delay-500 animate-float transition-shadow hover:shadow-2xl">
                     <div className="flex items-center gap-1.5 mb-1.5">
                       <BarChart2 className="w-3.5 h-3.5 text-blue-600" />
                       <span className="text-xs font-bold text-slate-800">
@@ -81,7 +115,7 @@ export default function Page() {
                     </div>
                     {/* Tiny Progress Bar */}
                     <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden mb-2">
-                      <div className="h-full bg-blue-600 rounded-full w-3/4" />
+                      <div className="h-full bg-blue-600 rounded-full animate-progress-75" />
                     </div>
                     <p className="text-[11px] leading-snug text-slate-600 font-normal">
                       &ldquo;โครงสร้างคำตอบชัดเจนและตรงประเด็น แนะนำให้เสริมข้อมูลเชิงตัวเลขเพิ่มเติม&rdquo;
@@ -95,10 +129,16 @@ export default function Page() {
       </section>
 
       {/* Tools for Career Advancement Section */}
-      <section className="w-full py-16 lg:py-24 bg-white">
+      <section className="w-full py-16 lg:py-24 bg-white" ref={bentoRef}>
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          {/* Section Header with scroll trigger */}
+          <div
+            className={`text-center max-w-2xl mx-auto mb-14 sm:mb-16 transition-all duration-700 ${
+              bentoInView
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
+          >
             <h2 className="text-2xl sm:text-3xl lg:text-[2rem] font-bold text-slate-900 tracking-tight mb-3">
               เครื่องมือยกระดับสู่ความสำเร็จในอาชีพ
             </h2>
@@ -108,15 +148,21 @@ export default function Page() {
             </p>
           </div>
 
-          {/* Bento Grid */}
+          {/* Bento Grid with staggered reveal on scroll */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Card 1: AI Mock Interviews */}
-            <div className="md:col-span-7 bg-[#ffffff] border border-[#E0EBF7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div
+              className={`md:col-span-7 bg-[#ffffff] border border-[#E0EBF7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs transition-all duration-700 hover:-translate-y-1 hover:shadow-lg ${
+                bentoInView
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-10'
+              }`}
+            >
               <div className="flex items-start justify-between">
-                <div className="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center shadow-xs border border-slate-100">
+                <div className="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center shadow-xs border border-slate-100 transition-transform duration-300 hover:scale-110">
                   <UserCheck className="w-5 h-5 text-blue-600" />
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-white text-blue-600 text-[10px] font-bold tracking-wider uppercase shadow-xs border border-blue-100">
+                <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold tracking-wider uppercase border border-blue-100">
                   วิเคราะห์ผลแบบเรียลไทม์
                 </span>
               </div>
@@ -131,8 +177,15 @@ export default function Page() {
             </div>
 
             {/* Card 2: Resume Builder */}
-            <div className="md:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-              <div className="w-10 h-10 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center border border-slate-100">
+            <div
+              style={{ transitionDelay: bentoInView ? '150ms' : '0ms' }}
+              className={`md:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs transition-all duration-700 hover:-translate-y-1 hover:shadow-lg ${
+                bentoInView
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-10'
+              }`}
+            >
+              <div className="w-10 h-10 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center border border-slate-100 transition-transform duration-300 hover:scale-110">
                 <FileText className="w-5 h-5 text-slate-600" />
               </div>
               <div className="mt-8">
@@ -146,8 +199,15 @@ export default function Page() {
             </div>
 
             {/* Card 3: Behavioral Coaching */}
-            <div className="md:col-span-4 bg-white border border-slate-200/80 rounded-2xl p-8 flex flex-col items-center justify-center text-center">
-              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <div
+              style={{ transitionDelay: bentoInView ? '300ms' : '0ms' }}
+              className={`md:col-span-4 bg-white border border-slate-200/80 rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-xs transition-all duration-700 hover:-translate-y-1 hover:shadow-lg ${
+                bentoInView
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-10'
+              }`}
+            >
+              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4 transition-transform duration-300 hover:scale-110">
                 <Target className="w-6 h-6 text-blue-600" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">
@@ -159,7 +219,14 @@ export default function Page() {
             </div>
 
             {/* Card 4: Detailed Skill Gap Analysis */}
-            <div className="md:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div
+              style={{ transitionDelay: bentoInView ? '450ms' : '0ms' }}
+              className={`md:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xs transition-all duration-700 hover:-translate-y-1 hover:shadow-lg ${
+                bentoInView
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-10'
+              }`}
+            >
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-slate-900 mb-2">
                   เจาะลึกและวิเคราะห์ช่องว่างทักษะ
@@ -169,7 +236,7 @@ export default function Page() {
                 </p>
               </div>
 
-              {/* Progress Bars */}
+              {/* Progress Bars with animated fill */}
               <div className="w-full md:w-5/12 flex flex-col gap-4">
                 {/* Metric 1 */}
                 <div>
@@ -178,7 +245,11 @@ export default function Page() {
                     <span className="text-blue-600 font-bold">92%</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-600 rounded-full w-[92%]" />
+                    <div
+                      className={`h-full bg-blue-600 rounded-full ${
+                        bentoInView ? 'animate-progress-92' : 'w-0'
+                      }`}
+                    />
                   </div>
                 </div>
 
@@ -189,7 +260,11 @@ export default function Page() {
                     <span className="text-blue-600 font-bold">78%</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-600 rounded-full w-[78%]" />
+                    <div
+                      className={`h-full bg-blue-600 rounded-full ${
+                        bentoInView ? 'animate-progress-78' : 'w-0'
+                      }`}
+                    />
                   </div>
                 </div>
               </div>
