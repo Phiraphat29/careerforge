@@ -71,11 +71,11 @@ export default function OnboardClient({ initialEmail }: { user: User, initialEma
             {/* Button */}
             <div className="flex justify-between pt-4">
               {step > 1 ? (
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={prevStep}>ย้อนกลับ</Button>
+                <Button type="button" className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={prevStep}>ย้อนกลับ</Button>
               ) : <div/>}
 
               {step < 3 ? (
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={nextStep}>ถัดไป</Button>
+                <Button type="button" className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={nextStep}>ถัดไป</Button>
               ) : (
                 <Button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300">Save & Generate Resume</Button>
               )}

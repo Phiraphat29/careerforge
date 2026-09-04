@@ -1,10 +1,17 @@
-// src/app/onboarding/actions.ts (เวอร์ชันเติมสเปก AI Summary Generator)
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
-import { generateText } from "ai"; // หรือตัวเรียกใช้ Gemini Core SDK ของเรา
-import { geminiModel } from "@/services/ai/providers/gemini"; // โมเดลหลักของเรา
+import { generateText } from "ai"; 
+import { geminiModel } from "@/services/ai/providers/gemini"; 
+import { compoundModel, gptOssModel, qwenModel } from "@/services/ai/providers/groq";
+
+const aiProviders = [
+    { name: 'Gemini 3.1 Flash-Lite (Primary)', model: geminiModel },
+    { name: 'Groq Qwen 3.8 27B (Fallback 1)', model: qwenModel },
+    { name: 'Groq GPT-OSS 120B (Fallback 2)', model: gptOssModel },
+    { name: 'Groq Compound (Fallback 3)', model: compoundModel },
+];
 
 export async function saveOnboardingData(formData: { education: string; skills: string; summary: string }) {
   const supabase = await createClient();
@@ -12,20 +19,19 @@ export async function saveOnboardingData(formData: { education: string; skills: 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Unauthorized");
 
-  // 1. จัดระเบียบสกิลเป็น Array
+
   const skillsArray = formData.skills
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s !== "");
 
-  // 3. ยิงเข้า Database ตัวแปรเดียวจบ!
   const { error: dbError } = await supabase
     .from("resumes")
     .insert({
       user_id: user.id,
       education: formData.education,
       skills: skillsArray,
-      summary: formData.summary, // ใช้คำโปรยที่ส่งมาจากฟอร์ม
+      summary: formData.summary, 
     });
 
   if (dbError) throw new Error(dbError.message);
@@ -40,23 +46,43 @@ export async function generateAISummary(education: string, skills: string) {
     .map((s) => s.trim())
     .filter((s) => s !== "");
 
-  try {
-    const { text } = await generateText({
-      model: geminiModel,
-      prompt: `คุณคือผู้เชี่ยวชาญด้านการเขียนเรซูเม่ระดับโลก จงเขียน "Professional Summary" สั้นๆ ความยาว 3-4 บรรทัด เป็นภาษาอังกฤษ เพื่อดึงดูด HR โดยวิเคราะห์และอ้างอิงจากข้อมูลต่อไปนี้:
+  const promptText = `คุณคือผู้เชี่ยวชาญด้านการเขียนเรซูเม่ระดับโลก จงเขียน "Professional Summary" สั้นๆ ความยาว 3-4 บรรทัด เป็นภาษาอังกฤษ เพื่อดึงดูด HR โดยวิเคราะห์และอ้างอิงจากข้อมูลต่อไปนี้:
       - ประวัติการศึกษา: ${education}
       - ทักษะสำคัญ: ${skillsArray.join(", ")}
       
       กฎเหล็ก:
       - ตอบเฉพาะตัวเนื้อความคำโปรยเท่านั้น ไม่ต้องเกริ่นนำหรือใส่เครื่องหมายคำพูดคู่
-      - ใช้ภาษาเขียนที่สุภาพ เป็นมืออาชีพ (Professional Tone) น่าดึงดูด`,
-    });
-    return { summary: text.trim(), error: null };
-  } catch (err) {
-    console.error("AI Summary generation failed, using fallback:", err);
-    return { 
-      summary: `A motivated candidate with background in ${education} and skills in ${skillsArray.slice(0, 3).join(", ")}.`, 
-      error: null 
-    };
+      - ใช้ภาษาเขียนที่สุภาพ เป็นมืออาชีพ (Professional Tone) น่าดึงดูด`;
+
+  for (const provider of aiProviders) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(new Error("Timeout")), 8000);
+
+    try {
+      console.log(`[AI Summary] 🚀 กำลังเรียกใช้งาน: ${provider.name}...`);
+      
+      const { text } = await generateText({
+        model: provider.model,
+        prompt: promptText,
+        abortSignal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      // Remove <think>...</think> reasoning blocks from models like Qwen
+      const cleanText = text.replace(/<think>[\s\S]*?<\/think>\n*/g, '').trim();
+
+      console.log(`[AI Summary] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
+      return { summary: cleanText, error: null };
+    } catch (err) {
+      clearTimeout(timeoutId);
+      console.warn(`[AI Summary] ⚠️ ${provider.name} ขัดข้องหรือ Timeout! กำลังสับสวิตช์...`);
+    }
   }
+
+  console.error("[AI Summary] ❌ AI ทุกค่ายขัดข้อง ใช้ Fallback Mock Response");
+  return { 
+    summary: `A motivated candidate with background in ${education} and skills in ${skillsArray.slice(0, 3).join(", ")}.`, 
+    error: null 
+  };
 }
