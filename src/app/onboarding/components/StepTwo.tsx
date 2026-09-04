@@ -8,9 +8,9 @@ export default function StepTwo() {
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col gap-2">
-        <Label>ประวัติการศึกษา</Label>
+        <Label>ประวัติการศึกษา <span className="text-red-500">*</span></Label>
         <TextArea 
-          placeholder="เช่น ปริญญาตรี วิศวกรรมคอมพิวเตอร์ มหาวิทยาลัย..." 
+          placeholder="เช่น Southease Asia University, Bachelor of Technology in Digital Technology and Innovation" 
           {...register("education")} 
           color={errors.education ? "danger" : "default"}
           className='border border-gray-500'

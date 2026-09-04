@@ -13,7 +13,7 @@ const aiProviders = [
     { name: 'Groq Compound (Fallback 3)', model: compoundModel },
 ];
 
-export async function saveOnboardingData(formData: { education: string; skills: string; summary: string }) {
+export async function saveOnboardingData(formData: { phone: string; github_url: string; linkedin_url: string; portfolio_url: string; education: string; skills: string; project: string; summary: string; }) {
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();
@@ -29,8 +29,13 @@ export async function saveOnboardingData(formData: { education: string; skills: 
     .from("resumes")
     .insert({
       user_id: user.id,
+      phone: formData.phone,
+      github_url: formData.github_url,
+      linkedin_url: formData.linkedin_url,
+      portfolio_url: formData.portfolio_url,
       education: formData.education,
       skills: skillsArray,
+      project: formData.project,
       summary: formData.summary, 
     });
 
@@ -40,7 +45,7 @@ export async function saveOnboardingData(formData: { education: string; skills: 
   return { success: true };
 }
 
-export async function generateAISummary(education: string, skills: string) {
+export async function generateAISummary(education: string, skills: string, experience: string) {
   const skillsArray = skills
     .split(",")
     .map((s) => s.trim())
@@ -49,6 +54,7 @@ export async function generateAISummary(education: string, skills: string) {
   const promptText = `คุณคือผู้เชี่ยวชาญด้านการเขียนเรซูเม่ระดับโลก จงเขียน "Professional Summary" สั้นๆ ความยาว 3-4 บรรทัด เป็นภาษาอังกฤษ เพื่อดึงดูด HR โดยวิเคราะห์และอ้างอิงจากข้อมูลต่อไปนี้:
       - ประวัติการศึกษา: ${education}
       - ทักษะสำคัญ: ${skillsArray.join(", ")}
+      - ประสบการณ์: ${experience}
       
       กฎเหล็ก:
       - ตอบเฉพาะตัวเนื้อความคำโปรยเท่านั้น ไม่ต้องเกริ่นนำหรือใส่เครื่องหมายคำพูดคู่

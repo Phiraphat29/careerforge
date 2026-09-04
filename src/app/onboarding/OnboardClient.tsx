@@ -39,8 +39,13 @@ export default function OnboardClient({ initialEmail }: { user: User, initialEma
   const onSubmit = async (data: OnboardingFormData) => {
      try {
     const result = await saveOnboardingData({
+      phone: data.phone,
+      github_url: data.github_url ?? "",
+      linkedin_url: data.linkedin_url ?? "",
+      portfolio_url: data.portfolio_url ?? "",
       education: data.education,
       skills: data.skills,
+      project: data.project ?? "",
       summary: data.summary,
     });
     
@@ -67,9 +72,10 @@ export default function OnboardClient({ initialEmail }: { user: User, initialEma
             {step === 1 && <StepOne />}
             {step === 2 && <StepTwo />}
             {step === 3 && <StepThree />}
+            <p className="text-sm text-gray-500">กรุณากรอกข้อมูลเป็นภาษาอังกฤษ</p>
 
             {/* Button */}
-            <div className="flex justify-between pt-4">
+            <div className="flex justify-between">
               {step > 1 ? (
                 <Button type="button" className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={prevStep}>ย้อนกลับ</Button>
               ) : <div/>}

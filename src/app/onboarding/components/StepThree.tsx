@@ -11,6 +11,7 @@ export default function StepThree() {
   const handleGenerateAI = async () => {
     const education = getValues("education");
     const skills = getValues("skills");
+    const experience = getValues("experience");
     
     if (!education || !skills) {
       alert("กรุณากรอกประวัติการศึกษา (ใน Step 2) และทักษะให้ครบถ้วนก่อนให้ AI ช่วยเขียน");
@@ -19,7 +20,7 @@ export default function StepThree() {
 
     setIsGenerating(true);
     try {
-      const res = await generateAISummary(education, skills);
+      const res = await generateAISummary(education, skills, experience);
       if (res.summary) {
         setValue("summary", res.summary, { shouldValidate: true });
       } else if (res.error) {
@@ -35,7 +36,7 @@ export default function StepThree() {
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col gap-2">
-        <Label>ทักษะของคุณ</Label>
+        <Label>ทักษะของคุณ <span className="text-red-500">*</span></Label>
         <TextArea 
           placeholder="เช่น React, Next.js, Node.js (พิมพ์คั่นด้วยคอมม่า)" 
           {...register("skills")} 
@@ -44,8 +45,19 @@ export default function StepThree() {
         />
         {errors.skills && <p className="text-red-500 text-sm mt-1">{errors.skills.message as string}</p>}
 
+        <div className="flex flex-col gap-2">
+        <Label>โปรเจคต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน <span className="text-gray-500">(ไม่บังคับ แต่แนะนำ)</span></Label>
+        <TextArea
+          placeholder="เล่าถึงผลงานที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน เช่น พัฒนาเว็บแอป CareerForge โดยใช้ Next.js และ Supabase เพื่อนำ AI มาประยุกต์ใช้ในการจำลองการสัมภาษณ์งาน"
+          {...register("project")}
+          color={errors.project ? "danger" : "default"}
+          className='border border-gray-500 min-h-25'
+        />
+        <span className="text-gray-500 text-sm mt-1">*ฟีลด์นี้สามารถกรอกเป็นภาษาไทยได้เลย</span>
+        </div>
+
         <div className="flex justify-between items-center mt-4">
-          <Label>คำโปรยแนะนำตัว</Label>
+          <Label>คำโปรยแนะนำตัว <span className="text-red-500">*</span></Label>
           <Button 
             type="button"
             size="sm" 
