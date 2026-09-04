@@ -49,10 +49,11 @@ export default function StepThree() {
         <Label>โปรเจคต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน <span className="text-gray-500">(ไม่บังคับ แต่แนะนำ)</span></Label>
         <TextArea
           placeholder="เล่าถึงผลงานที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน เช่น พัฒนาเว็บแอป CareerForge โดยใช้ Next.js และ Supabase เพื่อนำ AI มาประยุกต์ใช้ในการจำลองการสัมภาษณ์งาน"
-          {...register("project")}
-          color={errors.project ? "danger" : "default"}
+          {...register("projects")}
+          color={errors.projects ? "danger" : "default"}
           className='border border-gray-500 min-h-25'
         />
+        {errors.projects && <p className="text-red-500 text-sm mt-1">{errors.projects.message as string}</p>}
         <span className="text-gray-500 text-sm mt-1">*ฟีลด์นี้สามารถกรอกเป็นภาษาไทยได้เลย</span>
         </div>
 

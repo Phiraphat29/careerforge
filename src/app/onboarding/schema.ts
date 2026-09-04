@@ -6,7 +6,7 @@ export const onboardingSchema = z.object({
   phone: z.string().min(10, "กรุณากรอกเบอร์โทรศัพท์"),
   education: z.string().min(5, "กรุณากรอกประวัติการศึกษาคร่าวๆ"),
   skills: z.string().min(2, "กรุณากรอกทักษะของคุณ (คั่นด้วยคอมม่า)"),
-  project: z.string().min(5, "กรุณากรอกโปรเจคต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน"),
+  projects: z.string().min(5, "กรุณากรอกโปรเจคต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน"),
   summary: z.string().min(5, "กรุณากรอกคำโปรยแนะนำตัว"),
 
    github_url: z

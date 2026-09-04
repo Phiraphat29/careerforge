@@ -10,9 +10,8 @@ import StepOne from "./components/StepOne";
 import StepTwo from "./components/StepTwo";
 import StepThree from "./components/StepThree";
 import { saveOnboardingData } from "./action";
-import { User } from "@supabase/supabase-js";
 
-export default function OnboardClient({ initialEmail }: { user: User, initialEmail?: string }) {
+export default function OnboardClient({ initialEmail }: { initialEmail?: string }) {
   const router = useRouter();
   const [step, setStep] = useState(1);
 
@@ -28,7 +27,7 @@ export default function OnboardClient({ initialEmail }: { user: User, initialEma
   // Next with Validate
   const nextStep = async () => {
     let isValid = false;
-    if (step === 1) isValid = await trigger(["full_name", "email"]);
+    if (step === 1) isValid = await trigger(["full_name", "email", "phone", "github_url", "linkedin_url", "portfolio_url"]);
     else if (step === 2) isValid = await trigger(["education"]);
 
     if (isValid) setStep((prev) => prev + 1);
@@ -45,12 +44,12 @@ export default function OnboardClient({ initialEmail }: { user: User, initialEma
       portfolio_url: data.portfolio_url ?? "",
       education: data.education,
       skills: data.skills,
-      project: data.project ?? "",
+      projects: data.projects ?? "",
       summary: data.summary,
     });
     
     if (result.success) {
-        router.replace("/jobs");
+        router.replace("/resume-preview");
     }
 
   } catch (err) {

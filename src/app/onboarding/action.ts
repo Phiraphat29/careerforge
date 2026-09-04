@@ -13,7 +13,7 @@ const aiProviders = [
     { name: 'Groq Compound (Fallback 3)', model: compoundModel },
 ];
 
-export async function saveOnboardingData(formData: { phone: string; github_url: string; linkedin_url: string; portfolio_url: string; education: string; skills: string; project: string; summary: string; }) {
+export async function saveOnboardingData(formData: { phone: string; github_url: string; linkedin_url: string; portfolio_url: string; education: string; skills: string; projects: string; summary: string; }) {
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();
@@ -35,7 +35,7 @@ export async function saveOnboardingData(formData: { phone: string; github_url: 
       portfolio_url: formData.portfolio_url,
       education: formData.education,
       skills: skillsArray,
-      project: formData.project,
+      projects: formData.projects,
       summary: formData.summary, 
     });
 

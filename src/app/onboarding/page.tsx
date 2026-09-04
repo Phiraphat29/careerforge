@@ -23,6 +23,6 @@ export default async function OnboardingPage() {
     }
 
     return (
-        <OnboardClient user={user} initialEmail={user.email}/>
+        <OnboardClient initialEmail={user.email}/>
     );
 }
