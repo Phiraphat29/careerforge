@@ -14,7 +14,7 @@ export default async function OnboardingPage() {
 
     const { data: resume } = await supabase
         .from('resumes')
-        .select('id')
+        .select('resume_id')
         .eq('user_id', user.id)
         .maybeSingle();
 

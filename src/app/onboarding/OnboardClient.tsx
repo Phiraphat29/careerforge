@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@heroui/react";
+import { useRouter } from "next/navigation";
 import { onboardingSchema, type OnboardingFormData } from "./schema";
 import StepOne from "./components/StepOne";
 import StepTwo from "./components/StepTwo";
@@ -11,7 +12,8 @@ import StepThree from "./components/StepThree";
 import { saveOnboardingData } from "./action";
 import { User } from "@supabase/supabase-js";
 
-export default function OnboardClient({ user, initialEmail }: { user: User, initialEmail?: string }) {
+export default function OnboardClient({ initialEmail }: { user: User, initialEmail?: string }) {
+  const router = useRouter();
   const [step, setStep] = useState(1);
 
   // Form Config
@@ -39,8 +41,13 @@ export default function OnboardClient({ user, initialEmail }: { user: User, init
     const result = await saveOnboardingData({
       education: data.education,
       skills: data.skills,
+      summary: data.summary,
     });
     
+    if (result.success) {
+        router.replace("/jobs");
+    }
+
   } catch (err) {
     console.error("Submission failed:", err);
   }
@@ -64,13 +71,13 @@ export default function OnboardClient({ user, initialEmail }: { user: User, init
             {/* Button */}
             <div className="flex justify-between pt-4">
               {step > 1 ? (
-                <Button className="bg-[#0047AB]" onPress={prevStep}>ย้อนกลับ</Button>
+                <Button className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={prevStep}>ย้อนกลับ</Button>
               ) : <div/>}
 
               {step < 3 ? (
-                <Button className="bg-[#0047AB]" onPress={nextStep}>ถัดไป</Button>
+                <Button className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300" onPress={nextStep}>ถัดไป</Button>
               ) : (
-                <Button type="submit" className="bg-[#0047AB]">Save & Generate Resume</Button>
+                <Button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white transition-all duration-300">Save & Generate Resume</Button>
               )}
             </div>
           </form>
