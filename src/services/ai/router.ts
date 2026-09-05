@@ -23,6 +23,9 @@ export async function getHRResponse(
   `;
 
   for (const provider of aiProviders) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(new Error("Timeout")), 8000);
+
     try {
       console.log(`[AI Router] 🚀 กำลังเรียกใช้งาน: ${provider.name}...`);
 
@@ -30,7 +33,11 @@ export async function getHRResponse(
         model: provider.model, 
         system: hrSystemPrompt(jobTitle, userSkills), 
         prompt: finalPrompt,
+        abortSignal: controller.signal,
       });
+
+      clearTimeout(timeoutId);
+
       // Remove <think>...</think> reasoning blocks from models like Qwen
       const cleanText = text.replace(/<think>[\s\S]*?<\/think>\n*/g, '').trim();
 
@@ -45,7 +52,8 @@ export async function getHRResponse(
       }
 
     } catch (error) {
-      console.warn(`[AI Router] ⚠️ ${provider.name} ขัดข้อง! กำลังสับสวิตช์...`);
+      clearTimeout(timeoutId);
+      console.warn(`[AI Router] ⚠️ ${provider.name} ขัดข้องหรือ Timeout! กำลังสับสวิตช์...`);
     }
   }
 

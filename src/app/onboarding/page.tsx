@@ -6,16 +6,16 @@ export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {
     const supabase = await createClient();
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (!session) {
+    if (!user) {
         redirect("/sign-in");
     }
 
     const { data: resume } = await supabase
         .from('resumes')
-        .select('id')
-        .eq('user_id', session.user.id)
+        .select('resume_id')
+        .eq('user_id', user.id)
         .maybeSingle();
 
     if (resume) {
@@ -23,6 +23,6 @@ export default async function OnboardingPage() {
     }
 
     return (
-        <OnboardClient />
+        <OnboardClient initialEmail={user.email}/>
     );
 }
