@@ -22,7 +22,9 @@ export default async function OnboardingPage() {
         redirect("/jobs");
     }
 
+    const initialFullName = user.user_metadata?.full_name || user.user_metadata?.name || "";
+
     return (
-        <OnboardClient initialEmail={user.email}/>
+        <OnboardClient initialEmail={user.email} initialFullName={initialFullName} />
     );
 }

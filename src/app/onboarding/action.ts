@@ -13,17 +13,34 @@ const aiProviders = [
     { name: 'Groq Compound (Fallback 3)', model: compoundModel },
 ];
 
-export async function saveOnboardingData(formData: { phone: string; github_url: string; linkedin_url: string; portfolio_url: string; education: string; skills: string; projects: string; summary: string; }) {
+export async function saveOnboardingData(formData: { 
+  full_name?: string;
+  phone: string; 
+  github_url: string; 
+  linkedin_url: string; 
+  portfolio_url: string; 
+  education: string; 
+  skills: string; 
+  projects: string; 
+  summary: string; 
+}) {
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Unauthorized");
 
-
   const skillsArray = formData.skills
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s !== "");
+
+  // Update profile full_name if provided
+  if (formData.full_name && formData.full_name.trim()) {
+    await supabase
+      .from("profiles")
+      .update({ full_name: formData.full_name.trim() })
+      .eq("user_id", user.id);
+  }
 
   const { error: dbError } = await supabase
     .from("resumes")
@@ -80,7 +97,7 @@ export async function generateAISummary(education: string, skills: string, exper
 
       console.log(`[AI Summary] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
       return { summary: cleanText, error: null };
-    } catch (err) {
+    } catch {
       clearTimeout(timeoutId);
       console.warn(`[AI Summary] ⚠️ ${provider.name} ขัดข้องหรือ Timeout! กำลังสับสวิตช์...`);
     }
