@@ -174,15 +174,6 @@ export default function SignInClient() {
                             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span>ข้อมูลเรซูเม่และการสัมภาษณ์ของคุณจะถูกเก็บเป็นความลับ</span>
                         </div>
-
-                        {/* Terms footnote */}
-                        <p className="mt-4 text-center text-[11px] text-slate-400 leading-relaxed">
-                            การดำเนินการต่อถือว่าคุณยอมรับ{" "}
-                            <span className="text-slate-600 underline underline-offset-2">ข้อกำหนดการใช้งาน</span>{" "}
-                            และ{" "}
-                            <span className="text-slate-600 underline underline-offset-2">นโยบายความเป็นส่วนตัว</span>{" "}
-                            ของ CareerForge
-                        </p>
                     </div>
                 </div>
 
