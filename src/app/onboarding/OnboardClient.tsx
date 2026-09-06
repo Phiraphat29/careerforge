@@ -178,7 +178,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
           {/* Active Stepper Connecting Filled Line */}
           <div 
             className="absolute top-5 sm:top-6 left-6 h-0.5 bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-500 z-0"
-            style={{ width: `${((step - 1) / (STEPS.length - 1)) * 100}%` }}
+            style={{ width: `${((step - 1) / (STEPS.length - 1)) * 90}%` }}
           />
         </div>
 

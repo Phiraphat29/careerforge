@@ -18,9 +18,9 @@ export default function StepTwo() {
 
   const handleApplySuggestion = (suggestion: string) => {
     if (!currentEducation.trim()) {
-      setValue("education", `Southeast Asia University, ${suggestion}`, { shouldValidate: true });
+      setValue("education", `[ชื่อมหาวิทยาลัย], ${suggestion}, [GPA] [ปีเริ่มศึกษา - ปีจบ]`, { shouldValidate: true });
     } else if (!currentEducation.includes(suggestion)) {
-      setValue("education", `${currentEducation}, ${suggestion}`, { shouldValidate: true });
+      setValue("education", `${currentEducation}, ${suggestion}, [GPA] [ปีเริ่มศึกษา - ปีจบ]`, { shouldValidate: true });
     }
   };
 
@@ -59,7 +59,7 @@ export default function StepTwo() {
 
       {/* Main Text Area Field */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
           <label className="block text-xs font-semibold text-slate-700">
             สถาบันและวุฒิการศึกษา <span className="text-rose-500">*</span>
           </label>
@@ -71,7 +71,7 @@ export default function StepTwo() {
         <div className="relative rounded-2xl shadow-2xs">
           <textarea
             rows={4}
-            placeholder="เช่น Southeast Asia University, Bachelor of Science in Information Technology (2021 - 2025)"
+            placeholder="เช่น Southeast Asia University, B.Sc. in Information Technology, GPA 3.xx (2021 - 2025)"
             {...register("education")}
             className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
               errors.education
@@ -93,7 +93,7 @@ export default function StepTwo() {
           <BookOpen className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <span className="font-semibold text-slate-700">ตัวอย่างรูปแบบที่แนะนำ:</span><br />
-            [ชื่อมหาวิทยาลัย], [ระดับปริญญา] in [สาขาวิชา], GPA 3.xx (Optional)
+            [ชื่อมหาวิทยาลัย], [ระดับปริญญา] in [สาขาวิชา], (Optional GPA 3.xx) [(ปีที่เริ่มศึกษา - ปีที่คาดว่าจะจบ)]
           </div>
         </div>
       </div>

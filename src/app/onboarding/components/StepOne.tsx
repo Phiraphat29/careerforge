@@ -73,11 +73,11 @@ export default function StepOne() {
 
         {/* Email (Readonly Google Account) */}
         <div>
-          <div className="flex items-center justify-between mb-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-0 mb-1.5">
             <label className="block text-xs font-semibold text-slate-700">
               อีเมล <span className="text-rose-500">*</span>
             </label>
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
+            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60 w-fit">
               <CheckCircle2 className="w-2.5 h-2.5" />
               Verified with Google
             </span>
@@ -134,7 +134,7 @@ export default function StepOne() {
 
         {/* Social & Portfolio Links Group */}
         <div className="pt-3 border-t border-slate-100">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
             <span className="text-xs font-bold text-slate-800">
               ลิงก์ผลงานและโปรไฟล์ออนไลน์
             </span>

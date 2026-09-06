@@ -77,7 +77,7 @@ export default function SignInClient() {
             {/* Main Content Area: Split View on Desktop */}
             <main className="flex-1 flex flex-col lg:flex-row items-stretch justify-center">
                 {/* Left Section: Authentication Form & Platform Info */}
-                <div className="flex-1 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16 relative">
+                <div className="flex-1 flex items-center justify-center px-4 sm:px-12 lg:px-16 py-8 sm:py-10 relative">
                     {/* Ambient Glow behind left panel */}
                     <div className="pointer-events-none absolute top-12 left-8 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl -z-10" />
                     <div className="pointer-events-none absolute bottom-12 right-8 w-80 h-80 bg-indigo-400/10 rounded-full blur-3xl -z-10" />
@@ -112,7 +112,7 @@ export default function SignInClient() {
                         </Suspense>
 
                         {/* Sign-In Action Card */}
-                        <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-6 sm:p-7 overflow-hidden transition-all duration-300">
+                        <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-5 sm:p-7 overflow-hidden transition-all duration-300">
                             {/* Top decorative gradient border accent */}
                             <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-blue-600 via-indigo-600 to-blue-400" />
 
