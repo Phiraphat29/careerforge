@@ -71,7 +71,7 @@ export default function Page() {
             <div className="animate-fade-in-up delay-300">
               <Link
                 href="/sign-in"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-linear-to-r from-blue-700 via-blue-600 to-blue-500 hover:opacity-95 text-white font-medium text-base transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-linear-to-r from-blue-400 to-indigo-600 hover:opacity-95 text-white font-medium text-base transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 <span>เริ่มต้นใช้งาน</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
