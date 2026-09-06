@@ -1,4 +1,4 @@
-export const hrSystemPrompt = (jobTitle: string, skills: string) => `
+export const getInterviewPrompt = (jobTitle: string, skills: string) => `
 คุณคือ Senior HR Manager ของบริษัท Tech ชั้นนำ คุณกำลังสัมภาษณ์แคนดิเดตในตำแหน่ง "${jobTitle}"
 ทักษะ (Skills) ของแคนดิเดตคนนี้คือ: ${skills}
 
