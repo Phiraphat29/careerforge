@@ -1,82 +1,296 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useMemo } from "react";
 import { useFormContext } from "react-hook-form";
-import { Label, TextArea, Button } from "@heroui/react";
+import { 
+  Sparkles, 
+  Wrench, 
+  Briefcase, 
+  Bot, 
+  AlertCircle, 
+  Check, 
+  X, 
+  Loader2 
+} from "lucide-react";
 import { generateAISummary } from "../action";
 
-export default function StepThree() {
-  const { register, getValues, setValue, formState: { errors } } = useFormContext();
-  const [isGenerating, setIsGenerating] = useState(false);
+const POPULAR_SKILLS = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "Node.js",
+  "Tailwind CSS",
+  "Python",
+  "PostgreSQL",
+  "Docker",
+  "Git",
+  "REST APIs",
+  "Figma",
+];
 
+export default function StepThree() {
+  const { register, getValues, setValue, watch, formState: { errors } } = useFormContext();
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generateError, setGenerateError] = useState<string | null>(null);
+
+  const skillsValue = watch("skills") || "";
+  const summaryValue = watch("summary") || "";
+
+  // Parse current skills into array
+  const currentSkills = useMemo(() => {
+    if (!skillsValue.trim()) return [];
+    return skillsValue
+      .split(",")
+      .map((s: string) => s.trim())
+      .filter((s: string) => s.length > 0);
+  }, [skillsValue]);
+
+  // Toggle skill from chip
+  const handleToggleSkill = (skill: string) => {
+    const exists = currentSkills.some(
+      (s: string) => s.toLowerCase() === skill.toLowerCase()
+    );
+
+    let updated: string[];
+    if (exists) {
+      updated = currentSkills.filter(
+        (s: string) => s.toLowerCase() !== skill.toLowerCase()
+      );
+    } else {
+      updated = [...currentSkills, skill];
+    }
+    setValue("skills", updated.join(", "), { shouldValidate: true });
+  };
+
+  const handleRemoveSkill = (skillToRemove: string) => {
+    const updated = currentSkills.filter((s: string) => s !== skillToRemove);
+    setValue("skills", updated.join(", "), { shouldValidate: true });
+  };
+
+  // AI Summary Generator
   const handleGenerateAI = async () => {
+    setGenerateError(null);
     const education = getValues("education");
     const skills = getValues("skills");
-    const experience = getValues("experience");
-    
+    const projects = getValues("projects") || "";
+
     if (!education || !skills) {
-      alert("กรุณากรอกประวัติการศึกษา (ใน Step 2) และทักษะให้ครบถ้วนก่อนให้ AI ช่วยเขียน");
+      setGenerateError("กรุณากรอกประวัติการศึกษา (ใน Step 2) และทักษะของคุณให้ครบถ้วนก่อนให้ AI ช่วยเขียน");
       return;
     }
 
     setIsGenerating(true);
     try {
-      const res = await generateAISummary(education, skills, experience);
+      const res = await generateAISummary(education, skills, projects);
       if (res.summary) {
         setValue("summary", res.summary, { shouldValidate: true });
       } else if (res.error) {
-        alert("เกิดข้อผิดพลาด: " + res.error);
+        setGenerateError("เกิดข้อผิดพลาด: " + res.error);
       }
-    } catch (e) {
-      alert("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+    } catch {
+      setGenerateError("เกิดข้อผิดพลาดในการเชื่อมต่อกับ AI กรุณาลองใหม่อีกครั้ง");
     } finally {
       setIsGenerating(false);
     }
   };
 
   return (
-    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
-      <div className="flex flex-col gap-2">
-        <Label>ทักษะของคุณ <span className="text-red-500">*</span></Label>
-        <TextArea 
-          placeholder="เช่น React, Next.js, Node.js (พิมพ์คั่นด้วยคอมม่า)" 
-          {...register("skills")} 
-          color={errors.skills ? "danger" : "default"}
-          className='border border-gray-500'
-        />
-        {errors.skills && <p className="text-red-500 text-sm mt-1">{errors.skills.message as string}</p>}
+    <div className="space-y-6 animate-fade-in">
+      {/* Step Header */}
+      <div>
+        <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <Wrench className="w-5 h-5 text-indigo-600" />
+          <span>ทักษะ ผลงาน และคำโปรยแนะนำตัว</span>
+        </h3>
+        <p className="text-xs text-slate-500 mt-1">
+          ระบุทักษะเทคนิค ประสบการณ์ และให้ AI ช่วยสร้าง Professional Summary ที่โดดเด่น
+        </p>
+      </div>
 
-        <div className="flex flex-col gap-2">
-        <Label>โปรเจคต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน <span className="text-gray-500">(ไม่บังคับ แต่แนะนำ)</span></Label>
-        <TextArea
-          placeholder="เล่าถึงผลงานที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน เช่น พัฒนาเว็บแอป CareerForge โดยใช้ Next.js และ Supabase เพื่อนำ AI มาประยุกต์ใช้ในการจำลองการสัมภาษณ์งาน"
-          {...register("projects")}
-          color={errors.projects ? "danger" : "default"}
-          className='border border-gray-500 min-h-25'
-        />
-        {errors.projects && <p className="text-red-500 text-sm mt-1">{errors.projects.message as string}</p>}
-        <span className="text-gray-500 text-sm mt-1">*ฟีลด์นี้สามารถกรอกเป็นภาษาไทยได้เลย</span>
+      {/* 1. Skills Section */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <label className="block text-xs font-semibold text-slate-700">
+            ทักษะความเชี่ยวชาญ (Skills) <span className="text-rose-500">*</span>
+          </label>
+          <span className="text-[11px] text-slate-400">
+            คั่นแต่ละทักษะด้วยเครื่องหมายคอมม่า (,)
+          </span>
         </div>
 
-        <div className="flex justify-between items-center mt-4">
-          <Label>คำโปรยแนะนำตัว <span className="text-red-500">*</span></Label>
-          <Button 
+        {/* Quick Skill Selector Chips */}
+        <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+          <span className="block text-[11px] font-semibold text-slate-600 mb-2">
+            คลิกเพื่อเพิ่มทักษะยอดนิยม:
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {POPULAR_SKILLS.map((skill) => {
+              const isSelected = currentSkills.some(
+                (s: string) => s.toLowerCase() === skill.toLowerCase()
+              );
+              return (
+                <button
+                  key={skill}
+                  type="button"
+                  onClick={() => handleToggleSkill(skill)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer flex items-center gap-1 active:scale-95 ${
+                    isSelected
+                      ? "bg-blue-600 text-white shadow-xs"
+                      : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                  }`}
+                >
+                  {isSelected && <Check className="w-3 h-3" />}
+                  <span>{skill}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main Skills Input */}
+        <div className="relative rounded-2xl shadow-2xs">
+          <textarea
+            rows={2}
+            placeholder="เช่น React, Next.js, Node.js, TypeScript, Tailwind CSS, PostgreSQL"
+            {...register("skills")}
+            className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
+              errors.skills
+                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+            }`}
+          />
+        </div>
+
+        {/* Render Selected Skill Badges */}
+        {currentSkills.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {currentSkills.map((skill: string) => (
+              <span
+                key={skill}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200/80 shadow-2xs animate-fade-in"
+              >
+                <span>{skill}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveSkill(skill)}
+                  className="hover:text-rose-600 transition-colors p-0.5 rounded cursor-pointer"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+
+        {errors.skills && (
+          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.skills.message as string}</span>
+          </p>
+        )}
+      </div>
+
+      {/* 2. Projects & Experience Section */}
+      <div className="space-y-2 pt-2 border-t border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+            <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span>โปรเจกต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน</span>
+            <span className="text-rose-500">*</span>
+          </label>
+          <span className="text-[11px] text-emerald-600 font-medium">
+            กรอกภาษาไทยได้
+          </span>
+        </div>
+
+        <div className="relative rounded-2xl shadow-2xs">
+          <textarea
+            rows={3}
+            placeholder="เล่าถึงผลงานเด่น เช่น พัฒนาระบบ Full-stack Web App จำลองการสัมภาษณ์งานด้วย AI โดยใช้ Next.js 16, Supabase, และ Tailwind CSS มีผู้ทดลองใช้งานกว่า 500 คน"
+            {...register("projects")}
+            className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
+              errors.projects
+                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+            }`}
+          />
+        </div>
+
+        {errors.projects && (
+          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.projects.message as string}</span>
+          </p>
+        )}
+      </div>
+
+      {/* 3. AI Summary Section */}
+      <div className="space-y-2.5 pt-2 border-t border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-2">
+          <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+            <Bot className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+            <span className="truncate">คำโปรยแนะนำตัว (Professional Summary)</span>
+            <span className="text-rose-500">*</span>
+          </label>
+
+          {/* AI Magic Generator Button */}
+          <button
             type="button"
-            size="sm" 
-            variant="ghost"
-            className="text-black hover:text-white hover:bg-linear-to-r from-indigo-400 via-blue-500 to-cyan-500 transition-all duration-300 border-2 border-blue-500"
-            onPress={handleGenerateAI} 
-            isDisabled={isGenerating}
+            onClick={handleGenerateAI}
+            disabled={isGenerating}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all duration-300 cursor-pointer ${
+              isGenerating
+                ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+                : "bg-linear-to-r from-blue-600 via-indigo-600 to-sky-600 text-white hover:opacity-95 hover:shadow-md hover:shadow-blue-500/25 active:scale-95"
+            }`}
           >
-            {isGenerating ? "✨ กำลังสร้าง..." : "✨ ให้ AI ช่วยเขียน"}
-          </Button>
+            {isGenerating ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>AI กำลังเขียน...</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
+                <span>ให้ AI ช่วยเขียนคำโปรย</span>
+              </>
+            )}
+          </button>
         </div>
-        <TextArea
-          placeholder="กรอกคำอธิบายเกี่ยวกับตัวคุณเอง"
-          {...register("summary")}
-          color={errors.summary ? "danger" : "default"}
-          className='border border-gray-500 min-h-25'
-        />
-        {errors.summary && <p className="text-red-500 text-sm mt-1">{errors.summary.message as string}</p>}
+
+        {/* Generate Error Alert */}
+        {generateError && (
+          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+            <div className="flex-1">{generateError}</div>
+          </div>
+        )}
+
+        <div className="relative rounded-2xl shadow-2xs">
+          <textarea
+            rows={3}
+            placeholder="สรุปความเป็นมืออาชีพ ทักษะเด่น และเป้าหมายการทำงาน (หรือกดปุ่ม 'ให้ AI ช่วยเขียน' ด้านบน)"
+            {...register("summary")}
+            className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
+              errors.summary
+                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+            }`}
+          />
+        </div>
+
+        <div className="flex justify-between items-center text-[11px] text-slate-400">
+          <span>*เขียนเป็นภาษาอังกฤษเพื่อความน่าเชื่อถือตามมาตรฐาน HR</span>
+          <span>{summaryValue.length} ตัวอักษร</span>
+        </div>
+
+        {errors.summary && (
+          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.summary.message as string}</span>
+          </p>
+        )}
       </div>
     </div>
   );

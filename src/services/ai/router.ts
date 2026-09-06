@@ -1,5 +1,6 @@
 import { generateText } from 'ai';
 import { hrSystemPrompt } from './prompts/interview';
+import { getSummaryPrompt } from './prompts/summary';
 import { geminiModel } from './providers/gemini';
 import { compoundModel, gptOssModel, qwenModel } from './providers/groq';
 
@@ -61,5 +62,45 @@ export async function getHRResponse(
     feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
     next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ",
     is_finished: false
+  };
+}
+
+export async function getAISummary(
+  education: string, 
+  skills: string[], 
+  experience: string
+) {
+  const promptText = getSummaryPrompt(education, skills, experience);
+
+  for (const provider of aiProviders) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(new Error("Timeout")), 8000);
+
+    try {
+      console.log(`[AI Summary] 🚀 กำลังเรียกใช้งาน: ${provider.name}...`);
+      
+      const { text } = await generateText({
+        model: provider.model,
+        prompt: promptText,
+        abortSignal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      // Remove <think>...</think> reasoning blocks from models like Qwen
+      const cleanText = text.replace(/<think>[\s\S]*?<\/think>\n*/g, '').trim();
+
+      console.log(`[AI Summary] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
+      return { summary: cleanText, error: null };
+    } catch {
+      clearTimeout(timeoutId);
+      console.warn(`[AI Summary] ⚠️ ${provider.name} ขัดข้องหรือ Timeout! กำลังสับสวิตช์...`);
+    }
+  }
+
+  console.error("[AI Summary] ❌ AI ทุกค่ายขัดข้อง ใช้ Fallback Mock Response");
+  return { 
+    summary: `A motivated candidate with background in ${education} and skills in ${skills.slice(0, 3).join(", ")}.`, 
+    error: null 
   };
 }

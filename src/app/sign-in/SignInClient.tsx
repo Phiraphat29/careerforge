@@ -77,7 +77,7 @@ export default function SignInClient() {
             {/* Main Content Area: Split View on Desktop */}
             <main className="flex-1 flex flex-col lg:flex-row items-stretch justify-center">
                 {/* Left Section: Authentication Form & Platform Info */}
-                <div className="flex-1 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16 relative">
+                <div className="flex-1 flex items-center justify-center px-4 sm:px-12 lg:px-16 py-8 sm:py-10 relative">
                     {/* Ambient Glow behind left panel */}
                     <div className="pointer-events-none absolute top-12 left-8 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl -z-10" />
                     <div className="pointer-events-none absolute bottom-12 right-8 w-80 h-80 bg-indigo-400/10 rounded-full blur-3xl -z-10" />
@@ -85,11 +85,11 @@ export default function SignInClient() {
                     <div className="w-full max-w-md flex flex-col animate-fade-in-up">
                         {/* Brand Logo & Pill */}
                         <div className="flex items-center gap-3 mb-4">
-                            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+                            <div className="w-11 h-11 rounded-xl bg-linear-to-r from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
                                 <Sparkles className="w-6 h-6" />
                             </div>
                             <div>
-                                <span className="text-xl font-bold bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                                <span className="text-xl font-bold bg-linear-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
                                     CareerForge
                                 </span>
                                 <span className="block text-[11px] font-medium text-slate-400 tracking-wide">
@@ -112,9 +112,9 @@ export default function SignInClient() {
                         </Suspense>
 
                         {/* Sign-In Action Card */}
-                        <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-6 sm:p-7 overflow-hidden transition-all duration-300">
+                        <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-5 sm:p-7 overflow-hidden transition-all duration-300">
                             {/* Top decorative gradient border accent */}
-                            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-400" />
+                            <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-blue-600 via-indigo-600 to-blue-400" />
 
                             <div className="mb-5">
                                 <h2 className="text-base font-bold text-slate-900">
@@ -174,20 +174,11 @@ export default function SignInClient() {
                             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span>ข้อมูลเรซูเม่และการสัมภาษณ์ของคุณจะถูกเก็บเป็นความลับ</span>
                         </div>
-
-                        {/* Terms footnote */}
-                        <p className="mt-4 text-center text-[11px] text-slate-400 leading-relaxed">
-                            การดำเนินการต่อถือว่าคุณยอมรับ{" "}
-                            <span className="text-slate-600 underline underline-offset-2">ข้อกำหนดการใช้งาน</span>{" "}
-                            และ{" "}
-                            <span className="text-slate-600 underline underline-offset-2">นโยบายความเป็นส่วนตัว</span>{" "}
-                            ของ CareerForge
-                        </p>
                     </div>
                 </div>
 
                 {/* Right Section: AI Product Preview & Live Showcase (Desktop view) */}
-                <div className="hidden lg:flex flex-1 relative bg-gradient-to-br from-slate-950 via-[#0B1528] to-[#101b33] p-12 xl:p-16 flex-col justify-between overflow-hidden border-l border-slate-800">
+                <div className="hidden lg:flex flex-1 relative bg-linear-to-r from-slate-950 via-[#0B1528] to-[#101b33] p-12 xl:p-16 flex-col justify-between overflow-hidden border-l border-slate-800">
                     {/* Background Tech Mesh & Glow Elements */}
                     <div className="pointer-events-none absolute -top-20 -right-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-glow" />
                     <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl animate-glow delay-500" />
@@ -207,7 +198,7 @@ export default function SignInClient() {
                         </div>
                         <h2 className="text-3xl font-extrabold text-white tracking-tight leading-snug">
                             ซ้อมสัมภาษณ์เหมือนจริง <br />
-                            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-sky-300 bg-clip-text text-transparent">
+                            <span className="bg-linear-to-r from-blue-400 via-indigo-300 to-sky-300 bg-clip-text text-transparent">
                                 พร้อมวิเคราะห์ผลแบบเรียลไทม์
                             </span>
                         </h2>
@@ -239,7 +230,7 @@ export default function SignInClient() {
                             <div className="p-5 space-y-4 font-sans text-xs">
                                 {/* HR Question Message */}
                                 <div className="flex items-start gap-3">
-                                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shrink-0 shadow-md">
+                                    <div className="w-8 h-8 rounded-xl bg-linear-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shrink-0 shadow-md">
                                         <Bot className="w-4 h-4" />
                                     </div>
                                     <div className="flex-1 bg-slate-800/90 border border-slate-700/70 rounded-2xl rounded-tl-sm p-3.5 text-slate-200 leading-relaxed shadow-sm">
@@ -274,7 +265,7 @@ export default function SignInClient() {
                                 </div>
 
                                 {/* Live AI Feedback Card */}
-                                <div className="bg-gradient-to-r from-blue-950/80 to-indigo-950/80 border border-blue-500/30 rounded-xl p-3.5 text-slate-200 shadow-lg">
+                                <div className="bg-linear-to-r from-blue-950/80 to-indigo-950/80 border border-blue-500/30 rounded-xl p-3.5 text-slate-200 shadow-lg">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flex items-center gap-1.5">
                                             <Award className="w-4 h-4 text-amber-400" />
@@ -287,7 +278,7 @@ export default function SignInClient() {
                                         </span>
                                     </div>
                                     <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2">
-                                        <div className="bg-gradient-to-r from-blue-500 to-emerald-400 h-full w-[94%] rounded-full" />
+                                        <div className="bg-linear-to-r from-blue-500 to-emerald-400 h-full w-[94%] rounded-full" />
                                     </div>
                                     <p className="text-[11px] text-slate-300 leading-snug">
                                         💡 <strong>คำแนะนำ:</strong> อธิบาย Action และ Result ได้ชัดเจนมาก หากเสริมส่วนของ Task หรือเป้าหมายของทีมอีกนิดจะสมบูรณ์แบบ

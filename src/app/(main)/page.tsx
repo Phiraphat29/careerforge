@@ -54,9 +54,9 @@ export default function Page() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="animate-fade-in-up delay-150 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+            <h1 className="animate-fade-in-up delay-150 text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-tight mb-4 sm:mb-6">
               <span className="inline-block">พิชิตทุกการสัมภาษณ์งาน</span> <br />
-              <span className="inline-block bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="inline-block bg-linear-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
                 อย่างมั่นใจด้วยพลัง AI
               </span>
             </h1>
