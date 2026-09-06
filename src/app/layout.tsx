@@ -9,7 +9,8 @@ const notoSansThai = Noto_Sans_Thai({
 
 export const metadata: Metadata = {
   title: "CareerForge",
-  description: "CareerForge is a platform for mocking interview for improving your interview skills.",
+  description:
+    "CareerForge is a platform for mocking interview for improving your interview skills.",
   icons: [
     {
       rel: "icon",
@@ -32,10 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${notoSansThai.className} h-full antialiased`}
-    >
+    <html lang="en" className={`${notoSansThai.className} h-full antialiased`}>
       <head>
         <script
           src="https://kit.fontawesome.com/2d05e739d6.js"
@@ -43,7 +41,7 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content="CareerForge" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col select-none">{children}</body>
     </html>
   );
 }

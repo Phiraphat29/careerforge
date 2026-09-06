@@ -5,15 +5,15 @@ import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  UserCheck, 
-  GraduationCap, 
-  Sparkles, 
-  ArrowRight, 
-  ArrowLeft, 
-  Check, 
-  Loader2, 
-  AlertCircle 
+import {
+  UserCheck,
+  GraduationCap,
+  Sparkles,
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { onboardingSchema, type OnboardingFormData } from "./schema";
 import StepOne from "./components/StepOne";
@@ -32,7 +32,10 @@ const STEPS = [
   { id: 3, title: "ทักษะ & สรุป", subtitle: "Skills & AI", icon: Sparkles },
 ];
 
-export default function OnboardClient({ initialEmail, initialFullName }: OnboardClientProps) {
+export default function OnboardClient({
+  initialEmail,
+  initialFullName,
+}: OnboardClientProps) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,7 +45,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
   const methods = useForm<OnboardingFormData>({
     resolver: zodResolver(onboardingSchema),
     mode: "onChange",
-    defaultValues: { 
+    defaultValues: {
       email: initialEmail || "",
       full_name: initialFullName || "",
       phone: "",
@@ -66,12 +69,12 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
     let isValid = false;
     if (step === 1) {
       isValid = await trigger([
-        "full_name", 
-        "email", 
-        "phone", 
-        "github_url", 
-        "linkedin_url", 
-        "portfolio_url"
+        "full_name",
+        "email",
+        "phone",
+        "github_url",
+        "linkedin_url",
+        "portfolio_url",
       ]);
     } else if (step === 2) {
       isValid = await trigger(["education"]);
@@ -113,7 +116,9 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
       }
     } catch (err) {
       console.error("Submission failed:", err);
-      setSubmitError("เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาตรวจสอบและลองใหม่อีกครั้ง");
+      setSubmitError(
+        "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาตรวจสอบและลองใหม่อีกครั้ง",
+      );
       setIsSubmitting(false);
     }
   };
@@ -130,8 +135,8 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
             const isCurrent = step === s.id;
 
             return (
-              <div 
-                key={s.id} 
+              <div
+                key={s.id}
                 className="flex flex-col items-center relative z-10"
               >
                 {/* Step Circle */}
@@ -140,8 +145,8 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                     isCompleted
                       ? "bg-emerald-500 text-white shadow-emerald-500/25"
                       : isCurrent
-                      ? "bg-linear-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 ring-4 ring-blue-100"
-                      : "bg-white text-slate-400 border border-slate-200"
+                        ? "bg-linear-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 ring-4 ring-blue-100"
+                        : "bg-white text-slate-400 border border-slate-200"
                   }`}
                 >
                   {isCompleted ? (
@@ -158,8 +163,8 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                       isCurrent
                         ? "text-blue-600"
                         : isCompleted
-                        ? "text-slate-800"
-                        : "text-slate-400"
+                          ? "text-slate-800"
+                          : "text-slate-400"
                     }`}
                   >
                     {s.title}
@@ -174,9 +179,9 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
 
           {/* Stepper Connecting Background Line */}
           <div className="absolute top-5 sm:top-6 left-6 right-6 h-0.5 bg-slate-200 z-0" />
-          
+
           {/* Active Stepper Connecting Filled Line */}
-          <div 
+          <div
             className="absolute top-5 sm:top-6 left-6 h-0.5 bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-500 z-0"
             style={{ width: `${((step - 1) / (STEPS.length - 1)) * 90}%` }}
           />
@@ -186,7 +191,9 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
         <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium text-slate-600">
             ความสมบูรณ์ของข้อมูล:{" "}
-            <strong className="text-blue-600 font-bold">{progressPercent}%</strong>
+            <strong className="text-blue-600 font-bold">
+              {progressPercent}%
+            </strong>
           </span>
           <span className="text-[11px] text-slate-400">
             ขั้นตอนที่ {step} จาก 3
@@ -196,7 +203,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
         {/* Mini progress bar */}
         <div className="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden mt-1.5">
           <div
-            className="h-full bg-linear-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-500"
+            className="h-full bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 rounded-full transition-all duration-500"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -254,7 +261,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-blue-500 hover:opacity-95 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:opacity-95 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
                 >
                   <span>ถัดไป</span>
                   <ArrowRight className="w-4 h-4" />
@@ -263,7 +270,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-600 hover:opacity-95 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:opacity-95 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -273,7 +280,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                   ) : (
                     <>
                       <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-                      <span>Save & Generate Resume</span>
+                      <span>บันทึก & สร้างเรซูเม่</span>
                     </>
                   )}
                 </button>

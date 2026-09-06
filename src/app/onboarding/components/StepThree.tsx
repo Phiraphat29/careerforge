@@ -2,15 +2,15 @@
 
 import { useState, useMemo } from "react";
 import { useFormContext } from "react-hook-form";
-import { 
-  Sparkles, 
-  Wrench, 
-  Briefcase, 
-  Bot, 
-  AlertCircle, 
-  Check, 
-  X, 
-  Loader2 
+import {
+  Sparkles,
+  Wrench,
+  Briefcase,
+  Bot,
+  AlertCircle,
+  Check,
+  X,
+  Loader2,
 } from "lucide-react";
 import { generateAISummary } from "../action";
 
@@ -30,7 +30,13 @@ const POPULAR_SKILLS = [
 ];
 
 export default function StepThree() {
-  const { register, getValues, setValue, watch, formState: { errors } } = useFormContext();
+  const {
+    register,
+    getValues,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useFormContext();
   const [isGenerating, setIsGenerating] = useState(false);
   const [generateError, setGenerateError] = useState<string | null>(null);
 
@@ -49,13 +55,13 @@ export default function StepThree() {
   // Toggle skill from chip
   const handleToggleSkill = (skill: string) => {
     const exists = currentSkills.some(
-      (s: string) => s.toLowerCase() === skill.toLowerCase()
+      (s: string) => s.toLowerCase() === skill.toLowerCase(),
     );
 
     let updated: string[];
     if (exists) {
       updated = currentSkills.filter(
-        (s: string) => s.toLowerCase() !== skill.toLowerCase()
+        (s: string) => s.toLowerCase() !== skill.toLowerCase(),
       );
     } else {
       updated = [...currentSkills, skill];
@@ -76,7 +82,9 @@ export default function StepThree() {
     const projects = getValues("projects") || "";
 
     if (!education || !skills) {
-      setGenerateError("กรุณากรอกประวัติการศึกษา (ใน Step 2) และทักษะของคุณให้ครบถ้วนก่อนให้ AI ช่วยเขียน");
+      setGenerateError(
+        "กรุณากรอกประวัติการศึกษา (ใน Step 2) และทักษะของคุณให้ครบถ้วนก่อนให้ AI ช่วยเขียน",
+      );
       return;
     }
 
@@ -89,7 +97,9 @@ export default function StepThree() {
         setGenerateError("เกิดข้อผิดพลาด: " + res.error);
       }
     } catch {
-      setGenerateError("เกิดข้อผิดพลาดในการเชื่อมต่อกับ AI กรุณาลองใหม่อีกครั้ง");
+      setGenerateError(
+        "เกิดข้อผิดพลาดในการเชื่อมต่อกับ AI กรุณาลองใหม่อีกครั้ง",
+      );
     } finally {
       setIsGenerating(false);
     }
@@ -104,7 +114,8 @@ export default function StepThree() {
           <span>ทักษะ ผลงาน และคำโปรยแนะนำตัว</span>
         </h3>
         <p className="text-xs text-slate-500 mt-1">
-          ระบุทักษะเทคนิค ประสบการณ์ และให้ AI ช่วยสร้าง Professional Summary ที่โดดเด่น
+          ระบุทักษะเทคนิค ประสบการณ์ และให้ AI ช่วยสร้าง Professional Summary
+          ที่โดดเด่น
         </p>
       </div>
 
@@ -127,7 +138,7 @@ export default function StepThree() {
           <div className="flex flex-wrap gap-1.5">
             {POPULAR_SKILLS.map((skill) => {
               const isSelected = currentSkills.some(
-                (s: string) => s.toLowerCase() === skill.toLowerCase()
+                (s: string) => s.toLowerCase() === skill.toLowerCase(),
               );
               return (
                 <button
@@ -230,7 +241,9 @@ export default function StepThree() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-2">
           <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
             <Bot className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-            <span className="truncate">คำโปรยแนะนำตัว (Professional Summary)</span>
+            <span className="truncate">
+              คำโปรยแนะนำตัว (Professional Summary)
+            </span>
             <span className="text-rose-500">*</span>
           </label>
 
@@ -242,7 +255,7 @@ export default function StepThree() {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all duration-300 cursor-pointer ${
               isGenerating
                 ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-                : "bg-linear-to-r from-blue-600 via-indigo-600 to-sky-600 text-white hover:opacity-95 hover:shadow-md hover:shadow-blue-500/25 active:scale-95"
+                : "bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 text-white hover:opacity-95 hover:shadow-md hover:shadow-blue-500/25 active:scale-95"
             }`}
           >
             {isGenerating ? (

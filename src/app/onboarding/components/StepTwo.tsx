@@ -13,14 +13,27 @@ const EDUCATION_SUGGESTIONS = [
 ];
 
 export default function StepTwo() {
-  const { register, setValue, watch, formState: { errors } } = useFormContext();
+  const {
+    register,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useFormContext();
   const currentEducation = watch("education") || "";
 
   const handleApplySuggestion = (suggestion: string) => {
     if (!currentEducation.trim()) {
-      setValue("education", `[ชื่อมหาวิทยาลัย], ${suggestion}, [GPA] [(ปีเริ่มศึกษา - ปีจบ)]`, { shouldValidate: true });
+      setValue(
+        "education",
+        `ชื่อมหาวิทยาลัย, ${suggestion}, GPA: 3.xx (ปีเริ่มศึกษา - ปีจบ)`,
+        { shouldValidate: true },
+      );
     } else if (!currentEducation.includes(suggestion)) {
-      setValue("education", `${currentEducation}, ${suggestion}, [GPA] [(ปีเริ่มศึกษา - ปีจบ)]`, { shouldValidate: true });
+      setValue(
+        "education",
+        `${currentEducation}, ${suggestion}, GPA: 3.xx (ปีเริ่มศึกษา - ปีจบ)`,
+        { shouldValidate: true },
+      );
     }
   };
 
@@ -33,7 +46,8 @@ export default function StepTwo() {
           <span>ประวัติการศึกษา</span>
         </h3>
         <p className="text-xs text-slate-500 mt-1">
-          ระบุวุฒิการศึกษา สาขาวิชา และสถาบันการศึกษาเพื่อใช้ประเมินพื้นฐานทางวิชาการ
+          ระบุวุฒิการศึกษา สาขาวิชา
+          และสถาบันการศึกษาเพื่อใช้ประเมินพื้นฐานทางวิชาการ
         </p>
       </div>
 
@@ -92,8 +106,12 @@ export default function StepTwo() {
         <div className="mt-3 flex items-start gap-2 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/60">
           <BookOpen className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-semibold text-slate-700">ตัวอย่างรูปแบบที่แนะนำ:</span><br />
-            [ชื่อมหาวิทยาลัย], [ระดับปริญญา] in [สาขาวิชา], (Optional GPA 3.xx) [(ปีที่เริ่มศึกษา - ปีที่คาดว่าจะจบ)]
+            <span className="font-semibold text-slate-700">
+              ตัวอย่างรูปแบบที่แนะนำ:
+            </span>
+            <br />
+            [ชื่อมหาวิทยาลัย], [ระดับปริญญา] in [สาขาวิชา], (Optional GPA 3.xx)
+            [(ปีที่เริ่มศึกษา - ปีที่คาดว่าจะจบ)]
           </div>
         </div>
       </div>
