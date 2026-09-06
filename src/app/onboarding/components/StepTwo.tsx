@@ -18,9 +18,9 @@ export default function StepTwo() {
 
   const handleApplySuggestion = (suggestion: string) => {
     if (!currentEducation.trim()) {
-      setValue("education", `[ชื่อมหาวิทยาลัย], ${suggestion}, [GPA] [ปีเริ่มศึกษา - ปีจบ]`, { shouldValidate: true });
+      setValue("education", `[ชื่อมหาวิทยาลัย], ${suggestion}, [GPA] [(ปีเริ่มศึกษา - ปีจบ)]`, { shouldValidate: true });
     } else if (!currentEducation.includes(suggestion)) {
-      setValue("education", `${currentEducation}, ${suggestion}, [GPA] [ปีเริ่มศึกษา - ปีจบ]`, { shouldValidate: true });
+      setValue("education", `${currentEducation}, ${suggestion}, [GPA] [(ปีเริ่มศึกษา - ปีจบ)]`, { shouldValidate: true });
     }
   };
 

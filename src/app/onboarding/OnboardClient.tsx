@@ -240,7 +240,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                   type="button"
                   onClick={prevStep}
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all duration-200 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>ย้อนกลับ</span>
@@ -254,7 +254,7 @@ export default function OnboardClient({ initialEmail, initialFullName }: Onboard
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-blue-500 hover:opacity-95 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-200 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-blue-500 hover:opacity-95 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
                 >
                   <span>ถัดไป</span>
                   <ArrowRight className="w-4 h-4" />
