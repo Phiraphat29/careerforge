@@ -24,17 +24,25 @@ export default async function ReportPage({
   }
 
   // Fetch report details
-  const { data: report, error } = await supabase
+  const { data: rawReport, error } = await supabase
     .from("report_cards")
     .select(
-      "overall_score, strengths, weaknesses, advice, session_id, interview_sessions(job_id, jobs(title))",
+      "user_id, overall_score, strengths, weaknesses, advice, session_id, interview_sessions(job_id, jobs(title), is_shared_to_recruiters)",
     )
     .eq("report_id", id)
-    .eq("user_id", user.id)
     .maybeSingle();
+
+  const report = rawReport as any;
 
   if (error || !report) {
     redirect("/jobs");
+  }
+
+  const isOwnProfile = report.user_id === user.id;
+  const isShared = !!report.interview_sessions?.is_shared_to_recruiters;
+
+  if (!isOwnProfile && !isShared) {
+    redirect("/recruiter");
   }
 
   // Fetch chat transcript
@@ -65,6 +73,9 @@ export default async function ReportPage({
         advice: report.advice || "",
       }}
       logs={formattedLogs}
+      isOwnProfile={isOwnProfile}
+      isShared={isShared}
+      sessionId={report.session_id!}
     />
   );
 }

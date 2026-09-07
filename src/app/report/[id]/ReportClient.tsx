@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { Card, Button } from "@heroui/react";
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
+import { toggleInterviewVisibility } from "@/app/actions/consent";
 
 interface ReportData {
   overall_score: number;
@@ -34,6 +36,9 @@ interface ReportClientProps {
   jobTitle: string;
   reportData: ReportData;
   logs: Log[];
+  isOwnProfile?: boolean;
+  isShared?: boolean;
+  sessionId: string;
 }
 
 export default function ReportClient({
@@ -41,8 +46,20 @@ export default function ReportClient({
   jobTitle,
   reportData,
   logs,
+  isOwnProfile = true,
+  isShared = false,
+  sessionId,
 }: ReportClientProps) {
   const router = useRouter();
+  const [isPublic, setIsPublic] = useState(isShared);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const handleToggle = async (val: boolean) => {
+    setIsPublic(val);
+    setIsUpdating(true);
+    await toggleInterviewVisibility(sessionId, val);
+    setIsUpdating(false);
+  };
 
   // Parse bullets if AI returns a numbered list or bulleted string
   const formatList = (text: string) => {
@@ -92,6 +109,28 @@ export default function ReportClient({
             ตำแหน่ง:{" "}
             <span className="font-semibold text-slate-700">{jobTitle}</span>
           </p>
+
+          {isOwnProfile && (
+            <div className="mt-6 flex items-center justify-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm max-w-sm w-full">
+              <span className="text-sm font-medium text-slate-700">
+                แชร์รายงานนี้ให้ Recruiter ดู:
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isPublic}
+                disabled={isUpdating}
+                onClick={() => handleToggle(!isPublic)}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-indigo-600" : "bg-slate-300"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
+              >
+                <span className="sr-only">Toggle Share Interview</span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${isPublic ? "translate-x-5" : "translate-x-1"}`}
+                />
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -232,20 +271,25 @@ export default function ReportClient({
           <Button
             size="lg"
             variant="outline"
-            onPress={() => router.push("/jobs")}
+            onPress={() =>
+              isOwnProfile ? router.push("/jobs") : router.back()
+            }
             className="border-slate-300 text-slate-700 font-semibold flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
-            กลับไปหน้าหางาน
+            {isOwnProfile ? "กลับไปหน้าหางาน" : "กลับหน้า Recruiter"}
           </Button>
-          <Button
-            size="lg"
-            onPress={() => router.push("/jobs")}
-            className="bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/30 text-white font-semibold flex items-center gap-2"
-          >
-            <Trophy className="w-4 h-4" />
-            ไปดูงานที่ระบบแนะนำ
-          </Button>
+
+          {isOwnProfile && (
+            <Button
+              size="lg"
+              onPress={() => router.push("/jobs")}
+              className="bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/30 text-white font-semibold flex items-center gap-2"
+            >
+              <Trophy className="w-4 h-4" />
+              ไปดูงานที่ระบบแนะนำ
+            </Button>
+          )}
         </div>
       </main>
 

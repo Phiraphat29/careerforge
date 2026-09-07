@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Dropdown } from "@heroui/react";
-import { FileIcon, History } from "lucide-react";
+import { FileIcon, History, Users } from "lucide-react";
 import LogoutAlertDialog from "./LogoutAlertDialog";
 
 interface DashboardNavbarProps {
@@ -27,11 +27,18 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
 
         <div className="flex items-center gap-4">
           <Button
+            onPress={() => router.push("/recruiter")}
+            className="hidden sm:flex bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200"
+            size="sm"
+          >
+            <Users className="w-4 h-4" /> Employer Portal
+          </Button>
+          <Button
             onPress={() => router.push("/resume-preview")}
             className="hidden sm:flex bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold border border-blue-200"
             size="sm"
           >
-            <FileIcon /> My Resume
+            <FileIcon className="w-4 h-4" /> My Resume
           </Button>
           <Dropdown>
             <Dropdown.Trigger>
