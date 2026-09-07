@@ -1,7 +1,8 @@
 import { generateText } from 'ai';
-import { getInterviewPrompt } from './prompts/interview';
+import { getInterviewPrompt, getInitialQuestionPrompt } from './prompts/interview';
 import { getSummaryPrompt } from './prompts/summary';
 import { getMatchmakerPrompt } from './prompts/matchmaker';
+import { getEvaluatorPrompt } from './prompts/evaluator';
 import { geminiModel } from './providers/gemini';
 import { compoundModel, gptOssModel, qwenModel } from './providers/groq';
 
@@ -70,6 +71,20 @@ async function executeWithFallback<T>({
   return mockResponse;
 }
 
+export async function getInitialQuestion(jobTitle: string, userSkills: string) {
+  const finalPrompt = `จงเริ่มบทสนทนาการสัมภาษณ์ด้วยการทักทายและคำถามแรก`;
+
+  return executeWithFallback<any>({
+    agentName: "AI Interviewer (Init)",
+    prompt: finalPrompt,
+    system: getInitialQuestionPrompt(jobTitle, userSkills),
+    isJsonResponse: true,
+    mockResponse: {
+      next_question: `สวัสดีครับ ผมเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยครับ`
+    }
+  });
+}
+
 // -------------------------------------------------
 
 export async function getHRResponse(
@@ -91,8 +106,27 @@ export async function getHRResponse(
     isJsonResponse: true,
     mockResponse: {
       feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
-      next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ",
-      is_finished: false
+      next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ"
+    }
+  });
+}
+
+// -------------------------------------------------
+
+export async function getEvaluatorResponse(chatHistory: string) {
+  const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ: ${chatHistory}\nจงประเมินผลผู้สมัครและให้คะแนนตามหลัก STAR Method`;
+
+  return executeWithFallback<any>({
+    agentName: "AI Evaluator",
+    prompt: finalPrompt,
+    system: getEvaluatorPrompt(),
+    isJsonResponse: true,
+    timeoutMs: 15000, // ให้เวลาคิดมากขึ้นสำหรับการประเมิน
+    mockResponse: {
+      overall_score: 75,
+      strengths: "ระบบ AI ขัดข้องชั่วคราว (คะแนนจำลอง)",
+      weaknesses: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ประเมินผลได้",
+      advice: "แนะนำให้ลองทำแบบประเมินใหม่อีกครั้งในภายหลัง"
     }
   });
 }

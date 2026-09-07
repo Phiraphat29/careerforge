@@ -41,7 +41,7 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content="CareerForge" />
       </head>
-      <body className="min-h-full flex flex-col select-none">{children}</body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

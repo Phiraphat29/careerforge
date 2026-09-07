@@ -68,7 +68,7 @@ export default function JobsClient({ user }: { user: User }) {
       <DashboardNavbar user={user} />
 
       {/* 🚀 Main Dashboard Content (Two-Panel Layout) */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 animate-fade-in-up">
         <div className="lg:col-span-2 space-y-6">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -226,7 +226,13 @@ export default function JobsClient({ user }: { user: User }) {
                 <span className="text-sm text-slate-500">
                   ประวัติการสัมภาษณ์
                 </span>
-                <span className="font-bold text-slate-900">0 ครั้ง</span>
+                <Button 
+                  size="sm" 
+                  className="bg-blue-50 text-blue-700 font-bold hover:bg-blue-100"
+                  onPress={() => router.push("/history")}
+                >
+                  ดูประวัติ
+                </Button>
               </div>
               <hr className="border-t border-slate-100" />
               <div className="flex justify-between items-center py-2">

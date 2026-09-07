@@ -39,12 +39,12 @@ export default async function ResumePreviewPage() {
   const formattedResume = {
     full_name: profile.full_name || "Unspecified Name",
     email: profile.email,
-    phone: resume.phone,
-    github_url: resume.github_url,
-    linkedin_url: resume.linkedin_url,
-    portfolio_url: resume.portfolio_url,
-    avatar_url: profile.avatar_url,
-    education: resume.education,
+    phone: resume.phone || undefined,
+    github_url: resume.github_url || undefined,
+    linkedin_url: resume.linkedin_url || undefined,
+    portfolio_url: resume.portfolio_url || undefined,
+    avatar_url: profile.avatar_url || undefined,
+    education: resume.education || "",
     skills: Array.isArray(resume.skills) ? (resume.skills as string[]) : [],
     summary: resume.summary || "",
   };
