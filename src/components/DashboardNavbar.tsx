@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Dropdown } from "@heroui/react";
-import { FileIcon } from "lucide-react";
+import { FileIcon, History } from "lucide-react";
 import LogoutAlertDialog from "./LogoutAlertDialog";
 
 interface DashboardNavbarProps {
@@ -43,7 +43,7 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
                   referrerPolicy="no-referrer"
                 />
                 <div className="hidden sm:flex flex-col">
-                  <span className="text-slate-800 text-sm font-bold leading-tight truncate max-w-[150px]">
+                  <span className="text-slate-800 text-sm font-bold leading-tight truncate max-w-37.5">
                     {user.user_metadata?.full_name || "User"}
                   </span>
                   <span className="text-slate-500 text-xs leading-tight">
@@ -56,6 +56,13 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
               <Dropdown.Menu>
                 <Dropdown.Section>
                   <Header>การตั้งค่าบัญชี</Header>
+                  <Dropdown.Item
+                    key="history"
+                    className="cursor-pointer hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    onPress={() => router.push("/history")}
+                  >
+                    ประวัติการสัมภาษณ์
+                  </Dropdown.Item>
                   <Dropdown.Item
                     key="profile"
                     className="cursor-pointer hover:bg-blue-600 hover:text-white transition-all duration-300"

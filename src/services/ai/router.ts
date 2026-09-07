@@ -106,8 +106,7 @@ export async function getHRResponse(
     isJsonResponse: true,
     mockResponse: {
       feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
-      next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ",
-      is_finished: false
+      next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ"
     }
   });
 }

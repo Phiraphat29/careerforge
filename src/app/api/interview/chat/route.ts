@@ -4,7 +4,7 @@ import { getHRResponse } from "@/services/ai/router";
 
 export async function POST(req: Request) {
   try {
-    const { sessionId, turnNumber, answerText } = await req.json();
+    const { sessionId, turnNumber, answerText, messages } = await req.json();
 
     if (!sessionId || !turnNumber || !answerText) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -66,17 +66,31 @@ export async function POST(req: Request) {
     }
 
     // 5. Get Chat History for AI Context
-    const { data: historyLogs } = await supabase
-      .from("interview_logs")
-      .select("turn_number, question_text, answer_text")
-      .eq("session_id", sessionId)
-      .order("turn_number", { ascending: true });
-
     let chatHistory = "";
-    if (historyLogs) {
-      chatHistory = historyLogs.map((log: any) => 
-        `Turn ${log.turn_number}:\nHR: ${log.question_text}\nCandidate: ${log.answer_text || "(No answer)"}`
-      ).join("\n\n");
+    if (messages && Array.isArray(messages) && messages.length > 0) {
+      // Build from client messages
+      const turns: string[] = [];
+      let currentTurn = 1;
+      for (let i = 0; i < messages.length; i += 2) {
+        const aiMsg = messages[i];
+        const userMsg = messages[i + 1];
+        turns.push(`Turn ${currentTurn}:\nHR: ${aiMsg?.content || ""}\nCandidate: ${userMsg?.content || "(No answer)"}`);
+        currentTurn++;
+      }
+      chatHistory = turns.join("\n\n");
+    } else {
+      // Fallback to DB
+      const { data: historyLogs } = await supabase
+        .from("interview_logs")
+        .select("turn_number, question_text, answer_text")
+        .eq("session_id", sessionId)
+        .order("turn_number", { ascending: true });
+
+      if (historyLogs) {
+        chatHistory = historyLogs.map((log: any) => 
+          `Turn ${log.turn_number}:\nHR: ${log.question_text}\nCandidate: ${log.answer_text || "(No answer)"}`
+        ).join("\n\n");
+      }
     }
 
     // 6. Call AI (Agent 2: HR)
@@ -107,7 +121,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      isFinished: aiResponse.is_finished || false,
+      isFinished: false,
       feedback: aiResponse.feedback,
       nextTurnNumber: nextTurnNumber,
       nextQuestion: aiResponse.next_question

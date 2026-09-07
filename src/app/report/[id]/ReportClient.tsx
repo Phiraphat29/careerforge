@@ -3,7 +3,14 @@
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { Card, Button } from "@heroui/react";
-import { Trophy, ArrowLeft, Target, AlertTriangle, Lightbulb } from "lucide-react";
+import {
+  Trophy,
+  ArrowLeft,
+  Target,
+  AlertTriangle,
+  Lightbulb,
+  MessageCircle,
+} from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 
@@ -14,27 +21,43 @@ interface ReportData {
   advice: string;
 }
 
+interface Log {
+  turn_number: number;
+  question_text: string;
+  answer_text: string;
+  ai_feedback: string | null;
+}
+
 interface ReportClientProps {
   user: User;
   reportId: string;
   jobTitle: string;
   reportData: ReportData;
+  logs: Log[];
 }
 
-export default function ReportClient({ user, jobTitle, reportData }: ReportClientProps) {
+export default function ReportClient({
+  user,
+  jobTitle,
+  reportData,
+  logs,
+}: ReportClientProps) {
   const router = useRouter();
-  
+
   // Parse bullets if AI returns a numbered list or bulleted string
   const formatList = (text: string) => {
-    return text.split("\n").filter(line => line.trim().length > 0).map((line, idx) => {
-      // Remove starting bullet (- or *) or numbers
-      const cleanLine = line.replace(/^[\s*\-\d\.]+\s*/, "").trim();
-      return (
-        <li key={idx} className="text-slate-600 leading-relaxed text-sm">
-          {cleanLine}
-        </li>
-      );
-    });
+    return text
+      .split("\n")
+      .filter((line) => line.trim().length > 0)
+      .map((line, idx) => {
+        // Remove starting bullet (- or *) or numbers
+        const cleanLine = line.replace(/^[\s*\-\d\.]+\s*/, "").trim();
+        return (
+          <li key={idx} className="text-slate-600 leading-relaxed text-sm">
+            {cleanLine}
+          </li>
+        );
+      });
   };
 
   const getScoreColor = (score: number) => {
@@ -54,7 +77,7 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <DashboardNavbar user={user} />
-      
+
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in-up">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-10">
@@ -66,7 +89,8 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
             ผลประเมินการสัมภาษณ์
           </h1>
           <p className="text-slate-500 mt-2 text-lg">
-            ตำแหน่ง: <span className="font-semibold text-slate-700">{jobTitle}</span>
+            ตำแหน่ง:{" "}
+            <span className="font-semibold text-slate-700">{jobTitle}</span>
           </p>
         </div>
 
@@ -77,16 +101,22 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
               <h2 className="text-lg font-bold text-slate-700 uppercase tracking-wide mb-6">
                 คะแนนภาพรวม (Overall Score)
               </h2>
-              
-              <div className={`w-48 h-48 rounded-full border-[12px] flex flex-col items-center justify-center ${getScoreRingColor(reportData.overall_score)} shadow-inner mb-6 relative`}>
+
+              <div
+                className={`w-48 h-48 rounded-full border-12 flex flex-col items-center justify-center ${getScoreRingColor(reportData.overall_score)} shadow-inner mb-6 relative`}
+              >
                 <div className="absolute inset-0 rounded-full bg-linear-to-b from-white to-slate-50/50 -z-10" />
-                <span className={`text-5xl font-black tracking-tighter ${getScoreColor(reportData.overall_score)}`}>
+                <span
+                  className={`text-5xl font-black tracking-tighter ${getScoreColor(reportData.overall_score)}`}
+                >
                   {reportData.overall_score}
                 </span>
-                <span className="text-slate-400 font-bold text-sm mt-1">/ 100</span>
+                <span className="text-slate-400 font-bold text-sm mt-1">
+                  / 100
+                </span>
               </div>
-              
-              <p className="text-sm text-slate-500 max-w-[200px] leading-relaxed">
+
+              <p className="text-sm text-slate-500 max-w-50 leading-relaxed">
                 ประเมินจากหลักเกณฑ์ STAR Method และความสอดคล้องกับตำแหน่งงาน
               </p>
             </Card>
@@ -98,7 +128,9 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
             <Card className="bg-white border border-emerald-100 shadow-sm overflow-hidden">
               <div className="bg-emerald-50/80 border-b border-emerald-100 px-5 py-3 flex items-center gap-2">
                 <Target className="w-5 h-5 text-emerald-600" />
-                <h3 className="font-bold text-emerald-800">จุดแข็งที่พบ (Strengths)</h3>
+                <h3 className="font-bold text-emerald-800">
+                  จุดแข็งที่พบ (Strengths)
+                </h3>
               </div>
               <div className="p-5">
                 <ul className="space-y-3 list-disc list-inside">
@@ -111,7 +143,9 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
             <Card className="bg-white border border-amber-100 shadow-sm overflow-hidden">
               <div className="bg-amber-50/80 border-b border-amber-100 px-5 py-3 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-amber-600" />
-                <h3 className="font-bold text-amber-800">สิ่งที่ควรพัฒนา (Areas for Improvement)</h3>
+                <h3 className="font-bold text-amber-800">
+                  สิ่งที่ควรพัฒนา (Areas for Improvement)
+                </h3>
               </div>
               <div className="p-5">
                 <ul className="space-y-3 list-disc list-inside">
@@ -124,7 +158,9 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
             <Card className="bg-white border border-blue-100 shadow-sm overflow-hidden">
               <div className="bg-blue-50/80 border-b border-blue-100 px-5 py-3 flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-blue-600" />
-                <h3 className="font-bold text-blue-800">คำแนะนำจาก HR AI (Advice)</h3>
+                <h3 className="font-bold text-blue-800">
+                  คำแนะนำจาก HR AI (Advice)
+                </h3>
               </div>
               <div className="p-5">
                 <p className="text-slate-600 leading-relaxed text-sm whitespace-pre-wrap">
@@ -133,6 +169,63 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
               </div>
             </Card>
           </div>
+        </div>
+
+        {/* Transcript Section */}
+        <div className="mt-12">
+          <h2 className="text-xl font-extrabold text-slate-800 mb-6 flex items-center gap-2">
+            <MessageCircle className="w-6 h-6 text-indigo-500" />
+            บันทึกการสนทนา (Interview Transcript)
+          </h2>
+          <Card className="bg-white border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+            <div className="p-4 sm:p-6 space-y-8">
+              {logs && logs.length > 0 ? (
+                logs.map((log, idx) => (
+                  <div key={idx} className="space-y-4">
+                    {/* HR Question */}
+                    <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">
+                      <div className="w-8 h-8 rounded-full shrink-0 bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-[10px] border border-blue-200">
+                        HR
+                      </div>
+                      <div className="flex flex-col items-start">
+                        <div className="p-3 sm:p-4 rounded-2xl bg-slate-100 text-slate-800 rounded-tl-sm">
+                          <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+                            {log.question_text}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Candidate Answer */}
+                    <div className="flex gap-3 sm:gap-4 max-w-[90%] ml-auto flex-row-reverse">
+                      <div className="w-8 h-8 rounded-full shrink-0 bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-[10px] border border-slate-300">
+                        ME
+                      </div>
+                      <div className="flex flex-col items-end">
+                        <div className="p-3 sm:p-4 rounded-2xl bg-blue-600 text-white rounded-tr-sm shadow-md">
+                          <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-left">
+                            {log.answer_text || "(No answer provided)"}
+                          </p>
+                        </div>
+
+                        {log.ai_feedback && (
+                          <div className="mt-2 text-xs sm:text-sm bg-indigo-50 border border-indigo-100 text-indigo-700 p-2 sm:p-3 rounded-lg flex items-start gap-2 max-w-full text-left">
+                            <p className="leading-relaxed text-justify">
+                              <b>คำแนะนำ:</b> {log.ai_feedback}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="text-center py-8 text-slate-500">
+                  ไม่พบข้อมูลบันทึกการสนทนา
+                </div>
+              )}
+            </div>
+          </Card>
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
@@ -155,7 +248,7 @@ export default function ReportClient({ user, jobTitle, reportData }: ReportClien
           </Button>
         </div>
       </main>
-      
+
       <Footer />
     </div>
   );

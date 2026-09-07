@@ -4,7 +4,7 @@ import { getEvaluatorResponse } from "@/services/ai/router";
 
 export async function POST(req: Request) {
   try {
-    const { sessionId } = await req.json();
+    const { sessionId, messages } = await req.json();
 
     if (!sessionId) {
       return NextResponse.json({ error: "Missing sessionId" }, { status: 400 });
@@ -41,9 +41,24 @@ export async function POST(req: Request) {
     }
 
     // 3. Format Chat History
-    const chatHistory = historyLogs.map((log: any) => 
-      `Turn ${log.turn_number}:\nHR: ${log.question_text}\nCandidate: ${log.answer_text || "(No answer)"}`
-    ).join("\n\n");
+    let chatHistory = "";
+    if (messages && Array.isArray(messages) && messages.length > 0) {
+      // Use client messages to guarantee accuracy (bypasses RLS update issues)
+      const turns: string[] = [];
+      let currentTurn = 1;
+      for (let i = 0; i < messages.length; i += 2) {
+        const aiMsg = messages[i];
+        const userMsg = messages[i + 1];
+        turns.push(`Turn ${currentTurn}:\nHR: ${aiMsg?.content || ""}\nCandidate: ${userMsg?.content || "(No answer)"}`);
+        currentTurn++;
+      }
+      chatHistory = turns.join("\n\n");
+    } else {
+      // Fallback to DB
+      chatHistory = historyLogs.map((log: any) => 
+        `Turn ${log.turn_number}:\nHR: ${log.question_text}\nCandidate: ${log.answer_text || "(No answer)"}`
+      ).join("\n\n");
+    }
 
     // 4. Call AI (Agent 3: Evaluator)
     const reportData = await getEvaluatorResponse(chatHistory);

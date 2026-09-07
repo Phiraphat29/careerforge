@@ -41,7 +41,12 @@ export default function InterviewClient({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isEvaluating]);
 
+  const hasInitialized = useRef(false);
+
   useEffect(() => {
+    if (hasInitialized.current) return;
+    hasInitialized.current = true;
+
     const initSession = async () => {
       try {
         setLoading(true);
@@ -112,7 +117,10 @@ export default function InterviewClient({
         const evalRes = await fetch("/api/interview/evaluate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId }),
+          body: JSON.stringify({
+            sessionId,
+            messages: [...messages, { role: "user", content: currentAnswer }],
+          }),
         });
         const evalData = await evalRes.json();
         if (!evalRes.ok)
@@ -173,7 +181,7 @@ export default function InterviewClient({
         </div>
 
         {/* Chat Box */}
-        <Card className="flex-1 bg-white border border-slate-200/80 shadow-sm overflow-hidden flex flex-col mb-4 min-h-[400px]">
+        <Card className="flex-1 bg-white border border-slate-200/80 shadow-sm overflow-hidden flex flex-col mb-4 min-h-100">
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
             {loading && (
               <div className="flex flex-col items-center justify-center h-full text-slate-500 gap-3">
@@ -265,14 +273,10 @@ export default function InterviewClient({
               <TextArea
                 placeholder="พิมพ์คำตอบของคุณที่นี่..."
                 value={answer}
-                onChange={setAnswer}
+                onChange={(e) => setAnswer(e.target.value)}
                 disabled={loading || isSending || isEvaluating || !!error}
-                className="flex-1"
-                classNames={{
-                  input: "text-sm sm:text-base resize-none",
-                  inputWrapper: "bg-white border-slate-300 shadow-sm",
-                }}
-                onKeyDown={(e) => {
+                className="flex-1 text-sm sm:text-base resize-none bg-white border-slate-300 shadow-sm rounded-xl p-3"
+                onKeyDown={(e: React.KeyboardEvent<HTMLTextAreaElement>) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
                     handleSend();
@@ -282,12 +286,21 @@ export default function InterviewClient({
               <Button
                 isIconOnly
                 size="lg"
-                className="shrink-0 bg-blue-600 hover:bg-blue-700 shadow-md h-[52px] w-[52px]"
+                className="shrink-0 bg-blue-600 hover:bg-blue-700 shadow-md h-13 w-13"
                 onPress={handleSend}
-                isLoading={isSending || isEvaluating}
-                isDisabled={!answer.trim() || loading || !!error}
+                isDisabled={
+                  !answer.trim() ||
+                  loading ||
+                  !!error ||
+                  isSending ||
+                  isEvaluating
+                }
               >
-                <Send className="w-5 h-5" />
+                {isSending || isEvaluating ? (
+                  <Spinner size="sm" color="current" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
               </Button>
             </div>
             <p className="text-[10px] text-center text-slate-400 mt-2">
