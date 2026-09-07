@@ -1,6 +1,13 @@
+import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ResumePreviewClient from "@/app/resume-preview/ResumePreviewClient";
+
+export const metadata: Metadata = {
+  title: "เรซูเม่ของคุณ | CareerForge",
+  description: "พรีวิวเรซูเม่ฉบับสมบูรณ์ พร้อมตั้งค่าความเป็นส่วนตัว",
+};
+
 
 export default async function ResumePreviewPage({
   searchParams,

@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import RecruiterClient from "./RecruiterClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "ระบบค้นหาผู้สมัคร | CareerForge Employer",
+  description: "หน้าสำหรับ HR และองค์กรในการค้นหาและดูประวัติผู้สมัครที่เหมาะสม",
+};
+
 
 export default async function RecruiterPage() {
   const supabase = await createClient();

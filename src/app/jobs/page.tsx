@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import JobsClient from "./JobsClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "ค้นหางานที่ใช่ | CareerForge",
+  description: "AI จับคู่ทักษะของคุณกับตำแหน่งงานที่เหมาะสมที่สุด พร้อมวิเคราะห์ความสอดคล้อง",
+};
+
 
 export default async function JobsPage() {
   const supabase = await createClient();

@@ -1,6 +1,13 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import ReportClient from "./ReportClient";
+
+export const metadata: Metadata = {
+  title: "ใบประเมินผลสัมภาษณ์ | CareerForge",
+  description: "รายงานผลการสัมภาษณ์งานด้วยหลักการ STAR Method พร้อมคำแนะนำรายข้อ",
+};
+
 
 export default async function ReportPage({
   params,

@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import OnboardClient from "./OnboardClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "สร้างเรซูเม่ | CareerForge",
+  description: "กรอกข้อมูลและให้ AI ช่วยสร้างสรุปประวัติย่อแบบมืออาชีพ",
+};
+
 
 export default async function OnboardingPage() {
     const supabase = await createClient();

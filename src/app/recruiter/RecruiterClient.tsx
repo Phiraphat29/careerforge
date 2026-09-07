@@ -1,11 +1,11 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { Card, Button, Avatar, Chip, AvatarImage } from "@heroui/react";
 import {
   Search,
-  MapPin,
   Briefcase,
   FileText,
   ExternalLink,
@@ -36,6 +36,7 @@ export default function RecruiterClient({
   candidates,
 }: RecruiterClientProps) {
   const router = useRouter();
+  const [searchTerm, setSearchTerm] = useState("");
 
   const getScoreColor = (score: number) => {
     if (score >= 80)
@@ -44,6 +45,17 @@ export default function RecruiterClient({
     if (score >= 40) return "bg-amber-100 text-amber-700 border-amber-200";
     return "bg-red-100 text-red-700 border-red-200";
   };
+
+  const filteredCandidates = useMemo(() => {
+    if (!searchTerm.trim()) return candidates;
+    const term = searchTerm.toLowerCase();
+    return candidates.filter(
+      (c) =>
+        c.fullName.toLowerCase().includes(term) ||
+        c.skills.some((s) => s.toLowerCase().includes(term)) ||
+        (c.jobTitle && c.jobTitle.toLowerCase().includes(term)),
+    );
+  }, [candidates, searchTerm]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -70,16 +82,18 @@ export default function RecruiterClient({
             <Search className="w-5 h-5 text-slate-400 mr-2" />
             <input
               type="text"
-              placeholder="ค้นหาทักษะ, ชื่อ..."
+              placeholder="ค้นหาทักษะ, ชื่อแคนดิเดต, ตำแหน่งงาน"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               className="bg-transparent border-none outline-none text-sm w-full md:w-64 text-slate-700"
             />
           </div>
         </div>
 
         {/* Candidates Grid */}
-        {candidates.length > 0 ? (
+        {filteredCandidates.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {candidates.map((candidate) => (
+            {filteredCandidates.map((candidate) => (
               <Card
                 key={candidate.userId}
                 className="bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow overflow-visible"
@@ -101,13 +115,13 @@ export default function RecruiterClient({
                       </h2>
                       <p className="text-sm text-slate-500 flex items-center gap-1.5 mt-0.5 truncate">
                         <Briefcase className="w-3.5 h-3.5" />
-                        Software Developer
+                        {candidate.jobTitle || "Candidate"}
                       </p>
                     </div>
                   </div>
 
                   {/* Skills Preview */}
-                  <div className="mb-4 flex flex-wrap gap-1.5 h-[52px] overflow-hidden">
+                  <div className="mb-4 flex flex-wrap gap-1.5 h-13 overflow-hidden">
                     {candidate.skills.slice(0, 5).map((skill, idx) => (
                       <Chip
                         key={idx}
@@ -201,11 +215,12 @@ export default function RecruiterClient({
               <Users className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-slate-800 mb-2">
-              ยังไม่มีแคนดิเดตในระบบ
+              {searchTerm ? "ไม่พบแคนดิเดตที่ค้นหา" : "ยังไม่มีแคนดิเดตในระบบ"}
             </h3>
             <p className="text-slate-500 max-w-md mx-auto">
-              ในขณะนี้ยังไม่มีผู้ใช้งานเปิดโปรไฟล์เป็นสาธารณะ
-              โปรดกลับมาตรวจสอบใหม่ในภายหลัง
+              {searchTerm
+                ? "ลองเปลี่ยนคำค้นหาใหม่ เช่น เปลี่ยนชื่อทักษะ หรือชื่อตำแหน่งงาน"
+                : "ในขณะนี้ยังไม่มีผู้ใช้งานเปิดโปรไฟล์เป็นสาธารณะ โปรดกลับมาตรวจสอบใหม่ในภายหลัง"}
             </p>
           </div>
         )}

@@ -1,8 +1,15 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import ProfileClient from "./ProfileClient";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "ตั้งค่าโปรไฟล์ | CareerForge",
+  description: "จัดการข้อมูลส่วนตัวและตั้งค่าบัญชีผู้ใช้",
+};
+
 
 export default async function SettingsProfilePage() {
   const supabase = await createClient();

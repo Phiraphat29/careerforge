@@ -1,6 +1,13 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import InterviewClient from "./InterviewClient";
+
+export const metadata: Metadata = {
+  title: "ห้องสัมภาษณ์ AI | CareerForge",
+  description: "เริ่มฝึกซ้อมสัมภาษณ์งานกับ AI เสมือนจริง พร้อมคำถามเฉพาะเจาะจงตามเรซูเม่",
+};
+
 
 export default async function InterviewPage({
   searchParams,
