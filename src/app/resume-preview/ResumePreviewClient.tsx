@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Chip } from "@heroui/react";
 import {
@@ -15,6 +15,13 @@ import {
   CheckCircle2,
   BookOpen,
 } from "lucide-react";
+import {
+  categorizeSkills,
+  getDynamicCompetencies,
+  parseEducation,
+  formatUrl,
+} from "./skills";
+import { toggleResumeVisibility } from "@/app/actions/consent";
 
 interface ResumeData {
   full_name: string;
@@ -41,23 +48,36 @@ const GithubIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
   </svg>
 );
 
-const LinkedinIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
+const LinkedinIcon = ({
+  className = "w-3.5 h-3.5",
+}: {
+  className?: string;
+}) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z" />
   </svg>
 );
 
-// 🏷️ Import helpers and domain definitions from skills.ts
-import {
-  categorizeSkills,
-  getDynamicCompetencies,
-  parseEducation,
-  formatUrl,
-} from "./skills";
-
-export default function ResumePreviewClient({ resume }: { resume: ResumeData }) {
+export default function ResumePreviewClient({
+  resume,
+  isOwnProfile,
+  isPublicProfile = false,
+}: {
+  resume: ResumeData;
+  isOwnProfile?: boolean;
+  isPublicProfile?: boolean;
+}) {
   const router = useRouter();
   const resumeRef = useRef<HTMLDivElement>(null);
+  const [isPublic, setIsPublic] = useState(isPublicProfile);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const handleToggle = async (val: boolean) => {
+    setIsPublic(val);
+    setIsUpdating(true);
+    await toggleResumeVisibility(val);
+    setIsUpdating(false);
+  };
 
   const handlePrint = () => {
     window.print();
@@ -67,7 +87,7 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
   const dynamicCompetencies = getDynamicCompetencies(resume.skills || []);
   const eduInfo = parseEducation(resume.education || "");
   const isTechMajor = /computer|software|information|tech|data|engineer/i.test(
-    `${eduInfo.school} ${eduInfo.degree}`
+    `${eduInfo.school} ${eduInfo.degree}`,
   );
 
   return (
@@ -76,28 +96,68 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
       <div className="w-full max-w-[210mm] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 print:hidden">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <span>ตรวจทานเรซูเม่ของคุณ</span>
+            <span>
+              {isOwnProfile
+                ? "ตรวจทานเรซูเม่ของคุณ"
+                : `เรซูเม่ของ ${resume.full_name}`}
+            </span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400">
-            จัดรูปแบบให้สวยงาม กระชับ ครบถ้วน พร้อมดาวน์โหลดเป็น PDF 1 แผ่นมาตรฐาน
-          </p>
+          {isOwnProfile && (
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              จัดรูปแบบให้สวยงาม กระชับ ครบถ้วน พร้อมดาวน์โหลดเป็น PDF 1
+              แผ่นมาตรฐาน
+            </p>
+          )}
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+
+        {isOwnProfile && (
+          <div className="flex flex-col gap-3 w-full sm:w-auto items-end">
+            <div className="flex items-center gap-2 bg-slate-900/50 p-2 rounded-lg border border-slate-800">
+              <span className="text-sm font-medium text-slate-300">
+                เปิดเป็นสาธารณะให้บริษัทค้นหา:
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isPublic}
+                disabled={isUpdating}
+                onClick={() => handleToggle(!isPublic)}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-emerald-500" : "bg-slate-600"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
+              >
+                <span className="sr-only">Toggle Public Profile</span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${isPublic ? "translate-x-5" : "translate-x-1"}`}
+                />
+              </button>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <Button
+                onPress={handlePrint}
+                className="w-full sm:w-auto bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
+              >
+                🖨️ พิมพ์เรซูเม่ / เซฟเป็น PDF
+              </Button>
+              <Button
+                onPress={() => {
+                  router.replace("/jobs");
+                }}
+                className="w-full sm:w-auto bg-transparent border border-slate-700 text-slate-200 cursor-pointer transition-all duration-300 hover:opacity-80"
+              >
+                ไปดูตำแหน่งงานที่เหมาะกับคุณ 🚀
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {!isOwnProfile && (
           <Button
-            onPress={handlePrint}
-            className="w-full sm:w-auto bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
+            onPress={() => router.back()}
+            className="bg-slate-800 text-white border border-slate-700"
           >
-            🖨️ พิมพ์เรซูเม่ / เซฟเป็น PDF
+            กลับสู่หน้า Talent Pool
           </Button>
-          <Button
-            onPress={() => {
-              router.replace("/jobs");
-            }}
-            className="w-full sm:w-auto bg-transparent border border-slate-700 text-slate-200 cursor-pointer transition-all duration-300 hover:opacity-80"
-          >
-            ไปดูตำแหน่งงานที่เหมาะกับคุณ 🚀
-          </Button>
-        </div>
+        )}
       </div>
 
       {/* 📄 ตัวกระดาษเรซูเม่ (A4 Proportion: 210mm x 297mm) */}
@@ -126,14 +186,24 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
             {/* ข้อมูลช่องทางติดต่อฝั่งขวา (ใช้ SVG Icons ที่แสดงผลคมชัดทุกเบราว์เซอร์) */}
             <div className="text-left sm:text-right text-xs text-slate-600 space-y-1 print:text-black min-w-50 w-full sm:w-auto">
               <p className="flex items-center justify-start sm:justify-end gap-1.5 font-medium">
-                <Mail size={12} className="text-[#0047AB] shrink-0 print:text-black" />
-                <span className="text-slate-800 print:text-black">{resume.email}</span>
+                <Mail
+                  size={12}
+                  className="text-[#0047AB] shrink-0 print:text-black"
+                />
+                <span className="text-slate-800 print:text-black">
+                  {resume.email}
+                </span>
               </p>
 
               {resume.phone && (
                 <p className="flex items-center justify-start sm:justify-end gap-1.5 font-medium">
-                  <Phone size={12} className="text-[#0047AB] shrink-0 print:text-black" />
-                  <span className="text-slate-800 print:text-black">{resume.phone}</span>
+                  <Phone
+                    size={12}
+                    className="text-[#0047AB] shrink-0 print:text-black"
+                  />
+                  <span className="text-slate-800 print:text-black">
+                    {resume.phone}
+                  </span>
                 </p>
               )}
 
@@ -167,7 +237,10 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
 
               {resume.portfolio_url && (
                 <p className="flex items-center justify-start sm:justify-end gap-1.5 font-medium">
-                  <Globe size={12} className="text-[#0047AB] shrink-0 print:text-black" />
+                  <Globe
+                    size={12}
+                    className="text-[#0047AB] shrink-0 print:text-black"
+                  />
                   <a
                     href={resume.portfolio_url}
                     target="_blank"
@@ -212,7 +285,10 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
                   className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/40 space-y-1 print:border-slate-300 print:bg-transparent"
                 >
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 print:text-black">
-                    <CheckCircle2 size={12} className="text-emerald-600 print:text-black shrink-0" />
+                    <CheckCircle2
+                      size={12}
+                      className="text-emerald-600 print:text-black shrink-0"
+                    />
                     <span>{comp.title}</span>
                   </div>
                   <p className="text-slate-600 leading-normal pl-4 text-[11px] print:text-slate-700">
@@ -267,7 +343,10 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
           {resume.projects && (
             <div className="space-y-2">
               <h2 className="text-xs sm:text-sm font-extrabold text-[#0047AB] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-1 print:text-black print:border-black">
-                <BookOpen size={14} className="text-[#0047AB] print:text-black" />
+                <BookOpen
+                  size={14}
+                  className="text-[#0047AB] print:text-black"
+                />
                 <span>Featured Projects & Experience</span>
               </h2>
               <div className="text-slate-700 leading-relaxed text-xs whitespace-pre-line text-justify p-3 bg-slate-50/50 rounded-lg border border-slate-100 print:p-0 print:border-none print:bg-transparent print:text-black">
@@ -279,7 +358,10 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
           {/* Section 5: Education Background */}
           <div className="space-y-2">
             <h2 className="text-xs sm:text-sm font-extrabold text-[#0047AB] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-1 print:text-black print:border-black">
-              <GraduationCap size={14} className="text-[#0047AB] print:text-black" />
+              <GraduationCap
+                size={14}
+                className="text-[#0047AB] print:text-black"
+              />
               <span>Education Background</span>
             </h2>
 
@@ -314,7 +396,8 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
                   <strong className="font-semibold text-slate-700 print:text-black">
                     Core Coursework:
                   </strong>{" "}
-                  Data Structures & Algorithms, Software Engineering, Database Systems, Computer Networks, Web Development
+                  Data Structures & Algorithms, Software Engineering, Database
+                  Systems, Computer Networks, Web Development
                 </p>
               )}
             </div>
@@ -323,7 +406,10 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
           {/* Section 6: Languages & Work Strengths */}
           <div className="space-y-2">
             <h2 className="text-xs sm:text-sm font-extrabold text-[#0047AB] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-1 print:text-black print:border-black">
-              <Languages size={14} className="text-[#0047AB] print:text-black" />
+              <Languages
+                size={14}
+                className="text-[#0047AB] print:text-black"
+              />
               <span>Languages & Professional Attributes</span>
             </h2>
 
@@ -333,7 +419,8 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
                   Languages:
                 </span>
                 <span className="text-slate-600 print:text-black">
-                  Thai (Native), English (Technical Documentation & Professional Working Proficiency)
+                  Thai (Native), English (Technical Documentation & Professional
+                  Working Proficiency)
                 </span>
               </div>
 
@@ -342,7 +429,8 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
                   Work Style:
                 </span>
                 <span className="text-slate-600 print:text-black">
-                  Analytical Problem Solving, Fast-paced Adaptability, Collaborative Teamwork
+                  Analytical Problem Solving, Fast-paced Adaptability,
+                  Collaborative Teamwork
                 </span>
               </div>
             </div>
@@ -352,13 +440,14 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
         {/* ส่วนท้ายสุดรับรองคุณสมบัติการพิมพ์ */}
         <div className="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 mt-6 print:border-slate-300 print:text-slate-500 print:mt-6">
           <p>
-            I hereby certify that all information provided above is true, complete, and correct to the best of my knowledge.
+            I hereby certify that all information provided above is true,
+            complete, and correct to the best of my knowledge.
           </p>
         </div>
       </div>
 
       {/* ควบคุมขอบเขตกระดาษ A4 ในระบบเครื่องพิมพ์ของบราวเซอร์ */}
-      <style jsx global>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media print {
           @page {
             size: A4 portrait;
@@ -373,8 +462,7 @@ export default function ResumePreviewClient({ resume }: { resume: ResumeData }) 
             print-color-adjust: exact !important;
           }
         }
-      `}</style>
+      `}} />
     </div>
   );
 }
-

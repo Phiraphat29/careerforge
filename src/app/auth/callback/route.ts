@@ -9,7 +9,14 @@ export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url)
   const code = requestUrl.searchParams.get('code')
   const error = requestUrl.searchParams.get('error')
-  const next = requestUrl.searchParams.get('next') || '/onboarding'
+  
+  // Prevent Open Redirect Vulnerability (e.g., next=https://evil.com)
+  const nextParam = requestUrl.searchParams.get('next')
+  let nextPath = '/onboarding'
+  // อนุญาตเฉพาะ Path ที่ขึ้นต้นด้วย '/' และไม่ใช่ '//' (ป้องกัน Protocol-relative URL)
+  if (nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')) {
+    nextPath = nextParam
+  }
   
   if (error || !code) {
     return NextResponse.redirect(new URL('/sign-in', requestUrl.origin))
@@ -21,7 +28,7 @@ export async function GET(request: NextRequest) {
     const cookieStore = await cookies()
     
     // Create a response object to capture cookies
-    const response = NextResponse.redirect(new URL(next, requestUrl.origin))
+    const response = NextResponse.redirect(new URL(nextPath, requestUrl.origin))
     
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,

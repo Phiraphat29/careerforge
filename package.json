@@ -11,26 +11,20 @@
   "dependencies": {
     "@ai-sdk/google": "^3.0.75",
     "@ai-sdk/groq": "^3.0.39",
-    "@ai-sdk/openai": "^3.0.64",
     "@heroui/react": "^3.0.5",
     "@heroui/styles": "^3.0.5",
     "@hookform/resolvers": "^5.2.2",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.106.0",
-    "@tanstack/react-query": "^5.100.11",
     "ai": "^6.0.185",
     "framer-motion": "^12.39.0",
     "lucide-react": "^1.16.0",
     "next": "^16.3.4",
     "react": "19.2.4",
-    "react-audio-voice-recorder": "^2.2.0",
-    "react-confetti": "^6.4.0",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.76.0",
     "react-to-print": "^3.3.0",
-    "react-webcam": "^7.2.0",
-    "zod": "^4.4.3",
-    "zustand": "^5.0.13"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

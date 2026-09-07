@@ -1,6 +1,13 @@
+import { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import HistoryClient from "./HistoryClient";
+
+export const metadata: Metadata = {
+  title: "ประวัติการสัมภาษณ์ | CareerForge",
+  description: "ดูประวัติการสัมภาษณ์งานทั้งหมดของคุณและรายงานผลประเมิน",
+};
+
 
 export default async function HistoryPage() {
   const supabase = await createClient();

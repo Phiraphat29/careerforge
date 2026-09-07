@@ -1,10 +1,4 @@
-import type { Metadata } from 'next';
-import NavBar from './components/NavBar';
-
-export const metadata: Metadata = {
-  title: 'Onboarding - CareerForge',
-  description: 'กรอกข้อมูลเรซูเม่และทักษะของคุณ เพื่อเริ่มต้นฝึกซ้อมสัมภาษณ์งานกับ AI',
-};
+import NavBar from "./components/NavBar";
 
 export default function OnboardingLayout({
   children,
@@ -16,7 +10,7 @@ export default function OnboardingLayout({
       <NavBar />
       <main className="flex-1 flex flex-col relative overflow-hidden">
         {/* Subtle Tech Dot Pattern */}
-        <div 
+        <div
           className="pointer-events-none absolute inset-0 opacity-25 -z-20"
           style={{
             backgroundImage: "radial-gradient(#94a3b8 1px, transparent 1px)",

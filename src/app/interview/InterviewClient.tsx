@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Button, Card, Spinner, TextArea, Avatar } from "@heroui/react";
-import { Send, CheckCircle2, User as UserIcon } from "lucide-react";
+import { Send, CheckCircle2 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 
