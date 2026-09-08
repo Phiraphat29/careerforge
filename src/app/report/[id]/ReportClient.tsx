@@ -39,6 +39,7 @@ interface ReportClientProps {
   isOwnProfile?: boolean;
   isShared?: boolean;
   sessionId: string;
+  difficulty?: string | null;
 }
 
 export default function ReportClient({
@@ -49,6 +50,7 @@ export default function ReportClient({
   isOwnProfile = true,
   isShared = false,
   sessionId,
+  difficulty,
 }: ReportClientProps) {
   const router = useRouter();
   const [isPublic, setIsPublic] = useState(isShared);
@@ -108,6 +110,11 @@ export default function ReportClient({
           <p className="text-slate-500 mt-2 text-lg">
             ตำแหน่ง:{" "}
             <span className="font-semibold text-slate-700">{jobTitle}</span>
+            {difficulty && (
+              <span className="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wide align-middle">
+                Level: {difficulty}
+              </span>
+            )}
           </p>
 
           {isOwnProfile && (

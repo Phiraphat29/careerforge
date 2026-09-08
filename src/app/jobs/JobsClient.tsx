@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
+import DifficultyModal from "@/components/DifficultyModal";
 
 interface RecommendedJob {
   id: string;
@@ -21,6 +22,9 @@ export default function JobsClient({ user }: { user: User }) {
   const [loading, setLoading] = useState(true);
   const [recommendations, setRecommendations] = useState<RecommendedJob[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  const [isDifficultyModalOpen, setIsDifficultyModalOpen] = useState(false);
+  const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchRecommendations = async () => {
@@ -58,9 +62,12 @@ export default function JobsClient({ user }: { user: User }) {
     fetchRecommendations();
   }, [user.id]);
 
-  const handleStartPractice = (jobId: string) => {
-    router.push(`/interview?jobId=${jobId}`);
+  const handleOpenDifficultyModal = (jobId: string) => {
+    setSelectedJobId(jobId);
+    setIsDifficultyModalOpen(true);
   };
+
+
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -198,7 +205,7 @@ export default function JobsClient({ user }: { user: User }) {
                         พร้อมเข้าซ้อมจำลองการตอบคำถามกับ AI แล้วหรือยัง?
                       </p>
                       <Button
-                        onPress={() => handleStartPractice(job.id)}
+                        onPress={() => handleOpenDifficultyModal(job.id)}
                         className="w-full sm:w-auto bg-linear-to-r from-blue-700 to-indigo-600 hover:opacity-80 text-white font-semibold shadow-md transition-all duration-300"
                         size="sm"
                       >
@@ -275,6 +282,13 @@ export default function JobsClient({ user }: { user: User }) {
           </Card>
         </div>
       </main>
+
+      <DifficultyModal
+        isOpen={isDifficultyModalOpen}
+        onOpenChange={setIsDifficultyModalOpen}
+        jobId={selectedJobId}
+      />
+
       <Footer />
     </div>
   );

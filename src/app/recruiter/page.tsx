@@ -58,6 +58,7 @@ export default async function RecruiterPage() {
       .select(`
         user_id,
         session_id,
+        difficulty,
         jobs(title),
         report_cards(report_id, overall_score)
       `)
@@ -85,6 +86,7 @@ export default async function RecruiterPage() {
     let highestScore = null;
     let reportId = null;
     let jobTitle = null;
+    let difficulty = null;
 
     if (session) {
       // Report cards is an array in joined queries
@@ -94,6 +96,7 @@ export default async function RecruiterPage() {
         reportId = report.report_id;
       }
       jobTitle = Array.isArray(session.jobs) ? session.jobs[0]?.title : session.jobs?.title;
+      difficulty = session.difficulty;
     }
 
     return {
@@ -105,6 +108,7 @@ export default async function RecruiterPage() {
       highestScore,
       reportId,
       jobTitle,
+      difficulty,
     };
   });
 

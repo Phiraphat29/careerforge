@@ -1,0 +1,199 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { BrainCircuit, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+interface DifficultyModalProps {
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+  jobId: string | null;
+}
+
+export default function DifficultyModal({
+  isOpen,
+  onOpenChange,
+  jobId,
+}: DifficultyModalProps) {
+  const router = useRouter();
+  const [difficulty, setDifficulty] = useState("intermediate");
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Prevent scrolling and layout shift when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      document.body.style.overflow = "hidden";
+      setDifficulty("intermediate"); // Reset default
+    } else {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const handleStart = () => {
+    if (jobId) {
+      setIsLoading(true);
+      router.push(`/interview?jobId=${jobId}&difficulty=${difficulty}`);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm"
+            onClick={() => !isLoading && onOpenChange(false)}
+          />
+
+          {/* Modal Container */}
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
+              className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header with Icon */}
+              <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+                    <BrainCircuit className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <h3 className="text-xl font-extrabold text-slate-800">
+                    เลือกระดับความยาก
+                  </h3>
+                </div>
+                <button
+                  onClick={() => onOpenChange(false)}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer"
+                  disabled={isLoading}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="p-6 py-5 space-y-4">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                  ระบบจะปรับรูปแบบคำถามและพฤติกรรมของ AI (HR) ตามระดับความยากที่คุณเลือก
+                </p>
+
+                <div className="space-y-3">
+                  <label
+                    className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                      difficulty === "basic"
+                        ? "border-emerald-500 bg-emerald-50/50"
+                        : "border-slate-100 hover:border-slate-200"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      value="basic"
+                      checked={difficulty === "basic"}
+                      onChange={(e) => setDifficulty(e.target.value)}
+                      className="mt-1 accent-emerald-600 cursor-pointer w-4 h-4"
+                    />
+                    <div>
+                      <div className="font-bold text-emerald-700">Basic (ผู้เริ่มต้น)</div>
+                      <div className="text-xs text-slate-500 mt-1">
+                        ใจดี ให้กำลังใจ คำถามเปิดกว้าง ไม่กดดัน และช่วยไกด์แนวทางตอบ
+                      </div>
+                    </div>
+                  </label>
+
+                  <label
+                    className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                      difficulty === "intermediate"
+                        ? "border-blue-500 bg-blue-50/50"
+                        : "border-slate-100 hover:border-slate-200"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      value="intermediate"
+                      checked={difficulty === "intermediate"}
+                      onChange={(e) => setDifficulty(e.target.value)}
+                      className="mt-1 accent-blue-600 cursor-pointer w-4 h-4"
+                    />
+                    <div>
+                      <div className="font-bold text-blue-700">Intermediate (มาตรฐาน)</div>
+                      <div className="text-xs text-slate-500 mt-1">
+                        ถามเชิงพฤติกรรมตามมาตรฐาน HR ทั่วไป เน้นการประยุกต์ใช้จริง
+                      </div>
+                    </div>
+                  </label>
+
+                  <label
+                    className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                      difficulty === "advanced"
+                        ? "border-rose-500 bg-rose-50/50"
+                        : "border-slate-100 hover:border-slate-200"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      value="advanced"
+                      checked={difficulty === "advanced"}
+                      onChange={(e) => setDifficulty(e.target.value)}
+                      className="mt-1 accent-rose-600 cursor-pointer w-4 h-4"
+                    />
+                    <div>
+                      <div className="font-bold text-rose-700">Advanced (ผู้เชี่ยวชาญ)</div>
+                      <div className="text-xs text-slate-500 mt-1">
+                        กดดัน เจาะลึกถึงแก่น ท้าทายความคิด เหมาะสำหรับผู้ที่ต้องการความท้าทายสูงสุด
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="p-6 pt-0 flex justify-end gap-3">
+                <button
+                  onClick={() => onOpenChange(false)}
+                  disabled={isLoading}
+                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  onClick={handleStart}
+                  disabled={isLoading}
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm hover:shadow-md shadow-blue-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                >
+                  {isLoading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>กำลังเตรียมการ...</span>
+                    </>
+                  ) : (
+                    <span>เริ่มสัมภาษณ์ 🚀</span>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}

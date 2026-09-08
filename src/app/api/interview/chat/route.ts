@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     // 1. Get session details and job title
     const { data: session, error: sessionError } = await supabase
       .from("interview_sessions")
-      .select("job_id, jobs(title)")
+      .select("job_id, difficulty, jobs(title)")
       .eq("session_id", sessionId)
       .eq("user_id", user.id)
       .maybeSingle();
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
     }
 
     // 6. Call AI (Agent 2: HR)
-    const aiResponse = await getHRResponse(answerText, jobTitle, skillsString, chatHistory);
+    const aiResponse = await getHRResponse(answerText, jobTitle, skillsString, chatHistory, session.difficulty || "intermediate");
 
     // 7. Update current turn with AI Feedback
     await supabase

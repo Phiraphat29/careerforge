@@ -1,5 +1,6 @@
 import { generateText } from 'ai';
 import { getInterviewPrompt, getInitialQuestionPrompt } from './prompts/interview';
+import { getHintPrompt } from './prompts/hint';
 import { getSummaryPrompt } from './prompts/summary';
 import { getMatchmakerPrompt } from './prompts/matchmaker';
 import { getEvaluatorPrompt } from './prompts/evaluator';
@@ -71,13 +72,13 @@ async function executeWithFallback<T>({
   return mockResponse;
 }
 
-export async function getInitialQuestion(jobTitle: string, userSkills: string) {
+export async function getInitialQuestion(jobTitle: string, userSkills: string, difficulty: string = 'intermediate') {
   const finalPrompt = `จงเริ่มบทสนทนาการสัมภาษณ์ด้วยการทักทายและคำถามแรก`;
 
   return executeWithFallback<any>({
     agentName: "AI Interviewer (Init)",
     prompt: finalPrompt,
-    system: getInitialQuestionPrompt(jobTitle, userSkills),
+    system: getInitialQuestionPrompt(jobTitle, userSkills, difficulty),
     isJsonResponse: true,
     mockResponse: {
       next_question: `สวัสดีครับ ผมเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยครับ`
@@ -91,7 +92,8 @@ export async function getHRResponse(
   userAnswer: string, 
   jobTitle: string, 
   userSkills: string, 
-  chatHistory: string
+  chatHistory: string,
+  difficulty: string = 'intermediate'
 ) {
   const finalPrompt = `
     ประวัติการสัมภาษณ์ที่ผ่านมา: ${chatHistory}
@@ -102,7 +104,7 @@ export async function getHRResponse(
   return executeWithFallback<any>({
     agentName: "AI Interviewer",
     prompt: finalPrompt,
-    system: getInterviewPrompt(jobTitle, userSkills),
+    system: getInterviewPrompt(jobTitle, userSkills, difficulty),
     isJsonResponse: true,
     mockResponse: {
       feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
@@ -162,6 +164,22 @@ export async function getMatchmakerRecommendations(userSkills: string[], jobs: a
         match_reason: "ระบบ AI ขัดข้องชั่วคราว นี่คืองานแนะนำจากระบบสำรองของเรา",
         match_percentage: 75
       }))
+    }
+  });
+}
+
+// -------------------------------------------------
+
+export async function getHintResponse(currentQuestion: string, userSkills: string) {
+  const finalPrompt = `คำถามล่าสุดที่ผู้สมัครนึกคำตอบไม่ออก: "${currentQuestion}"\nจงให้คำใบ้เป็น Guideline สั้นๆ (ไม่เกิน 2-3 ประโยค)`;
+
+  return executeWithFallback<any>({
+    agentName: "The Whisperer (Hint)",
+    prompt: finalPrompt,
+    system: getHintPrompt(userSkills),
+    isJsonResponse: true,
+    mockResponse: {
+      hint: "ระบบคำใบ้ขัดข้อง ลองใช้โครงสร้าง STAR Method ในการตอบคำถามดูนะครับ"
     }
   });
 }

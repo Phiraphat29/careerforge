@@ -24,7 +24,7 @@ export default async function InterviewPage({
     redirect("/sign-in");
   }
 
-  const { jobId } = await searchParams;
+  const { jobId, difficulty } = await searchParams;
 
   if (!jobId || typeof jobId !== "string") {
     redirect("/jobs");
@@ -41,5 +41,5 @@ export default async function InterviewPage({
     redirect("/jobs");
   }
 
-  return <InterviewClient user={user} jobId={jobId} jobTitle={job.title} />;
+  return <InterviewClient user={user} jobId={jobId} jobTitle={job.title} difficulty={typeof difficulty === "string" ? difficulty : "intermediate"} />;
 }
