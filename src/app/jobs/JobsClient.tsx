@@ -67,8 +67,6 @@ export default function JobsClient({ user }: { user: User }) {
     setIsDifficultyModalOpen(true);
   };
 
-
-
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* 🧭 Top Navigation Bar */}
@@ -233,9 +231,9 @@ export default function JobsClient({ user }: { user: User }) {
                 <span className="text-sm text-slate-500">
                   ประวัติการสัมภาษณ์
                 </span>
-                <Button 
-                  size="sm" 
-                  className="bg-blue-50 text-blue-700 font-bold hover:bg-blue-100"
+                <Button
+                  size="sm"
+                  className="bg-blue-50 text-blue-700 font-bold hover:bg-blue-100 transition-all duration-300 cursor-pointer"
                   onPress={() => router.push("/history")}
                 >
                   ดูประวัติ
@@ -267,16 +265,29 @@ export default function JobsClient({ user }: { user: User }) {
           <Card className="bg-blue-50/50 border border-blue-100 p-4 shadow-sm">
             <div className="space-y-3 p-4">
               <h4 className="text-md font-bold text-blue-700 flex items-center gap-1.5">
-                💡 คำแนะนำจากเดฟคู่ใจ
+                💡 คำแนะนำจากผู้พัฒนา
               </h4>
               <p className="text-slate-600 text-xs leading-relaxed">
-                การซ้อมสัมภาษณ์ของพวกเราจะทำการจำลองบทเรียนจริงจำนวน{" "}
-                <b>5 คำถาม</b> ต่อหนึ่งรอบ
+                การซ้อมสัมภาษณ์จะทำการจำลองบทเรียนจริงจำนวน <b>5 คำถาม</b>{" "}
+                ต่อหนึ่งรอบ
                 <br />
                 <br />
-                AI ของพวกเราสวมบทบาทเสมือนเป็น HR ของจริง
+                AI จะสวมบทบาทเสมือนเป็น HR ของจริง
                 กรุณาตอบข้อมูลด้วยภาษาระดับทางการตามหลัก <b>STAR Method</b>{" "}
                 เพื่อสกัดคะแนนสูงสุดมาโชว์ที่กระดานประเมินผล Report Card ครับ!
+                <br />
+                <br />
+                <b>S (Situation)</b>: เล่าบริบทของเหตุการณ์ที่เกิดขึ้นในอดีต
+                ว่าเจอเรื่องอะไร
+                <br />
+                <b>T (Task)</b>: อธิบายเป้าหมายหรือโจทย์ที่เราต้องรับผิดชอบ
+                หรือปัญหาที่ต้องแก้ไขในสถานการณ์นั้น
+                <br />
+                <b>A (Action)</b>: เล่าขั้นตอน วิธีการ หรือสิ่งที่เราลงมือทำจริง
+                ๆ เพื่อแก้ปัญหาหรือบรรลุเป้าหมาย
+                <br />
+                <b>R (Result)</b>: ผลลัพธ์ที่เกิดขึ้นจากการกระทำของเรา
+                มีตัวเลขหรือความสำเร็จที่วัดผลได้ชัดเจน
               </p>
             </div>
           </Card>

@@ -19,23 +19,26 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
   return (
     <>
       <nav className="w-full border-b border-slate-200 bg-white/95 sm:bg-white/80 sm:backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center transition-colors">
-        <div className="flex items-center gap-2">
+        <Button
+          className="flex items-center gap-2 cursor-pointer bg-transparent"
+          onClick={() => router.push("/jobs")}
+        >
           <span className="text-xl font-extrabold bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 bg-clip-text text-transparent tracking-wider uppercase">
             CareerForge
           </span>
-        </div>
+        </Button>
 
         <div className="flex items-center gap-4">
           <Button
             onPress={() => router.push("/recruiter")}
-            className="hidden sm:flex bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200"
+            className="hidden sm:flex bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200 transition-all duration-300 cursor-pointer"
             size="sm"
           >
             <Users className="w-4 h-4" /> Employer Portal
           </Button>
           <Button
             onPress={() => router.push("/resume-preview")}
-            className="hidden sm:flex bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold border border-blue-200"
+            className="hidden sm:flex bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold border border-blue-200 transition-all duration-300 cursor-pointer"
             size="sm"
           >
             <FileIcon className="w-4 h-4" /> My Resume

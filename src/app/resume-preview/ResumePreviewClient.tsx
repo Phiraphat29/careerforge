@@ -177,9 +177,6 @@ export default function ResumePreviewClient({
                 <span className="text-xs sm:text-sm font-extrabold text-[#0047AB] tracking-wide uppercase print:text-black">
                   SOFTWARE DEVELOPER / CANDIDATE FOR IT
                 </span>
-                {/* <span className="hidden sm:inline-block text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-100 print:hidden">
-                  Entry Level
-                </span> */}
               </div>
             </div>
 
@@ -222,13 +219,13 @@ export default function ResumePreviewClient({
               )}
 
               {resume.linkedin_url && (
-                <p className="flex items-center justify-start sm:justify-end gap-1.5 font-medium">
-                  <LinkedinIcon className="w-3 h-3 text-[#0047AB] shrink-0 print:text-black" />
+                <p className="flex items-start justify-start sm:justify-end gap-1.5 font-medium">
+                  <LinkedinIcon className="w-3 h-3 mt-0.5 text-[#0047AB] shrink-0 print:text-black" />
                   <a
                     href={resume.linkedin_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#0047AB] hover:underline font-semibold print:text-black"
+                    className="text-[#0047AB] hover:underline font-semibold print:text-black break-all sm:weap-break-word text-right"
                   >
                     {formatUrl(resume.linkedin_url)}
                   </a>
@@ -447,7 +444,9 @@ export default function ResumePreviewClient({
       </div>
 
       {/* ควบคุมขอบเขตกระดาษ A4 ในระบบเครื่องพิมพ์ของบราวเซอร์ */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         @media print {
           @page {
             size: A4 portrait;
@@ -462,7 +461,9 @@ export default function ResumePreviewClient({
             print-color-adjust: exact !important;
           }
         }
-      `}} />
+      `,
+        }}
+      />
     </div>
   );
 }
