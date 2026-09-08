@@ -34,7 +34,7 @@ export default async function ReportPage({
   const { data: rawReport, error } = await supabase
     .from("report_cards")
     .select(
-      "user_id, overall_score, strengths, weaknesses, advice, session_id, interview_sessions(job_id, jobs(title), is_shared_to_recruiters)",
+      "user_id, overall_score, strengths, weaknesses, advice, session_id, interview_sessions(job_id, difficulty, jobs(title), is_shared_to_recruiters)",
     )
     .eq("report_id", id)
     .maybeSingle();
@@ -83,6 +83,7 @@ export default async function ReportPage({
       isOwnProfile={isOwnProfile}
       isShared={isShared}
       sessionId={report.session_id!}
+      difficulty={report.interview_sessions?.difficulty || null}
     />
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { Card, CardHeader, Button, Chip } from "@heroui/react";
@@ -10,9 +12,11 @@ import {
   Play,
   FileText,
   ArrowLeft,
+  Trash2,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
+import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
 
 interface HistoryClientProps {
   user: User;
@@ -21,6 +25,13 @@ interface HistoryClientProps {
 
 export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   const router = useRouter();
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [sessionToDelete, setSessionToDelete] = useState<string | null>(null);
+
+  const confirmDelete = (sessionId: string) => {
+    setSessionToDelete(sessionId);
+    setIsDeleteDialogOpen(true);
+  };
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -109,6 +120,14 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                         <h3 className="text-lg font-bold text-slate-900 truncate">
                           {jobTitle}
                         </h3>
+                        {session.difficulty && (
+                          <Chip
+                            size="sm"
+                            className="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold h-5 px-1.5 uppercase"
+                          >
+                            {session.difficulty}
+                          </Chip>
+                        )}
                         {isCompleted ? (
                           <Chip
                             size="sm"
@@ -134,6 +153,16 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
 
                     {/* Score / Action */}
                     <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 shrink-0 mt-2 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-0 border-slate-100">
+                      <Button
+                        isIconOnly
+                        variant="ghost"
+                        size="sm"
+                        className="text-red-400 hover:text-red-600 hover:bg-red-50"
+                        onPress={() => confirmDelete(session.session_id)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+
                       {isCompleted ? (
                         <>
                           <div className="flex flex-col items-center">
@@ -176,6 +205,12 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
           </div>
         )}
       </main>
+
+      <DeleteSessionAlertDialog
+        isOpen={isDeleteDialogOpen}
+        onOpenChange={setIsDeleteDialogOpen}
+        sessionId={sessionToDelete}
+      />
 
       <Footer />
     </div>

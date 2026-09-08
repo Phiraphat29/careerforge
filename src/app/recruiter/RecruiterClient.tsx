@@ -24,6 +24,7 @@ interface Candidate {
   highestScore: number | null;
   reportId: string | null;
   jobTitle: string | null;
+  difficulty?: string | null;
 }
 
 interface RecruiterClientProps {
@@ -155,13 +156,18 @@ export default function RecruiterClient({
                     <div
                       className={`flex items-center justify-between px-3 py-2 rounded-lg border ${getScoreColor(candidate.highestScore)} mb-6`}
                     >
-                      <div className="flex items-center gap-1.5">
-                        <Trophy className="w-4 h-4" />
-                        <span className="text-xs font-semibold">
-                          คะแนนสัมภาษณ์ AI
+                      <div className="flex flex-col gap-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <Trophy className="w-4 h-4 shrink-0" />
+                          <span className="text-xs font-semibold">
+                            คะแนนสัมภาษณ์ AI
+                          </span>
+                        </div>
+                        <span className="text-[10px] uppercase font-bold opacity-70 pl-5">
+                          Level: {candidate.difficulty || "INTERMEDIATE"}
                         </span>
                       </div>
-                      <span className="font-bold text-sm">
+                      <span className="font-bold text-base">
                         {candidate.highestScore}/100
                       </span>
                     </div>

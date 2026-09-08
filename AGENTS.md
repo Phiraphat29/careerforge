@@ -14,7 +14,7 @@
 
 ## 🎭 2. AI Personas & Core Roles
 
-AI ในระบบ CareerForge ถูกแบ่งบทบาทการทำงาน (Agents) ออกเป็น 4 หน้าที่หลัก เพื่อให้สอดคล้องกับ User Journey:
+AI ในระบบ CareerForge ถูกแบ่งบทบาทการทำงาน (Agents) ออกเป็น 5 หน้าที่หลัก เพื่อให้สอดคล้องกับ User Journey:
 
 ### Agent 1: The Summary (ผู้เขียนคำโปรย/สรุปประวัติ)
 
@@ -34,7 +34,13 @@ AI ในระบบ CareerForge ถูกแบ่งบทบาทการ�
 - **Input:** `User Resume` + `Job Description (JD)` + `Chat History (Context)`
 - **Behavior:** ถามคำถามเจาะลึกทักษะเฉพาะบุคคล (Personalized) และสามารถตั้งคำถามจี้จุด (Follow-up) จากคำตอบก่อนหน้าของผู้ใช้งานได้
 
-### Agent 4: The Evaluator (ผู้ประเมินผล)
+### Agent 4: The Whisperer (ผู้ช่วยกระซิบ / ให้คำใบ้)
+
+- **หน้าที่:** ให้คำแนะนำเมื่อผู้ใช้ติดขัด (นิ่งเกิน 30 วินาที) โดยดึง Context จากคำถามล่าสุด แต่แยกส่วนจากผู้สัมภาษณ์หลัก เพื่อไม่ให้ผู้สัมภาษณ์ทราบว่าผู้ใช้ได้รับความช่วยเหลือ
+- **Input:** `User Skills` + `Current Question`
+- **Output:** ไกด์ไลน์แบบย่อ (Hint) อิงจาก STAR Method (ไม่บอกคำตอบโดยตรง) เพื่อให้ผู้ใช้คิดต่อได้เอง
+
+### Agent 5: The Evaluator (ผู้ประเมินผล)
 
 - **หน้าที่:** ประมวลผลบทสนทนาทั้งหมดเมื่อสิ้นสุดการสัมภาษณ์ เพื่อออกรายงานประเมินผล (Report Card)
 - **Rule/Guardrail:** ประเมินผลและให้คะแนนโดยอิงจากหลักการ **STAR Method (Situation, Task, Action, Result)**

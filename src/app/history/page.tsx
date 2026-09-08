@@ -22,6 +22,7 @@ export default async function HistoryPage() {
     .from("interview_sessions")
     .select(`
       session_id,
+      difficulty,
       created_at,
       status,
       job_id,

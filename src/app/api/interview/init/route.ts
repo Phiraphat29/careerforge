@@ -4,7 +4,8 @@ import { getInitialQuestion } from "@/services/ai/router";
 
 export async function POST(req: Request) {
   try {
-    const { jobId } = await req.json();
+    const { jobId, difficulty = 'intermediate' } = await req.json();
+    console.log("INIT API RECEIVED DIFFICULTY:", difficulty);
 
     if (!jobId) {
       return NextResponse.json({ error: "Missing jobId" }, { status: 400 });
@@ -46,7 +47,8 @@ export async function POST(req: Request) {
       .insert({
         job_id: jobId,
         user_id: user.id,
-        status: "in_progress"
+        status: "in_progress",
+        difficulty: difficulty
       })
       .select()
       .single();
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
     }
 
     // Call AI to get the first question
-    const aiResponse = await getInitialQuestion(job.title, skillsString);
+    const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty);
 
     // Save the first question to interview_logs
     const { data: log, error: logError } = await supabase

@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Button, Card, Spinner, TextArea, Avatar } from "@heroui/react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Lightbulb } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 
@@ -12,6 +12,7 @@ interface InterviewClientProps {
   user: User;
   jobId: string;
   jobTitle: string;
+  difficulty: string;
 }
 
 interface Message {
@@ -24,6 +25,7 @@ export default function InterviewClient({
   user,
   jobId,
   jobTitle,
+  difficulty,
 }: InterviewClientProps) {
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -35,7 +37,37 @@ export default function InterviewClient({
   const [turn, setTurn] = useState(1);
   const [error, setError] = useState<string | null>(null);
 
+  const [showHintBtn, setShowHintBtn] = useState(false);
+  const [currentHint, setCurrentHint] = useState<string | null>(null);
+  const [isFetchingHint, setIsFetchingHint] = useState(false);
+  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Idle Timer logic
+  useEffect(() => {
+    if (loading || isSending || isEvaluating || !!error || turn > 5) {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      setShowHintBtn(false);
+      return;
+    }
+
+    const resetTimer = () => {
+      setShowHintBtn(false);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = setTimeout(() => {
+        setShowHintBtn(true);
+      }, 30000); // 30 seconds
+    };
+
+    resetTimer();
+
+    window.addEventListener("keydown", resetTimer);
+    return () => {
+      window.removeEventListener("keydown", resetTimer);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    };
+  }, [loading, isSending, isEvaluating, error, turn]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -53,7 +85,7 @@ export default function InterviewClient({
         const res = await fetch("/api/interview/init", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jobId }),
+          body: JSON.stringify({ jobId, difficulty }),
         });
 
         const data = await res.json();
@@ -78,6 +110,8 @@ export default function InterviewClient({
 
     const currentAnswer = answer.trim();
     setAnswer("");
+    setCurrentHint(null);
+    setShowHintBtn(false);
     setMessages((prev) => [...prev, { role: "user", content: currentAnswer }]);
     setIsSending(true);
 
@@ -144,6 +178,30 @@ export default function InterviewClient({
       setAnswer(currentAnswer);
     } finally {
       setIsSending(false);
+    }
+  };
+
+  const handleGetHint = async () => {
+    const lastAiMsg = [...messages].reverse().find(m => m.role === "ai");
+    if (!lastAiMsg) return;
+
+    setIsFetchingHint(true);
+    setCurrentHint(null);
+    try {
+      const res = await fetch("/api/interview/hint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: lastAiMsg.content }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setCurrentHint(data.hint);
+      setShowHintBtn(false);
+    } catch (err: any) {
+      console.error(err);
+      alert("ไม่สามารถดึงคำใบ้ได้: " + err.message);
+    } finally {
+      setIsFetchingHint(false);
     }
   };
 
@@ -267,6 +325,15 @@ export default function InterviewClient({
             <div ref={messagesEndRef} />
           </div>
 
+          {currentHint && (
+            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 animate-fade-in-up">
+              <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+              <div className="text-sm text-amber-800 leading-relaxed">
+                <span className="font-bold">คำใบ้จาก The Whisperer:</span> {currentHint}
+              </div>
+            </div>
+          )}
+
           {/* Input Area */}
           <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200/80 shrink-0">
             <div className="flex gap-2 sm:gap-3 items-end">
@@ -283,6 +350,19 @@ export default function InterviewClient({
                   }
                 }}
               />
+              
+              {showHintBtn && !currentHint && (
+                <Button
+                  isIconOnly
+                  size="lg"
+                  className="shrink-0 bg-amber-100 text-amber-600 hover:bg-amber-200 shadow-sm h-13 w-13 animate-pulse"
+                  onPress={handleGetHint}
+                  isDisabled={isFetchingHint}
+                >
+                  {isFetchingHint ? <Spinner size="sm" color="warning" /> : <Lightbulb className="w-5 h-5" />}
+                </Button>
+              )}
+
               <Button
                 isIconOnly
                 size="lg"
