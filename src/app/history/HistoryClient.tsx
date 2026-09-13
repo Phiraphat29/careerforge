@@ -189,12 +189,12 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                       ) : (
                         <Button
                           onPress={() =>
-                            router.push(`/interview?jobId=${session.job_id}`)
+                            router.push(`/interview/${session.session_id}`)
                           }
                           className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md flex items-center gap-1.5"
                         >
                           <Play className="w-4 h-4" />
-                          ซ้อมสัมภาษณ์ใหม่
+                          สัมภาษณ์ต่อ
                         </Button>
                       )}
                     </div>

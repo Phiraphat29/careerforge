@@ -41,13 +41,14 @@
 1. **The Summary:** ผู้เขียนคำโปรย/สรุปประวัติ
 2. **The Matchmaker:** ผู้ช่วยวิเคราะห์และจับคู่งาน
 3. **The HR Interviewer:** ผู้จำลองการสัมภาษณ์งาน
-4. **The Evaluator:** ผู้ประเมินผลการสัมภาษณ์
+4. **The Whisperer** ผู้ให้คำใบ้ขณะสัมภาษณ์
+5. **The Evaluator:** ผู้ประเมินผลการสัมภาษณ์
 
 ---
 
 ## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
 
-- **Framework:** Next.js 15 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Styling:** Tailwind CSS v4 & HeroUI
 - **Database & Auth:** Supabase (PostgreSQL, Row Level Security, Auth)
 - **AI SDK:** Vercel AI SDK

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BrainCircuit, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { startInterviewSession } from "@/app/actions/interview";
 
 interface DifficultyModalProps {
   isOpen: boolean;
@@ -38,10 +39,17 @@ export default function DifficultyModal({
     };
   }, [isOpen]);
 
-  const handleStart = () => {
+  const handleStart = async () => {
     if (jobId) {
       setIsLoading(true);
-      router.push(`/interview?jobId=${jobId}&difficulty=${difficulty}`);
+      try {
+        const result = await startInterviewSession(jobId, difficulty);
+        router.push(`/interview/${result.sessionId}`);
+      } catch (error) {
+        console.error("Failed to start interview:", error);
+        setIsLoading(false);
+        alert("เกิดข้อผิดพลาดในการสร้างห้องสัมภาษณ์ กรุณาลองใหม่อีกครั้ง");
+      }
     }
   };
 

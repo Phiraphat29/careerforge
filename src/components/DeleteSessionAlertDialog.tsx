@@ -5,6 +5,7 @@ import { AlertTriangle, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { deleteInterviewSession } from "@/app/actions/history";
 import { useRouter } from "next/navigation";
+import { toast } from "@heroui/react";
 
 interface DeleteSessionAlertDialogProps {
   isOpen: boolean;
@@ -45,6 +46,7 @@ export default function DeleteSessionAlertDialog({
     setIsLoading(true);
     try {
       await deleteInterviewSession(sessionId);
+      toast.success("ลบประวัติการสัมภาษณ์เรียบร้อยแล้ว");
       if (onSuccess) onSuccess();
       onOpenChange(false);
       router.refresh();
