@@ -1,0 +1,131 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { Info, X } from "lucide-react";
+import { useState, useEffect } from "react";
+
+interface ShareSessionAlertDialogProps {
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+  onConfirm: () => void;
+}
+
+export default function ShareSessionAlertDialog({
+  isOpen,
+  onOpenChange,
+  onConfirm,
+}: ShareSessionAlertDialogProps) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Prevent scrolling and layout shift when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.paddingRight = "";
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const handleConfirm = async () => {
+    setIsLoading(true);
+    try {
+      await onConfirm();
+      onOpenChange(false);
+    } catch (error: any) {
+      alert("เกิดข้อผิดพลาด: " + error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm"
+            onClick={() => !isLoading && onOpenChange(false)}
+          />
+
+          {/* Modal Container */}
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
+              className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header with Icon */}
+              <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+                    <Info className="w-5 h-5 text-blue-500" />
+                  </div>
+                  <h3 className="text-xl font-extrabold text-slate-800">
+                    ยืนยันการเปิดแชร์รายงาน
+                  </h3>
+                </div>
+                <button
+                  onClick={() => onOpenChange(false)}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+                  disabled={isLoading}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="p-6 py-5">
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  ระบบอนุญาตให้คุณเปิดโชว์รายงานการสัมภาษณ์ได้เพียง <span className="font-bold text-blue-600">1 รายการเท่านั้น</span>
+                  <br />
+                  <span className="text-slate-500 mt-2 inline-block">หากคุณกดยืนยัน รายงานที่คุณเคยเปิดแชร์ไว้ก่อนหน้านี้จะถูกปิดสถานะการแชร์ลงทันที คุณต้องการดำเนินการต่อหรือไม่?</span>
+                </p>
+              </div>
+
+              {/* Footer */}
+              <div className="p-6 pt-0 flex justify-end gap-3">
+                <button
+                  onClick={() => onOpenChange(false)}
+                  disabled={isLoading}
+                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  onClick={handleConfirm}
+                  disabled={isLoading}
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm hover:shadow-md shadow-blue-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                >
+                  {isLoading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>กำลังเปลี่ยน...</span>
+                    </>
+                  ) : (
+                    <span>เปลี่ยนมาเปิดแชร์อันนี้</span>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
