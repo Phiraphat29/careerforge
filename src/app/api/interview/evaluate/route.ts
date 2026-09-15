@@ -4,7 +4,7 @@ import { getEvaluatorResponse } from "@/services/ai/router";
 
 export async function POST(req: Request) {
   try {
-    const { sessionId, messages } = await req.json();
+    const { sessionId, messages, unfocusCount = 0 } = await req.json();
 
     if (!sessionId) {
       return NextResponse.json({ error: "Missing sessionId" }, { status: 400 });
@@ -61,12 +61,12 @@ export async function POST(req: Request) {
     }
 
     // 4. Call AI (Agent 3: Evaluator)
-    const reportData = await getEvaluatorResponse(chatHistory);
+    const reportData = await getEvaluatorResponse(chatHistory, unfocusCount);
 
     // 5. Update Session Status to completed
     await supabase
       .from("interview_sessions")
-      .update({ status: "completed" })
+      .update({ status: "completed", unfocus_count: unfocusCount } as any)
       .eq("session_id", sessionId);
 
     // 6. Save Report Card to DB

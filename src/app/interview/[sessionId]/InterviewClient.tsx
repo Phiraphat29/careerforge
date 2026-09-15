@@ -3,12 +3,14 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
-import { Button, Card, Spinner, Avatar } from "@heroui/react";
-import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound } from "lucide-react";
+import { Button, Card, Spinner, Avatar, Chip } from "@heroui/react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound, AlertTriangle } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
 import InterviewInputArea from "../components/InterviewInputArea";
+import WarningModal from "../components/WarningModal";
 
 interface InterviewClientProps {
   user: User;
@@ -61,7 +63,53 @@ export default function InterviewClient({
   const [isFetchingHint, setIsFetchingHint] = useState(false);
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const [unfocusCount, setUnfocusCount] = useState(0);
+  const [isWarningModalOpen, setIsWarningModalOpen] = useState(false);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const lastUnfocusTime = useRef<number>(0);
+
+  // Load initial unfocus count from sessionStorage
+  useEffect(() => {
+    const savedCount = sessionStorage.getItem(`unfocus_${session.session_id}`);
+    if (savedCount) {
+      setUnfocusCount(parseInt(savedCount, 10));
+    }
+  }, [session.session_id]);
+
+  useEffect(() => {
+    const handleUnfocus = () => {
+      // Avoid triggering when evaluating or already finished
+      if (isEvaluating || turn > 5) return;
+      
+      const now = Date.now();
+      // Debounce by 1 second to prevent double counting from blur + visibilitychange firing at the same time
+      if (now - lastUnfocusTime.current < 1000) return;
+      
+      lastUnfocusTime.current = now;
+      setUnfocusCount((prev) => {
+        const newCount = prev + 1;
+        sessionStorage.setItem(`unfocus_${session.session_id}`, newCount.toString());
+        if (prev === 0) setIsWarningModalOpen(true);
+        return newCount;
+      });
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        handleUnfocus();
+      }
+    };
+
+    window.addEventListener("blur", handleUnfocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("blur", handleUnfocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [isEvaluating, turn]);
 
   // Idle Timer logic
   useEffect(() => {
@@ -106,6 +154,8 @@ export default function InterviewClient({
           sessionId: session.session_id,
           turnNumber: turn,
           answerText: currentAnswer,
+          messages,
+          unfocusCount,
         }),
       });
 
@@ -137,6 +187,7 @@ export default function InterviewClient({
           body: JSON.stringify({
             sessionId: session.session_id,
             messages: [...messages, { role: "user", content: currentAnswer }],
+            unfocusCount: unfocusCount,
           }),
         });
         const evalData = await evalRes.json();
@@ -197,9 +248,18 @@ export default function InterviewClient({
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <DashboardNavbar user={user} />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col h-[calc(100vh-64px)]">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center">
+        {unfocusCount > 0 && (
+          <div className="w-full mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2 rounded-xl flex items-center gap-3 animate-fade-in-up">
+            <AlertTriangle className="w-5 h-5 shrink-0" />
+            <span className="text-sm font-medium">
+              ⚠️ ระบบตรวจพบการสลับหน้าจอไปแล้ว {unfocusCount} ครั้ง (ข้อมูลนี้จะถูกบันทึกลงใบประเมิน)
+            </span>
+          </div>
+        )}
+
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-center bg-white p-4 sm:px-6 rounded-2xl shadow-sm border border-slate-200/80 mb-6 shrink-0">
+        <div className="w-full flex flex-col sm:flex-row justify-between items-center bg-white p-4 sm:px-6 rounded-2xl shadow-sm border border-slate-200/80 mb-6 shrink-0">
           <div>
             <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               🎙️ จำลองสัมภาษณ์:{" "}
@@ -341,6 +401,12 @@ export default function InterviewClient({
         onOpenChange={setIsDeleteDialogOpen}
         sessionId={session.session_id}
         onSuccess={() => router.push("/jobs")}
+      />
+
+      <WarningModal 
+        isOpen={isWarningModalOpen}
+        onOpenChange={setIsWarningModalOpen}
+        unfocusCount={unfocusCount}
       />
     </div>
   );
