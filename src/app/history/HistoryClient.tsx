@@ -4,15 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
-import {
-  Card,
-  CardHeader,
-  Button,
-  Chip,
-  Pagination,
-  Select,
-  ListBox,
-} from "@heroui/react";
+import { Card, Button, Chip } from "@heroui/react";
 import {
   Clock,
   CheckCircle2,
@@ -22,12 +14,13 @@ import {
   ArrowLeft,
   Trash2,
   Globe,
-  Search,
   Filter,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
+import HistoryFilter from "./components/HistoryFilter";
+import HistoryPagination from "./components/HistoryPagination";
 
 interface HistoryClientProps {
   user: User;
@@ -39,14 +32,12 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [sessionToDelete, setSessionToDelete] = useState<string | null>(null);
 
-  // Filters & Pagination State
   const [searchQuery, setSearchQuery] = useState("");
   const [difficultyFilter, setDifficultyFilter] = useState("all");
   const [scoreFilter, setScoreFilter] = useState("all");
   const [page, setPage] = useState(1);
   const ITEMS_PER_PAGE = 6;
 
-  // Filter Logic
   const filteredSessions = useMemo(() => {
     return sessions.filter((session) => {
       const jobTitle = (
@@ -77,7 +68,6 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
     });
   }, [sessions, searchQuery, difficultyFilter, scoreFilter]);
 
-  // Pagination Logic
   const totalPages = Math.ceil(filteredSessions.length / ITEMS_PER_PAGE) || 1;
   const paginatedSessions = filteredSessions.slice(
     (page - 1) * ITEMS_PER_PAGE,
@@ -87,29 +77,6 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   useEffect(() => {
     setPage(1);
   }, [searchQuery, difficultyFilter, scoreFilter]);
-
-  const getPageNumbers = () => {
-    const pages = [];
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      if (page <= 3) {
-        pages.push(1, 2, 3, 4, "...", totalPages);
-      } else if (page >= totalPages - 2) {
-        pages.push(
-          1,
-          "...",
-          totalPages - 3,
-          totalPages - 2,
-          totalPages - 1,
-          totalPages,
-        );
-      } else {
-        pages.push(1, "...", page - 1, page, page + 1, "...", totalPages);
-      }
-    }
-    return pages;
-  };
 
   const confirmDelete = (sessionId: string) => {
     setSessionToDelete(sessionId);
@@ -161,136 +128,14 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
 
         {/* Filter Controls */}
         {sessions.length > 0 && (
-          <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 mb-6 flex flex-col md:flex-row gap-4 items-center">
-            <div className="w-full md:flex-1 relative">
-              <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-                <Search className="w-4 h-4 text-slate-400" />
-              </div>
-              <input
-                type="text"
-                placeholder="ค้นหาตำแหน่งงาน..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 hover:border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-              />
-            </div>
-            <div className="w-full md:w-56 relative">
-              <Select
-                aria-label="ระดับความยาก"
-                selectedKey={difficultyFilter}
-                onSelectionChange={(k) => setDifficultyFilter(k as string)}
-              >
-                <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-blue-500">
-                  <Select.Value />
-                  <Select.Indicator>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-slate-400"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </Select.Indicator>
-                </Select.Trigger>
-                <Select.Popover className="bg-white border border-slate-200 rounded-xl shadow-lg p-1 min-w-(--trigger-width)">
-                  <ListBox className="outline-none flex flex-col gap-1">
-                    <ListBox.Item
-                      id="all"
-                      textValue="ความยาก: ทั้งหมด"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      ความยาก: ทั้งหมด
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="basic"
-                      textValue="Basic"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      Basic
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="intermediate"
-                      textValue="Intermediate"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      Intermediate
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="advanced"
-                      textValue="Advanced"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      Advanced
-                    </ListBox.Item>
-                  </ListBox>
-                </Select.Popover>
-              </Select>
-            </div>
-            <div className="w-full md:w-56 relative">
-              <Select
-                aria-label="ระดับคะแนน"
-                selectedKey={scoreFilter}
-                onSelectionChange={(k) => setScoreFilter(k as string)}
-              >
-                <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-blue-500">
-                  <Select.Value />
-                  <Select.Indicator>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-slate-400"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </Select.Indicator>
-                </Select.Trigger>
-                <Select.Popover className="bg-white border border-slate-200 rounded-xl shadow-lg p-1 min-w-(--trigger-width)">
-                  <ListBox className="outline-none flex flex-col gap-1">
-                    <ListBox.Item
-                      id="all"
-                      textValue="คะแนน: ทั้งหมด"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      คะแนน: ทั้งหมด
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="high"
-                      textValue="High (>=80)"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      High (&gt;=80)
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="medium"
-                      textValue="Medium (50-79)"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      Medium (50-79)
-                    </ListBox.Item>
-                    <ListBox.Item
-                      id="low"
-                      textValue="Low (<50)"
-                      className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
-                    >
-                      Low (&lt;50)
-                    </ListBox.Item>
-                  </ListBox>
-                </Select.Popover>
-              </Select>
-            </div>
-          </div>
+          <HistoryFilter
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            difficultyFilter={difficultyFilter}
+            setDifficultyFilter={setDifficultyFilter}
+            scoreFilter={scoreFilter}
+            setScoreFilter={setScoreFilter}
+          />
         )}
 
         {sessions.length === 0 ? (
@@ -457,52 +302,13 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
         )}
 
         {/* Pagination */}
-        {filteredSessions.length > 0 && totalPages > 1 && (
-          <div className="mt-8 flex justify-center">
-            <Pagination>
-              <Pagination.Summary>
-                Showing {(page - 1) * ITEMS_PER_PAGE + 1}-
-                {Math.min(page * ITEMS_PER_PAGE, filteredSessions.length)} of{" "}
-                {filteredSessions.length} results
-              </Pagination.Summary>
-              <Pagination.Content>
-                <Pagination.Item>
-                  <Pagination.Previous
-                    className="transition-all duration-300 ease-in-out"
-                    onPress={() => setPage((p) => Math.max(1, p - 1))}
-                  >
-                    <Pagination.PreviousIcon />
-                    <span>Previous</span>
-                  </Pagination.Previous>
-                </Pagination.Item>
-                {getPageNumbers().map((p, i) => (
-                  <Pagination.Item key={i}>
-                    {p === "..." ? (
-                      <Pagination.Ellipsis />
-                    ) : (
-                      <Pagination.Link
-                        className="transition-all duration-300 ease-in-out"
-                        isActive={page === p}
-                        onPress={() => setPage(p as number)}
-                      >
-                        {p}
-                      </Pagination.Link>
-                    )}
-                  </Pagination.Item>
-                ))}
-                <Pagination.Item>
-                  <Pagination.Next
-                    className="transition-all duration-300 ease-in-out"
-                    onPress={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  >
-                    <span>Next</span>
-                    <Pagination.NextIcon />
-                  </Pagination.Next>
-                </Pagination.Item>
-              </Pagination.Content>
-            </Pagination>
-          </div>
-        )}
+        <HistoryPagination
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+          totalItems={filteredSessions.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+        />
       </main>
 
       <DeleteSessionAlertDialog

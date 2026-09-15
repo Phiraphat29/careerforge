@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
-import DifficultyModal from "@/components/DifficultyModal";
+import DifficultyModal from "@/app/jobs/components/DifficultyModal";
 
 interface RecommendedJob {
   id: string;
@@ -219,11 +219,10 @@ export default function JobsClient({ user }: { user: User }) {
 
         {/* 🧭 Right Column: Dashboard Quick Actions Panel (1/3 width) */}
         <div className="space-y-6 sticky top-24 self-start">
-          {/* Quick Profile Summary Card */}
           <Card className="bg-white border border-slate-200/80 shadow-sm p-4">
             <CardHeader className="pb-2">
               <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider">
-                🎯 สถิติของคุณ
+                📌 เมนูด่วน
               </h3>
             </CardHeader>
             <div className="p-4 space-y-4">
@@ -242,15 +241,15 @@ export default function JobsClient({ user }: { user: User }) {
               <hr className="border-t border-slate-100" />
               <div className="flex justify-between items-center py-2">
                 <span className="text-sm text-slate-500">
-                  เรซูเม่ที่เสร็จสมบูรณ์
+                  ข้อมูลโปรไฟล์และทักษะ
                 </span>
-                <Chip
+                <Button
                   size="sm"
-                  color="success"
-                  className="text-emerald-700 font-semibold border-emerald-200 bg-emerald-50"
+                  className="bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition-all duration-300 cursor-pointer"
+                  onPress={() => router.push("/settings/profile")}
                 >
-                  Ready 📄
-                </Chip>
+                  อัปเดตข้อมูล
+                </Button>
               </div>
               <hr className="border-t border-slate-100" />
               <Button

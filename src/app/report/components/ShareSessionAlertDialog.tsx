@@ -17,7 +17,6 @@ export default function ShareSessionAlertDialog({
 }: ShareSessionAlertDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
 
-  // Prevent scrolling and layout shift when modal is open
   useEffect(() => {
     if (isOpen) {
       const scrollbarWidth =
@@ -50,7 +49,6 @@ export default function ShareSessionAlertDialog({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -60,7 +58,6 @@ export default function ShareSessionAlertDialog({
             onClick={() => !isLoading && onOpenChange(false)}
           />
 
-          {/* Modal Container */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -70,7 +67,6 @@ export default function ShareSessionAlertDialog({
               className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header with Icon */}
               <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
@@ -89,16 +85,21 @@ export default function ShareSessionAlertDialog({
                 </button>
               </div>
 
-              {/* Body */}
               <div className="p-6 py-5">
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  ระบบอนุญาตให้คุณเปิดโชว์รายงานการสัมภาษณ์ได้เพียง <span className="font-bold text-blue-600">1 รายการเท่านั้น</span>
+                  ระบบอนุญาตให้คุณเปิดโชว์รายงานการสัมภาษณ์ได้เพียง{" "}
+                  <span className="font-bold text-blue-600">
+                    1 รายการเท่านั้น
+                  </span>
                   <br />
-                  <span className="text-slate-500 mt-2 inline-block">หากคุณกดยืนยัน รายงานที่คุณเคยเปิดแชร์ไว้ก่อนหน้านี้จะถูกปิดสถานะการแชร์ลงทันที คุณต้องการดำเนินการต่อหรือไม่?</span>
+                  <span className="text-slate-500 mt-2 inline-block">
+                    หากคุณกดยืนยัน
+                    รายงานที่คุณเคยเปิดแชร์ไว้ก่อนหน้านี้จะถูกปิดสถานะการแชร์ลงทันที
+                    คุณต้องการดำเนินการต่อหรือไม่?
+                  </span>
                 </p>
               </div>
 
-              {/* Footer */}
               <div className="p-6 pt-0 flex justify-end gap-3">
                 <button
                   onClick={() => onOpenChange(false)}

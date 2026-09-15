@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
-import ShareSessionAlertDialog from "@/components/ShareSessionAlertDialog";
+import ShareSessionAlertDialog from "@/app/report/components/ShareSessionAlertDialog";
 import { toggleInterviewVisibility } from "@/app/actions/consent";
 
 interface ReportData {

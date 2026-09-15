@@ -58,7 +58,7 @@ export default async function InterviewSessionPage({
     .eq("session_id", sessionId)
     .order("turn_number", { ascending: true });
 
-  const jobTitle = session.jobs?.title || session.job_id;
+  const jobTitle = session.jobs?.title || session.job_id || "";
 
   return (
     <InterviewClient

@@ -3,11 +3,12 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
-import { Button, Card, Spinner, TextArea, Avatar, toast } from "@heroui/react";
-import { Send, CheckCircle2, Lightbulb, LogOut } from "lucide-react";
+import { Button, Card, Spinner, Avatar } from "@heroui/react";
+import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
+import InterviewInputArea from "../components/InterviewInputArea";
 
 interface InterviewClientProps {
   user: User;
@@ -49,12 +50,6 @@ export default function InterviewClient({
   });
 
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [answer, setAnswer] = useState("");
-  const [isStarMode, setIsStarMode] = useState(false);
-  const [starSituation, setStarSituation] = useState("");
-  const [starTask, setStarTask] = useState("");
-  const [starAction, setStarAction] = useState("");
-  const [starResult, setStarResult] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [isQuitting, setIsQuitting] = useState(false);
@@ -97,32 +92,7 @@ export default function InterviewClient({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isEvaluating]);
 
-  const handleSend = async () => {
-    let currentAnswer = "";
-    if (isStarMode) {
-      const isAllEmpty =
-        !starSituation.trim() &&
-        !starTask.trim() &&
-        !starAction.trim() &&
-        !starResult.trim();
-      if (isAllEmpty || isSending || isEvaluating) return;
-      currentAnswer = `ในสถานการณ์: ${starSituation}\nสิ่งที่ผมรับผิดชอบคือ: ${starTask}\nผมจึง: ${starAction}\nและผลลัพธ์คือ: ${starResult}`;
-    } else {
-      currentAnswer = answer.trim();
-      if (!currentAnswer || isSending || isEvaluating) return;
-    }
-
-    const savedSituation = starSituation;
-    const savedTask = starTask;
-    const savedAction = starAction;
-    const savedResult = starResult;
-    const savedAnswer = answer;
-
-    setAnswer("");
-    setStarSituation("");
-    setStarTask("");
-    setStarAction("");
-    setStarResult("");
+  const handleSend = async (currentAnswer: string): Promise<boolean> => {
     setCurrentHint(null);
     setShowHintBtn(false);
     setMessages((prev) => [...prev, { role: "user", content: currentAnswer }]);
@@ -174,7 +144,7 @@ export default function InterviewClient({
           throw new Error(evalData.error || "Failed to evaluate");
 
         router.push(`/report/${evalData.reportId}`);
-        return;
+        return true;
       }
 
       // Add next AI question
@@ -183,16 +153,13 @@ export default function InterviewClient({
         ...prev,
         { role: "ai", content: data.nextQuestion },
       ]);
+      return true;
     } catch (err: any) {
       console.error(err);
       alert(err.message || "เกิดข้อผิดพลาดในการส่งข้อความ");
       // Remove the user message if it failed so they can try again
       setMessages((prev) => prev.slice(0, -1));
-      setAnswer(savedAnswer);
-      setStarSituation(savedSituation);
-      setStarTask(savedTask);
-      setStarAction(savedAction);
-      setStarResult(savedResult);
+      return false;
     } finally {
       setIsSending(false);
     }
@@ -285,9 +252,15 @@ export default function InterviewClient({
                 className={`flex gap-3 sm:gap-4 max-w-[90%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
               >
                 <Avatar
-                  className={`shrink-0 ${msg.role === "ai" ? "bg-blue-100 text-blue-600" : "bg-slate-200 text-slate-600"}`}
+                  className={`shrink-0 ${msg.role === "ai" ? "bg-slate-100 text-blue-600" : "bg-blue-600 text-slate-100"}`}
                   size="sm"
-                />
+                >
+                  {msg.role === "ai" ? (
+                    <Bot size={24} />
+                  ) : (
+                    <UserRound size={24} />
+                  )}
+                </Avatar>
 
                 <div
                   className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
@@ -344,159 +317,20 @@ export default function InterviewClient({
             <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 animate-fade-in-up">
               <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <div className="text-sm text-amber-800 leading-relaxed">
-                <span className="font-bold">คำใบ้จาก The Whisperer:</span>{" "}
-                {currentHint}
+                <span className="font-bold">คำใบ้</span> {currentHint}
               </div>
             </div>
           )}
 
-          {/* Input Area */}
-          <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200/80 shrink-0 flex flex-col gap-3">
-            <div className="flex justify-end items-center gap-2">
-              <span
-                className="text-xs text-slate-600 font-medium cursor-pointer select-none"
-                onClick={() => setIsStarMode(!isStarMode)}
-              >
-                ช่วยใบ้โครงสร้างคำตอบ (STAR)
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isStarMode}
-                onClick={() => setIsStarMode(!isStarMode)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
-                  isStarMode ? "bg-blue-600" : "bg-slate-300"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                    isStarMode ? "translate-x-4" : "translate-x-0"
-                  }`}
-                />
-              </button>
-            </div>
-
-            <div className="flex gap-2 sm:gap-3 items-end">
-              <div className="flex-1 flex flex-col gap-2">
-                {!isStarMode ? (
-                  <TextArea
-                    placeholder="พิมพ์คำตอบของคุณที่นี่..."
-                    value={answer}
-                    onChange={(e) => setAnswer(e.target.value)}
-                    disabled={isSending || isEvaluating || isQuitting}
-                    className="w-full text-sm sm:text-base resize-none bg-white border-slate-300 shadow-sm rounded-xl p-3 animate-fade-in-up"
-                    onKeyDown={(
-                      e: React.KeyboardEvent<HTMLTextAreaElement>,
-                    ) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSend();
-                      }
-                    }}
-                  />
-                ) : (
-                  <div className="flex flex-col gap-3 bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm animate-fade-in-up">
-                    <div className="flex flex-row items-start gap-2 sm:gap-3">
-                      <label className="text-sm text-slate-700 font-bold shrink-0 mt-2.5 min-w-36 text-right">
-                        สถานการณ์:
-                      </label>
-                      <TextArea
-                        placeholder="<กรอกเหตุการณ์ที่คุณเจอ>"
-                        value={starSituation}
-                        onChange={(e: any) => setStarSituation(e.target.value)}
-                        disabled={isSending || isEvaluating || isQuitting}
-                        className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5"
-                      />
-                    </div>
-                    <div className="flex flex-row items-start gap-2 sm:gap-3">
-                      <label className="text-sm text-slate-700 font-bold shrink-0 mt-2.5 min-w-36 text-right">
-                        หน้าที่ความรับผิดชอบ:
-                      </label>
-                      <TextArea
-                        placeholder="<สิ่งที่คุณต้องทำเพื่อแก้ปัญหา>"
-                        value={starTask}
-                        onChange={(e: any) => setStarTask(e.target.value)}
-                        disabled={isSending || isEvaluating || isQuitting}
-                        className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5"
-                      />
-                    </div>
-                    <div className="flex flex-row items-start gap-2 sm:gap-3">
-                      <label className="text-sm text-slate-700 font-bold shrink-0 mt-2.5 min-w-36 text-right">
-                        การดำเนินการ:
-                      </label>
-                      <TextArea
-                        placeholder="<วิธีที่คุณลงมือทำ>"
-                        value={starAction}
-                        onChange={(e: any) => setStarAction(e.target.value)}
-                        disabled={isSending || isEvaluating || isQuitting}
-                        className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5"
-                      />
-                    </div>
-                    <div className="flex flex-row items-start gap-2 sm:gap-3">
-                      <label className="text-sm text-slate-700 font-bold shrink-0 mt-2.5 min-w-36 text-right">
-                        ผลลัพธ์ที่ได้:
-                      </label>
-                      <TextArea
-                        placeholder="<ผลลัพธ์จากการกระทำของคุณ>"
-                        value={starResult}
-                        onChange={(e: any) => setStarResult(e.target.value)}
-                        disabled={isSending || isEvaluating || isQuitting}
-                        className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2 mb-1 shrink-0">
-                {showHintBtn && !currentHint && (
-                  <Button
-                    isIconOnly
-                    size="lg"
-                    className="bg-amber-100 text-amber-600 hover:bg-amber-200 shadow-sm h-13 w-13 animate-pulse"
-                    onPress={handleGetHint}
-                    isDisabled={isFetchingHint}
-                  >
-                    {isFetchingHint ? (
-                      <Spinner size="sm" color="warning" />
-                    ) : (
-                      <Lightbulb className="w-5 h-5" />
-                    )}
-                  </Button>
-                )}
-
-                <Button
-                  isIconOnly
-                  size="lg"
-                  className="bg-blue-600 hover:bg-blue-700 shadow-md h-13 w-13"
-                  onPress={handleSend}
-                  isDisabled={
-                    (isStarMode
-                      ? !starSituation.trim() &&
-                        !starTask.trim() &&
-                        !starAction.trim() &&
-                        !starResult.trim()
-                      : !answer.trim()) ||
-                    isSending ||
-                    isEvaluating ||
-                    isQuitting
-                  }
-                >
-                  {isSending || isEvaluating ? (
-                    <Spinner size="sm" color="current" />
-                  ) : (
-                    <Send className="w-5 h-5" />
-                  )}
-                </Button>
-              </div>
-            </div>
-            {!isStarMode && (
-              <p className="text-[10px] text-center text-slate-400 mt-2">
-                เคล็ดลับ: สามารถกด Shift + Enter เพื่อขึ้นบรรทัดใหม่
-              </p>
-            )}
-          </div>
+          <InterviewInputArea
+            onSend={handleSend}
+            isSending={isSending}
+            isEvaluating={isEvaluating}
+            isQuitting={isQuitting}
+            showHintBtn={showHintBtn}
+            isFetchingHint={isFetchingHint}
+            handleGetHint={handleGetHint}
+          />
         </Card>
       </main>
 

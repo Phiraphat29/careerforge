@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, X } from "lucide-react";
 import { useState, useEffect } from "react";
-import { deleteInterviewSession } from "@/app/actions/history";
+import { deleteInterviewSession } from "@/app/history/action";
 import { useRouter } from "next/navigation";
 import { toast } from "@heroui/react";
 
@@ -23,7 +23,6 @@ export default function DeleteSessionAlertDialog({
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-  // Prevent scrolling and layout shift when modal is open
   useEffect(() => {
     if (isOpen) {
       const scrollbarWidth =
@@ -42,7 +41,7 @@ export default function DeleteSessionAlertDialog({
 
   const handleDelete = async () => {
     if (!sessionId) return;
-    
+
     setIsLoading(true);
     try {
       await deleteInterviewSession(sessionId);
@@ -61,7 +60,6 @@ export default function DeleteSessionAlertDialog({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -71,7 +69,6 @@ export default function DeleteSessionAlertDialog({
             onClick={() => !isLoading && onOpenChange(false)}
           />
 
-          {/* Modal Container */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -100,16 +97,16 @@ export default function DeleteSessionAlertDialog({
                 </button>
               </div>
 
-              {/* Body */}
               <div className="p-6 py-5">
                 <p className="text-slate-600 text-sm leading-relaxed">
                   คุณแน่ใจหรือไม่ว่าต้องการลบประวัติการสัมภาษณ์นี้?
                   <br />
-                  <span className="text-red-500 font-semibold mt-1 inline-block">ข้อมูลแชทและใบประเมินทั้งหมดจะหายไปและไม่สามารถกู้คืนได้</span>
+                  <span className="text-red-500 font-semibold mt-1 inline-block">
+                    ข้อมูลแชทและใบประเมินทั้งหมดจะหายไปและไม่สามารถกู้คืนได้
+                  </span>
                 </p>
               </div>
 
-              {/* Footer */}
               <div className="p-6 pt-0 flex justify-end gap-3">
                 <button
                   onClick={() => onOpenChange(false)}

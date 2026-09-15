@@ -18,7 +18,7 @@ import {
   X,
   Cpu,
 } from "lucide-react";
-import SignInButton from "@/components/SignInButton";
+import SignInButton from "./components/SignInButton";
 
 function AuthErrorAlert() {
   const searchParams = useSearchParams();
