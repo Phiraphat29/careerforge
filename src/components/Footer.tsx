@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -13,13 +13,13 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-slate-500">
           <span>Created by</span>
           <Link
             href="https://github.com/Phiraphat29"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-slate-800 transition-colors underline underline-offset-2"
+            className="hover:text-slate-800 transition-colors underline underline-offset-2 whitespace-nowrap"
           >
             Phiraphat Loratsachan
           </Link>
@@ -28,7 +28,7 @@ export default function Footer() {
             href="https://github.com/6652410026ThayakornKoomphai"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-slate-800 transition-colors underline underline-offset-2"
+            className="hover:text-slate-800 transition-colors underline underline-offset-2 whitespace-nowrap"
           >
             Thayakorn Koompai
           </Link>

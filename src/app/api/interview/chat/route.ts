@@ -4,7 +4,7 @@ import { getHRResponse } from "@/services/ai/router";
 
 export async function POST(req: Request) {
   try {
-    const { sessionId, turnNumber, answerText, messages } = await req.json();
+    const { sessionId, turnNumber, answerText, messages, unfocusCount } = await req.json();
 
     if (!sessionId || !turnNumber || !answerText) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -42,6 +42,15 @@ export async function POST(req: Request) {
       ? (Array.isArray(resume.skills) ? resume.skills : JSON.parse(resume.skills as string))
       : [];
     const skillsString = skillsArray.join(", ");
+
+    // 2.5 Update unfocus count if provided
+    if (unfocusCount !== undefined) {
+      await supabase
+        .from("interview_sessions")
+        .update({ unfocus_count: unfocusCount } as any)
+        .eq("session_id", sessionId)
+        .eq("user_id", user.id);
+    }
 
     // 3. Save User's Answer to current turn log
     const { error: updateLogError } = await supabase

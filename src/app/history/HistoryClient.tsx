@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
-import { Card, CardHeader, Button, Chip } from "@heroui/react";
+import { Card, Button, Chip } from "@heroui/react";
 import {
   Clock,
   CheckCircle2,
@@ -13,10 +13,14 @@ import {
   FileText,
   ArrowLeft,
   Trash2,
+  Globe,
+  Filter,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
+import HistoryFilter from "./components/HistoryFilter";
+import HistoryPagination from "./components/HistoryPagination";
 
 interface HistoryClientProps {
   user: User;
@@ -27,6 +31,52 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   const router = useRouter();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [sessionToDelete, setSessionToDelete] = useState<string | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [difficultyFilter, setDifficultyFilter] = useState("all");
+  const [scoreFilter, setScoreFilter] = useState("all");
+  const [page, setPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
+
+  const filteredSessions = useMemo(() => {
+    return sessions.filter((session) => {
+      const jobTitle = (
+        session.jobs?.title ||
+        session.job_id ||
+        ""
+      ).toLowerCase();
+      const searchMatch = jobTitle.includes(searchQuery.toLowerCase());
+
+      const diffMatch =
+        difficultyFilter === "all" || session.difficulty === difficultyFilter;
+
+      let scoreMatch = true;
+      const report = Array.isArray(session.report_cards)
+        ? session.report_cards[0]
+        : session.report_cards;
+      const score = report?.overall_score ?? 0;
+
+      if (scoreFilter === "high") scoreMatch = score >= 80;
+      else if (scoreFilter === "medium") scoreMatch = score >= 50 && score < 80;
+      else if (scoreFilter === "low") scoreMatch = score < 50;
+
+      if (scoreFilter !== "all" && session.status !== "completed") {
+        scoreMatch = false;
+      }
+
+      return searchMatch && diffMatch && scoreMatch;
+    });
+  }, [sessions, searchQuery, difficultyFilter, scoreFilter]);
+
+  const totalPages = Math.ceil(filteredSessions.length / ITEMS_PER_PAGE) || 1;
+  const paginatedSessions = filteredSessions.slice(
+    (page - 1) * ITEMS_PER_PAGE,
+    page * ITEMS_PER_PAGE,
+  );
+
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery, difficultyFilter, scoreFilter]);
 
   const confirmDelete = (sessionId: string) => {
     setSessionToDelete(sessionId);
@@ -56,7 +106,6 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
       <DashboardNavbar user={user} />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in-up">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -76,6 +125,18 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
             กลับไปหน้าหางาน
           </Button>
         </div>
+
+        {/* Filter Controls */}
+        {sessions.length > 0 && (
+          <HistoryFilter
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            difficultyFilter={difficultyFilter}
+            setDifficultyFilter={setDifficultyFilter}
+            scoreFilter={scoreFilter}
+            setScoreFilter={setScoreFilter}
+          />
+        )}
 
         {sessions.length === 0 ? (
           <Card className="bg-white border border-slate-200 text-center py-16 shadow-sm">
@@ -99,9 +160,35 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
               </Button>
             </div>
           </Card>
+        ) : filteredSessions.length === 0 ? (
+          <Card className="bg-white border border-slate-200 text-center py-16 shadow-sm">
+            <div className="flex flex-col items-center gap-4 text-slate-500 p-4">
+              <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-2">
+                <Filter className="w-8 h-8 text-slate-400" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                ไม่พบประวัติการสัมภาษณ์ที่ตรงกับเงื่อนไข
+              </h3>
+              <p className="text-sm max-w-md">
+                ลองปรับเปลี่ยนเงื่อนไขการค้นหาหรือตัวกรองอีกครั้ง
+              </p>
+              <Button
+                size="md"
+                variant="ghost"
+                onPress={() => {
+                  setSearchQuery("");
+                  setDifficultyFilter("all");
+                  setScoreFilter("all");
+                }}
+                className="mt-2 font-semibold"
+              >
+                ล้างตัวกรองทั้งหมด
+              </Button>
+            </div>
+          </Card>
         ) : (
-          <div className="space-y-4">
-            {sessions.map((session) => {
+          <div key={`page-${page}`} className="space-y-4 animate-fade-in-up">
+            {paginatedSessions.map((session) => {
               const jobTitle = session.jobs?.title || session.job_id;
               const report = Array.isArray(session.report_cards)
                 ? session.report_cards[0]
@@ -142,6 +229,15 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                             className="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold h-5 px-1.5 uppercase"
                           >
                             In Progress
+                          </Chip>
+                        )}
+                        {session.is_shared_to_recruiters && (
+                          <Chip
+                            size="sm"
+                            className="bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-bold h-5 px-1.5 uppercase ml-1"
+                          >
+                            <Globe className="w-3 h-3 inline-block mr-1" />
+                            Shared
                           </Chip>
                         )}
                       </div>
@@ -189,12 +285,12 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                       ) : (
                         <Button
                           onPress={() =>
-                            router.push(`/interview?jobId=${session.job_id}`)
+                            router.push(`/interview/${session.session_id}`)
                           }
                           className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md flex items-center gap-1.5"
                         >
                           <Play className="w-4 h-4" />
-                          ซ้อมสัมภาษณ์ใหม่
+                          สัมภาษณ์ต่อ
                         </Button>
                       )}
                     </div>
@@ -204,6 +300,15 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
             })}
           </div>
         )}
+
+        {/* Pagination */}
+        <HistoryPagination
+          page={page}
+          setPage={setPage}
+          totalPages={totalPages}
+          totalItems={filteredSessions.length}
+          itemsPerPage={ITEMS_PER_PAGE}
+        />
       </main>
 
       <DeleteSessionAlertDialog

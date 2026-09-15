@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Dropdown } from "@heroui/react";
-import { FileIcon, History, Users } from "lucide-react";
+import { FileUser, Users } from "lucide-react";
 import LogoutAlertDialog from "./LogoutAlertDialog";
 
 interface DashboardNavbarProps {
@@ -34,14 +34,14 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
             className="hidden sm:flex bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200 transition-all duration-300 cursor-pointer"
             size="sm"
           >
-            <Users className="w-4 h-4" /> Employer Portal
+            <Users className="w-4 h-4" /> สำหรับผู้ว่าจ้าง
           </Button>
           <Button
             onPress={() => router.push("/resume-preview")}
             className="hidden sm:flex bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold border border-blue-200 transition-all duration-300 cursor-pointer"
             size="sm"
           >
-            <FileIcon className="w-4 h-4" /> My Resume
+            <FileUser className="w-4 h-4" /> เรซูเม่ของฉัน
           </Button>
           <Dropdown>
             <Dropdown.Trigger>
@@ -64,6 +64,24 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
             </Dropdown.Trigger>
             <Dropdown.Popover>
               <Dropdown.Menu>
+                <Dropdown.Section className="sm:hidden border-b border-slate-200 pb-2 mb-2">
+                  <Header>ทางลัด</Header>
+                  <Dropdown.Item
+                    key="employer_portal"
+                    className="cursor-pointer hover:bg-indigo-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    onPress={() => router.push("/recruiter")}
+                  >
+                    สำหรับผู้ว่าจ้าง
+                  </Dropdown.Item>
+                  <Dropdown.Item
+                    key="my_resume"
+                    className="cursor-pointer hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    onPress={() => router.push("/resume-preview")}
+                  >
+                    เรซูเม่ของฉัน
+                  </Dropdown.Item>
+                </Dropdown.Section>
+
                 <Dropdown.Section>
                   <Header>การตั้งค่าบัญชี</Header>
                   <Dropdown.Item

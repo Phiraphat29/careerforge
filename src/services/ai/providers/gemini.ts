@@ -4,5 +4,5 @@ const google = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-// Gemini 3.5 Flash-Lite (Primary)
+// Gemini 3.1 Flash-Lite (Primary)
 export const geminiModel = google('gemini-3.1-flash-lite');

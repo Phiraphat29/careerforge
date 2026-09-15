@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BrainCircuit, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { startInterviewSession } from "@/app/interview/action";
 
 interface DifficultyModalProps {
   isOpen: boolean;
@@ -20,14 +21,13 @@ export default function DifficultyModal({
   const [difficulty, setDifficulty] = useState("intermediate");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Prevent scrolling and layout shift when modal is open
   useEffect(() => {
     if (isOpen) {
       const scrollbarWidth =
         window.innerWidth - document.documentElement.clientWidth;
       document.body.style.paddingRight = `${scrollbarWidth}px`;
       document.body.style.overflow = "hidden";
-      setDifficulty("intermediate"); // Reset default
+      setDifficulty("intermediate");
     } else {
       document.body.style.paddingRight = "";
       document.body.style.overflow = "";
@@ -38,10 +38,17 @@ export default function DifficultyModal({
     };
   }, [isOpen]);
 
-  const handleStart = () => {
+  const handleStart = async () => {
     if (jobId) {
       setIsLoading(true);
-      router.push(`/interview?jobId=${jobId}&difficulty=${difficulty}`);
+      try {
+        const result = await startInterviewSession(jobId, difficulty);
+        router.push(`/interview/${result.sessionId}`);
+      } catch (error) {
+        console.error("Failed to start interview:", error);
+        setIsLoading(false);
+        alert("เกิดข้อผิดพลาดในการสร้างห้องสัมภาษณ์ กรุณาลองใหม่อีกครั้ง");
+      }
     }
   };
 
@@ -49,7 +56,6 @@ export default function DifficultyModal({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -59,7 +65,6 @@ export default function DifficultyModal({
             onClick={() => !isLoading && onOpenChange(false)}
           />
 
-          {/* Modal Container */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -69,7 +74,6 @@ export default function DifficultyModal({
               className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header with Icon */}
               <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
@@ -88,10 +92,10 @@ export default function DifficultyModal({
                 </button>
               </div>
 
-              {/* Body */}
               <div className="p-6 py-5 space-y-4">
                 <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                  ระบบจะปรับรูปแบบคำถามและพฤติกรรมของ AI (HR) ตามระดับความยากที่คุณเลือก
+                  ระบบจะปรับรูปแบบคำถามและพฤติกรรมของ AI (HR)
+                  ตามระดับความยากที่คุณเลือก
                 </p>
 
                 <div className="space-y-3">
@@ -111,9 +115,12 @@ export default function DifficultyModal({
                       className="mt-1 accent-emerald-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-emerald-700">Basic (ผู้เริ่มต้น)</div>
+                      <div className="font-bold text-emerald-700">
+                        Basic (ผู้เริ่มต้น)
+                      </div>
                       <div className="text-xs text-slate-500 mt-1">
-                        ใจดี ให้กำลังใจ คำถามเปิดกว้าง ไม่กดดัน และช่วยไกด์แนวทางตอบ
+                        ใจดี ให้กำลังใจ คำถามเปิดกว้าง ไม่กดดัน
+                        และช่วยไกด์แนวทางตอบ
                       </div>
                     </div>
                   </label>
@@ -134,9 +141,12 @@ export default function DifficultyModal({
                       className="mt-1 accent-blue-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-blue-700">Intermediate (มาตรฐาน)</div>
+                      <div className="font-bold text-blue-700">
+                        Intermediate (มาตรฐาน)
+                      </div>
                       <div className="text-xs text-slate-500 mt-1">
-                        ถามเชิงพฤติกรรมตามมาตรฐาน HR ทั่วไป เน้นการประยุกต์ใช้จริง
+                        ถามเชิงพฤติกรรมตามมาตรฐาน HR ทั่วไป
+                        เน้นการประยุกต์ใช้จริง
                       </div>
                     </div>
                   </label>
@@ -157,16 +167,18 @@ export default function DifficultyModal({
                       className="mt-1 accent-rose-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-rose-700">Advanced (ผู้เชี่ยวชาญ)</div>
+                      <div className="font-bold text-rose-700">
+                        Advanced (ผู้เชี่ยวชาญ)
+                      </div>
                       <div className="text-xs text-slate-500 mt-1">
-                        กดดัน เจาะลึกถึงแก่น ท้าทายความคิด เหมาะสำหรับผู้ที่ต้องการความท้าทายสูงสุด
+                        กดดัน เจาะลึกถึงแก่น ท้าทายความคิด
+                        เหมาะสำหรับผู้ที่ต้องการความท้าทายสูงสุด
                       </div>
                     </div>
                   </label>
                 </div>
               </div>
 
-              {/* Footer */}
               <div className="p-6 pt-0 flex justify-end gap-3">
                 <button
                   onClick={() => onOpenChange(false)}

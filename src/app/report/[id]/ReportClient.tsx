@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
+import ShareSessionAlertDialog from "@/app/report/components/ShareSessionAlertDialog";
 import { toggleInterviewVisibility } from "@/app/actions/consent";
 
 interface ReportData {
@@ -55,11 +56,23 @@ export default function ReportClient({
   const router = useRouter();
   const [isPublic, setIsPublic] = useState(isShared);
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   const handleToggle = async (val: boolean) => {
-    setIsPublic(val);
+    if (val) {
+      setIsShareModalOpen(true);
+    } else {
+      setIsUpdating(true);
+      setIsPublic(false);
+      await toggleInterviewVisibility(sessionId, false);
+      setIsUpdating(false);
+    }
+  };
+
+  const handleConfirmShare = async () => {
     setIsUpdating(true);
-    await toggleInterviewVisibility(sessionId, val);
+    setIsPublic(true);
+    await toggleInterviewVisibility(sessionId, true);
     setIsUpdating(false);
   };
 
@@ -299,6 +312,12 @@ export default function ReportClient({
           )}
         </div>
       </main>
+
+      <ShareSessionAlertDialog
+        isOpen={isShareModalOpen}
+        onOpenChange={setIsShareModalOpen}
+        onConfirm={handleConfirmShare}
+      />
 
       <Footer />
     </div>

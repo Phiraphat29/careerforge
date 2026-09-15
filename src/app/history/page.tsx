@@ -26,6 +26,7 @@ export default async function HistoryPage() {
       created_at,
       status,
       job_id,
+      is_shared_to_recruiters,
       jobs (
         title
       ),

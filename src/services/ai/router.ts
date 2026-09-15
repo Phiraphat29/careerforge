@@ -115,13 +115,13 @@ export async function getHRResponse(
 
 // -------------------------------------------------
 
-export async function getEvaluatorResponse(chatHistory: string) {
-  const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ: ${chatHistory}\nจงประเมินผลผู้สมัครและให้คะแนนตามหลัก STAR Method`;
+export async function getEvaluatorResponse(chatHistory: string, unfocusCount: number = 0) {
+  const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ: ${chatHistory}\nจำนวนครั้งที่ผู้สมัครสลับหน้าจอ (Unfocus): ${unfocusCount} ครั้ง\nจงประเมินผลผู้สมัครและให้คะแนนตามหลัก STAR Method`;
 
   return executeWithFallback<any>({
     agentName: "AI Evaluator",
     prompt: finalPrompt,
-    system: getEvaluatorPrompt(),
+    system: getEvaluatorPrompt(unfocusCount),
     isJsonResponse: true,
     timeoutMs: 15000, // ให้เวลาคิดมากขึ้นสำหรับการประเมิน
     mockResponse: {

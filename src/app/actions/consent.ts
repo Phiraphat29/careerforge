@@ -38,6 +38,14 @@ export async function toggleInterviewVisibility(sessionId: string, isShared: boo
       return { error: "Unauthorized" };
     }
 
+    if (isShared) {
+      // Turn off all other shared sessions for this user first
+      await supabase
+        .from("interview_sessions")
+        .update({ is_shared_to_recruiters: false })
+        .eq("user_id", user.id);
+    }
+
     const { error } = await supabase
       .from("interview_sessions")
       .update({ is_shared_to_recruiters: isShared })
