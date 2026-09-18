@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   Bot,
-  Star,
+  UserRound,
   Award,
   Zap,
   Briefcase,
@@ -189,31 +189,31 @@ export default function SignInClient() {
         </div>
 
         {/* Right Section: AI Product Preview & Live Showcase (Desktop view) */}
-        <div className="hidden lg:flex flex-1 relative bg-linear-to-r from-slate-950 via-[#0B1528] to-[#101b33] p-12 xl:p-16 flex-col justify-between overflow-hidden border-l border-slate-800">
+        <div className="hidden lg:flex flex-1 relative bg-white p-12 xl:p-16 flex-col justify-between overflow-hidden border-l border-slate-200/80">
           {/* Background Tech Mesh & Glow Elements */}
-          <div className="pointer-events-none absolute -top-20 -right-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-glow" />
-          <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl animate-glow delay-500" />
+          <div className="pointer-events-none absolute -top-20 -right-20 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl animate-glow" />
+          <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-indigo-400/10 rounded-full blur-3xl animate-glow delay-500" />
           <div
-            className="pointer-events-none absolute inset-0 opacity-15"
+            className="pointer-events-none absolute inset-0 opacity-[0.035]"
             style={{
-              backgroundImage: "radial-gradient(#3b82f6 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
+              backgroundImage: "radial-gradient(#1e293b 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
             }}
           />
 
           {/* Showcase Header */}
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-blue-300 text-xs font-semibold tracking-wide uppercase mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4 shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
               <span>AI INTERVIEW SIMULATION PREVIEW</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-white tracking-tight leading-snug">
+            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
               ซ้อมสัมภาษณ์เหมือนจริง <br />
-              <span className="bg-linear-to-r from-blue-400 via-indigo-300 to-sky-300 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-500 bg-clip-text text-transparent">
                 พร้อมวิเคราะห์ผลแบบเรียลไทม์
               </span>
             </h2>
-            <p className="text-slate-400 text-sm leading-relaxed mt-2 max-w-lg">
+            <p className="text-slate-600 text-sm leading-relaxed mt-2 max-w-lg">
               ระบบจำลองห้องสัมภาษณ์แบบ Turn-based โดย AI
               จะตั้งคำถามเจาะลึกเฉพาะบุคคล พร้อมให้คะแนนและชี้แนะทันที
             </p>
@@ -221,90 +221,71 @@ export default function SignInClient() {
 
           {/* Showcase Interactive Window Card */}
           <div className="relative z-10 my-8">
-            <div className="bg-slate-900/90 rounded-2xl border border-slate-700/80 shadow-2xl backdrop-blur-xl overflow-hidden animate-fade-in-scale">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/70 overflow-hidden animate-fade-in-scale">
               {/* Window Header Bar */}
-              <div className="h-9 bg-slate-950/80 border-b border-slate-800/80 px-4 flex items-center justify-between">
+              <div className="h-9 bg-slate-50/90 border-b border-slate-200/80 px-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                  <span className="text-xs text-slate-400 font-mono ml-2">
-                    Mock Interview Session #01
+                  <div className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                  <span className="text-xs text-slate-600 font-mono ml-2 font-medium">
+                    Mock Interview Session: Frontend Developer
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/60">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/80">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>AI Active</span>
                 </div>
               </div>
 
-              {/* Chat Conversation Preview */}
-              <div className="p-5 space-y-4 font-sans text-xs">
-                {/* HR Question Message */}
+              {/* Chat Conversation Preview (Harmonized, Staggered & Clean) */}
+              <div className="p-5 space-y-4 font-sans text-xs sm:text-[13px] bg-slate-50/50">
+                {/* 1. AI HR Question Message */}
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-linear-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shrink-0 shadow-md">
+                  <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
                     <Bot className="w-4 h-4" />
                   </div>
-                  <div className="flex-1 bg-slate-800/90 border border-slate-700/70 rounded-2xl rounded-tl-sm p-3.5 text-slate-200 leading-relaxed shadow-sm">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-blue-400 text-[11px]">
-                        AI Interviewer (HR Lead)
-                      </span>
-                      <span className="text-[10px] text-slate-500">
-                        คำถามที่ 2/5
-                      </span>
-                    </div>
+                  <div className="max-w-[80%] bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs p-3.5 text-slate-800 leading-relaxed shadow-2xs">
                     <p>
-                      &ldquo;จากประสบการณ์ที่คุณเคยทำโปรเจกต์ระบบมีผู้ใช้งานสูง
-                      ช่วยเล่าเหตุการณ์ที่คุณต้องรับมือกับปัญหาคอขวด
-                      (Bottleneck) ให้ฟังหน่อยครับ?&rdquo;
+                      &ldquo;สวัสดีครับ ช่วยแนะนำตัวสั้นๆ และเล่าประสบการณ์พัฒนาเว็บด้วย Next.js และ Tailwind CSS ให้ฟังหน่อยครับ&rdquo;
                     </p>
                   </div>
                 </div>
 
-                {/* Candidate Answer Message */}
+                {/* 2. Candidate Answer Message with HR Advice */}
                 <div className="flex items-start gap-3 justify-end">
-                  <div className="flex-1 bg-blue-600/20 border border-blue-500/40 rounded-2xl rounded-tr-sm p-3.5 text-slate-200 leading-relaxed shadow-sm max-w-sm">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] text-blue-400">
-                        คำตอบของคุณ
-                      </span>
-                      <span className="text-[10px] text-emerald-400 font-semibold">
-                        STAR Method Match
-                      </span>
+                  <div className="max-w-[80%] flex flex-col items-end">
+                    <div className="bg-linear-to-r from-blue-600 to-indigo-600 border border-blue-500/20 rounded-2xl rounded-tr-xs p-3.5 text-white leading-relaxed shadow-md shadow-blue-500/20 w-full">
+                      <p className="text-white">
+                        &ldquo;ผมพัฒนาเว็บด้วย Next.js และ Tailwind CSS โดยเน้นโค้ดที่คลีน โหลดไว และ UX/UI ที่ตอบโจทย์ผู้ใช้งานจริงครับ&rdquo;
+                      </p>
                     </div>
-                    <p className="text-slate-300">
-                      &ldquo;ผมใช้เทคนิควิเคราะห์ Root Cause โดยเริ่มจากทำ
-                      Database Indexing และใส่ Caching Layer ส่งผลให้ Response
-                      Time ลดลง 65%...&rdquo;
-                    </p>
+
+                    {/* HR Feedback Box */}
+                    <div className="mt-2 w-full text-xs bg-indigo-50 border border-indigo-100 text-indigo-900 p-2.5 sm:p-3 rounded-xl flex items-start gap-2.5 text-left shadow-2xs">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                      <p className="text-[11px] leading-relaxed">
+                        <strong className="font-semibold text-indigo-950">คำแนะนำจาก HR:</strong>{" "}
+                        ตอบได้ตรงประเด็น เห็นภาพทักษะและผลลัพธ์การทำงานชัดเจนครับ
+                      </p>
+                    </div>
                   </div>
-                  <div className="w-8 h-8 rounded-xl bg-slate-700 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0 font-bold text-xs">
-                    YOU
+
+                  <div className="w-8 h-8 rounded-full bg-blue-600 border border-blue-400/40 flex items-center justify-center text-white shrink-0 shadow-md shadow-blue-500/20 mt-0.5">
+                    <UserRound className="w-4.5 h-4.5" />
                   </div>
                 </div>
 
-                {/* Live AI Feedback Card */}
-                <div className="bg-linear-to-r from-blue-950/80 to-indigo-950/80 border border-blue-500/30 rounded-xl p-3.5 text-slate-200 shadow-lg">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5">
-                      <Award className="w-4 h-4 text-amber-400" />
-                      <span className="font-bold text-amber-300 text-xs">
-                        การประเมินเบื้องต้น (STAR Score: 94%)
-                      </span>
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
-                      ยอดเยี่ยม
-                    </span>
+                {/* 3. AI HR Follow-up Question */}
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
+                    <Bot className="w-4 h-4" />
                   </div>
-                  <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2">
-                    <div className="bg-linear-to-r from-blue-500 to-emerald-400 h-full w-[94%] rounded-full" />
+                  <div className="max-w-[80%] bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs p-3.5 text-slate-800 leading-relaxed shadow-2xs">
+                    <p>
+                      &ldquo;หากดีไซน์มีความซับซ้อนจนกระทบต่อ Performance คุณมีแนวทางสื่อสารและปรับจูนกับทีมดีไซน์อย่างไรครับ?&rdquo;
+                    </p>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-snug">
-                    💡 <strong>คำแนะนำ:</strong> อธิบาย Action และ Result
-                    ได้ชัดเจนมาก หากเสริมส่วนของ Task
-                    หรือเป้าหมายของทีมอีกนิดจะสมบูรณ์แบบ
-                  </p>
                 </div>
               </div>
             </div>
@@ -312,36 +293,30 @@ export default function SignInClient() {
 
           {/* Bottom Feature Badges & Testimonial */}
           <div className="relative z-10 grid grid-cols-3 gap-3">
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-              <Cpu className="w-4 h-4 text-blue-400 mx-auto mb-1" />
-              <div className="text-[11px] font-bold text-slate-200">
+            <div className="bg-white border border-slate-200/80 rounded-xl p-3 text-center shadow-xs">
+              <Cpu className="w-4 h-4 text-blue-600 mx-auto mb-1" />
+              <div className="text-[11px] font-bold text-slate-800">
                 Multi-Model AI
               </div>
-              <div className="text-[10px] text-slate-400">
+              <div className="text-[10px] text-slate-500">
                 Gemini & Groq Router
               </div>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-              <TrendingUp className="w-4 h-4 text-indigo-400 mx-auto mb-1" />
-              <div className="text-[11px] font-bold text-slate-200">
+            <div className="bg-white border border-slate-200/80 rounded-xl p-3 text-center shadow-xs">
+              <TrendingUp className="w-4 h-4 text-indigo-600 mx-auto mb-1" />
+              <div className="text-[11px] font-bold text-slate-800">
                 STAR Method
               </div>
-              <div className="text-[10px] text-slate-400">เกณฑ์มาตรฐานสากล</div>
+              <div className="text-[10px] text-slate-500">เกณฑ์มาตรฐานสากล</div>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-              <div className="flex justify-center text-amber-400 mb-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
+            <div className="bg-white border border-slate-200/80 rounded-xl p-3 text-center shadow-xs">
+              <Award className="w-4 h-4 text-emerald-600 mx-auto mb-1" />
+              <div className="text-[11px] font-bold text-slate-800">
+                Instant Report
               </div>
-              <div className="text-[11px] font-bold text-slate-200">
-                ความมั่นใจ +80%
-              </div>
-              <div className="text-[10px] text-slate-400">จากผู้ใช้งานจริง</div>
+              <div className="text-[10px] text-slate-500">วิเคราะห์ผลทันที</div>
             </div>
           </div>
         </div>
