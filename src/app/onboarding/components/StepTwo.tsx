@@ -42,7 +42,7 @@ export default function StepTwo() {
       {/* Step Header */}
       <div>
         <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <GraduationCap className="w-5 h-5 text-blue-600" />
+          <GraduationCap className="w-5 h-5 text-primary-600" />
           <span>ประวัติการศึกษา</span>
         </h3>
         <p className="text-xs text-slate-500 mt-1">
@@ -52,9 +52,9 @@ export default function StepTwo() {
       </div>
 
       {/* Quick Suggestion Chips */}
-      <div className="bg-blue-50/50 rounded-2xl p-4 border border-blue-100">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-900 mb-2.5">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+      <div className="bg-primary-50/50 dark:bg-primary-900/10 rounded-2xl p-4 border border-primary-100 dark:border-primary-800/50">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-primary-900 dark:text-primary-400 mb-2.5">
+          <Sparkles className="w-3.5 h-3.5 text-primary-600 dark:text-primary-400" />
           <span>กดเพื่อใส่สาขาวิชายอดนิยม (Quick Fill)</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ export default function StepTwo() {
               key={deg}
               type="button"
               onClick={() => handleApplySuggestion(deg)}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:text-blue-700 hover:border-blue-300 border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-95"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 hover:border-primary-300 dark:hover:border-primary-600 border border-slate-200/90 dark:border-slate-700 shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-95"
             >
               + {deg}
             </button>
@@ -75,9 +75,9 @@ export default function StepTwo() {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
           <label className="block text-xs font-semibold text-slate-700">
-            สถาบันและวุฒิการศึกษา <span className="text-rose-500">*</span>
+            สถาบันและวุฒิการศึกษา <span className="text-danger-500">*</span>
           </label>
-          <span className="text-[11px] text-blue-600 font-medium">
+          <span className="text-[11px] text-primary-600 font-medium">
             กรอกเป็นภาษาอังกฤษ
           </span>
         </div>
@@ -89,14 +89,14 @@ export default function StepTwo() {
             {...register("education")}
             className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
               errors.education
-                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
-                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+                ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
             }`}
           />
         </div>
 
         {errors.education && (
-          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1.5 font-medium animate-fade-in">
+          <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1.5 font-medium animate-fade-in">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.education.message as string}</span>
           </p>

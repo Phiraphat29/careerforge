@@ -143,9 +143,9 @@ export default function OnboardClient({
                 <div
                   className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-bold text-sm sm:text-base transition-all duration-300 shadow-sm ${
                     isCompleted
-                      ? "bg-emerald-500 text-white shadow-emerald-500/25"
+                      ? "bg-success-500 text-white shadow-success-500/25"
                       : isCurrent
-                        ? "bg-linear-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 ring-4 ring-blue-100"
+                        ? "bg-linear-to-tr from-primary-600 to-secondary-600 text-white shadow-md shadow-primary-500/30 ring-4 ring-primary-100"
                         : "bg-white text-slate-400 border border-slate-200"
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function OnboardClient({
                   <span
                     className={`block text-xs font-bold transition-colors ${
                       isCurrent
-                        ? "text-blue-600"
+                        ? "text-primary-600"
                         : isCompleted
                           ? "text-slate-800"
                           : "text-slate-400"
@@ -182,7 +182,7 @@ export default function OnboardClient({
 
           {/* Active Stepper Connecting Filled Line */}
           <div
-            className="absolute top-5 sm:top-6 left-6 h-0.5 bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-500 z-0"
+            className="absolute top-5 sm:top-6 left-6 h-0.5 bg-linear-to-r from-primary-600 via-secondary-600 to-success-500 transition-all duration-500 z-0"
             style={{ width: `${((step - 1) / (STEPS.length - 1)) * 90}%` }}
           />
         </div>
@@ -191,7 +191,7 @@ export default function OnboardClient({
         <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium text-slate-600">
             ความสมบูรณ์ของข้อมูล:{" "}
-            <strong className="text-blue-600 font-bold">
+            <strong className="text-primary-600 font-bold">
               {progressPercent}%
             </strong>
           </span>
@@ -203,7 +203,7 @@ export default function OnboardClient({
         {/* Mini progress bar */}
         <div className="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden mt-1.5">
           <div
-            className="h-full bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 rounded-full transition-all duration-500"
+            className="h-full bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 rounded-full transition-all duration-500"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -212,12 +212,12 @@ export default function OnboardClient({
       {/* 📄 Centered Form Card */}
       <div className="bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-9 relative overflow-hidden">
         {/* Top Accent Gradient Line */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-blue-600 via-indigo-600 to-sky-400" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary-600 via-secondary-600 to-sky-400" />
 
         {/* Submit Error Alert */}
         {submitError && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-2xl bg-danger-50 border border-danger-200 text-xs text-danger-700 flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-danger-500 shrink-0 mt-0.5" />
             <div className="flex-1 font-medium">{submitError}</div>
           </div>
         )}
@@ -261,7 +261,7 @@ export default function OnboardClient({
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:opacity-95 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-md shadow-primary-500/25 hover:shadow-lg hover:shadow-primary-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
                 >
                   <span>ถัดไป</span>
                   <ArrowRight className="w-4 h-4" />
@@ -270,7 +270,7 @@ export default function OnboardClient({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:opacity-95 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -279,7 +279,7 @@ export default function OnboardClient({
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+                      <Sparkles className="w-4 h-4 text-warning-300 animate-pulse" />
                       <span>บันทึก & สร้างเรซูเม่</span>
                     </>
                   )}

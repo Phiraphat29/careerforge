@@ -110,7 +110,7 @@ export default function StepThree() {
       {/* Step Header */}
       <div>
         <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <Wrench className="w-5 h-5 text-indigo-600" />
+          <Wrench className="w-5 h-5 text-secondary-600" />
           <span>ทักษะ ผลงาน และคำโปรยแนะนำตัว</span>
         </h3>
         <p className="text-xs text-slate-500 mt-1">
@@ -123,7 +123,7 @@ export default function StepThree() {
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <label className="block text-xs font-semibold text-slate-700">
-            ทักษะความเชี่ยวชาญ (Skills) <span className="text-rose-500">*</span>
+            ทักษะความเชี่ยวชาญ (Skills) <span className="text-danger-500">*</span>
           </label>
           <span className="text-[11px] text-slate-400">
             คั่นแต่ละทักษะด้วยเครื่องหมายคอมม่า (,)
@@ -147,7 +147,7 @@ export default function StepThree() {
                   onClick={() => handleToggleSkill(skill)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer flex items-center gap-1 active:scale-95 ${
                     isSelected
-                      ? "bg-blue-600 text-white shadow-xs"
+                      ? "bg-primary-600 text-white shadow-xs"
                       : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                   }`}
                 >
@@ -167,8 +167,8 @@ export default function StepThree() {
             {...register("skills")}
             className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
               errors.skills
-                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
-                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+                ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
             }`}
           />
         </div>
@@ -179,13 +179,13 @@ export default function StepThree() {
             {currentSkills.map((skill: string) => (
               <span
                 key={skill}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200/80 shadow-2xs animate-fade-in"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 text-primary-700 border border-primary-200/80 shadow-2xs animate-fade-in"
               >
                 <span>{skill}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveSkill(skill)}
-                  className="hover:text-rose-600 transition-colors p-0.5 rounded cursor-pointer"
+                  className="hover:text-danger-600 transition-colors p-0.5 rounded cursor-pointer"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -195,7 +195,7 @@ export default function StepThree() {
         )}
 
         {errors.skills && (
-          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+          <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.skills.message as string}</span>
           </p>
@@ -208,9 +208,9 @@ export default function StepThree() {
           <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
             <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
             <span>โปรเจกต์ที่ภาคภูมิใจ หรือประสบการณ์การฝึกงาน</span>
-            <span className="text-rose-500">*</span>
+            <span className="text-danger-500">*</span>
           </label>
-          <span className="text-[11px] text-emerald-600 font-medium">
+          <span className="text-[11px] text-success-600 font-medium">
             กรอกภาษาไทยได้
           </span>
         </div>
@@ -222,14 +222,14 @@ export default function StepThree() {
             {...register("projects")}
             className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
               errors.projects
-                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
-                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+                ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
             }`}
           />
         </div>
 
         {errors.projects && (
-          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+          <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.projects.message as string}</span>
           </p>
@@ -244,7 +244,7 @@ export default function StepThree() {
             <span className="truncate">
               คำโปรยแนะนำตัว (Professional Summary)
             </span>
-            <span className="text-rose-500">*</span>
+            <span className="text-danger-500">*</span>
           </label>
 
           {/* AI Magic Generator Button */}
@@ -255,7 +255,7 @@ export default function StepThree() {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all duration-300 cursor-pointer ${
               isGenerating
                 ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-                : "bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 text-white hover:opacity-95 hover:shadow-md hover:shadow-blue-500/25 active:scale-95"
+                : "bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 text-white hover:opacity-95 hover:shadow-md hover:shadow-primary-500/25 active:scale-95"
             }`}
           >
             {isGenerating ? (
@@ -265,7 +265,7 @@ export default function StepThree() {
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
+                <Sparkles className="w-3.5 h-3.5 text-warning-300 animate-pulse" />
                 <span>ให้ AI ช่วยเขียนคำโปรย</span>
               </>
             )}
@@ -274,8 +274,8 @@ export default function StepThree() {
 
         {/* Generate Error Alert */}
         {generateError && (
-          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+          <div className="p-3 bg-danger-50 border border-danger-200 rounded-xl text-xs text-danger-700 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-danger-500 shrink-0 mt-0.5" />
             <div className="flex-1">{generateError}</div>
           </div>
         )}
@@ -287,8 +287,8 @@ export default function StepThree() {
             {...register("summary")}
             className={`w-full p-3.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
               errors.summary
-                ? "border-rose-400 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15"
-                : "border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/15"
+                ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
+                : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
             }`}
           />
         </div>
@@ -299,7 +299,7 @@ export default function StepThree() {
         </div>
 
         {errors.summary && (
-          <p className="flex items-center gap-1.5 text-rose-500 text-xs mt-1 font-medium animate-fade-in">
+          <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.summary.message as string}</span>
           </p>

@@ -91,7 +91,7 @@ export default function ResumePreviewClient({
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center py-10 px-4 print:bg-white print:p-0 print:text-black">
+    <div className="light-theme-page min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center py-10 px-4 print:bg-white! print:p-0! print:text-black">
       {/* 🛠️ Floating Controls Bar (ซ่อนอัตโนมัติตอนคลิกดาวน์โหลด/พริ้นท์) */}
       <div className="w-full max-w-[210mm] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 print:hidden">
         <div>
@@ -122,7 +122,7 @@ export default function ResumePreviewClient({
                 aria-checked={isPublic}
                 disabled={isUpdating}
                 onClick={() => handleToggle(!isPublic)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-emerald-500" : "bg-slate-600"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-success-500" : "bg-slate-600"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
               >
                 <span className="sr-only">Toggle Public Profile</span>
                 <span
@@ -134,7 +134,7 @@ export default function ResumePreviewClient({
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Button
                 onPress={handlePrint}
-                className="w-full sm:w-auto bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
+                className="w-full sm:w-auto bg-linear-to-r from-primary-600 to-secondary-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
               >
                 🖨️ พิมพ์เรซูเม่ / เซฟเป็น PDF
               </Button>
@@ -163,8 +163,8 @@ export default function ResumePreviewClient({
       {/* 📄 ตัวกระดาษเรซูเม่ (A4 Proportion: 210mm x 297mm) */}
       <div
         ref={resumeRef}
-        className="w-full max-w-[210mm] bg-white text-slate-800 p-8 sm:p-12 md:p-[18mm] shadow-2xl rounded-2xl border border-slate-200 flex flex-col justify-between 
-                   print:shadow-none print:border-none print:rounded-none print:p-0 print:w-full print:max-w-none print:min-h-0"
+        className="print-resume-container w-full max-w-[210mm] bg-white text-slate-800 p-8 sm:p-12 md:p-[18mm] shadow-2xl rounded-2xl border border-slate-200 flex flex-col justify-between 
+                   print:shadow-none! print:border-none! print:rounded-none! print:w-full print:max-w-none print:min-h-0 print:m-0! print:bg-white!"
       >
         <div className="space-y-5">
           {/* Header Section: ข้อมูลชื่อและช่องทางติดต่อ */}
@@ -284,7 +284,7 @@ export default function ResumePreviewClient({
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 print:text-black">
                     <CheckCircle2
                       size={12}
-                      className="text-emerald-600 print:text-black shrink-0"
+                      className="text-success-600 print:text-black shrink-0"
                     />
                     <span>{comp.title}</span>
                   </div>
@@ -382,7 +382,7 @@ export default function ResumePreviewClient({
                 )}
 
                 {eduInfo.gpa && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-blue-100/70 text-[#0047AB] font-bold text-[11px] border border-blue-200 print:border-black print:bg-transparent print:text-black">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-primary-100/70 text-[#0047AB] font-bold text-[11px] border border-primary-200 print:border-black print:bg-transparent print:text-black">
                     {eduInfo.gpa}
                   </span>
                 )}
@@ -450,11 +450,17 @@ export default function ResumePreviewClient({
         @media print {
           @page {
             size: A4 portrait;
-            margin: 10mm 12mm 10mm 12mm;
+            margin: 0 !important;
           }
-          body {
+          :root, html, body, .light-theme-page {
             background-color: white !important;
             color: black !important;
+            color-scheme: light !important;
+          }
+          .print-resume-container {
+            border: none !important;
+            box-shadow: none !important;
+            background-color: white !important;
           }
           * {
             -webkit-print-color-adjust: exact !important;

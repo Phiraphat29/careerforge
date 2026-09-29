@@ -80,10 +80,12 @@ export default async function ResumePreviewPage({
   };
 
   return (
-    <ResumePreviewClient 
-      resume={formattedResume} 
-      isOwnProfile={isOwnProfile}
-      isPublicProfile={!!resume.is_public_profile}
-    />
+    <div className="light-theme-page">
+      <ResumePreviewClient 
+        resume={formattedResume} 
+        isOwnProfile={isOwnProfile}
+        isPublicProfile={!!resume.is_public_profile}
+      />
+    </div>
   );
 }
