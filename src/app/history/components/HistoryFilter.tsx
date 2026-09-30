@@ -31,7 +31,7 @@ export default function HistoryFilter({
           placeholder="ค้นหาตำแหน่งงาน..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 hover:border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+          className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 hover:border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
         />
       </div>
       <div className="w-full md:w-56 relative">
@@ -40,7 +40,7 @@ export default function HistoryFilter({
           selectedKey={difficultyFilter}
           onSelectionChange={(k) => setDifficultyFilter(k as string)}
         >
-          <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-blue-500">
+          <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-primary-500">
             <Select.Value />
             <Select.Indicator>
               <svg
@@ -63,28 +63,28 @@ export default function HistoryFilter({
               <ListBox.Item
                 id="all"
                 textValue="ความยาก: ทั้งหมด"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 ความยาก: ทั้งหมด
               </ListBox.Item>
               <ListBox.Item
                 id="basic"
                 textValue="Basic"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 Basic
               </ListBox.Item>
               <ListBox.Item
                 id="intermediate"
                 textValue="Intermediate"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 Intermediate
               </ListBox.Item>
               <ListBox.Item
                 id="advanced"
                 textValue="Advanced"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 Advanced
               </ListBox.Item>
@@ -98,7 +98,7 @@ export default function HistoryFilter({
           selectedKey={scoreFilter}
           onSelectionChange={(k) => setScoreFilter(k as string)}
         >
-          <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-blue-500">
+          <Select.Trigger className="w-full h-11 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 flex justify-between items-center text-sm shadow-sm transition-all outline-none focus:ring-2 focus:ring-primary-500">
             <Select.Value />
             <Select.Indicator>
               <svg
@@ -121,28 +121,28 @@ export default function HistoryFilter({
               <ListBox.Item
                 id="all"
                 textValue="คะแนน: ทั้งหมด"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 คะแนน: ทั้งหมด
               </ListBox.Item>
               <ListBox.Item
                 id="high"
                 textValue="High (>=80)"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 High (&gt;=80)
               </ListBox.Item>
               <ListBox.Item
                 id="medium"
                 textValue="Medium (50-79)"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 Medium (50-79)
               </ListBox.Item>
               <ListBox.Item
                 id="low"
                 textValue="Low (<50)"
-                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 focus:bg-slate-100 outline-none data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-600 data-[selected=true]:font-medium"
+                className="px-3 py-2 text-sm rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 outline-none data-[selected=true]:bg-primary-50 dark:data-[selected=true]:bg-primary-900/40 data-[selected=true]:text-primary-600 dark:data-[selected=true]:text-primary-400 data-[selected=true]:font-medium"
               >
                 Low (&lt;50)
               </ListBox.Item>

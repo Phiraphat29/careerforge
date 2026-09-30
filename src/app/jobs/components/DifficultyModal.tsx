@@ -76,8 +76,8 @@ export default function DifficultyModal({
             >
               <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-                    <BrainCircuit className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
+                    <BrainCircuit className="w-5 h-5 text-primary-600" />
                   </div>
                   <h3 className="text-xl font-extrabold text-slate-800">
                     เลือกระดับความยาก
@@ -102,7 +102,7 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "basic"
-                        ? "border-emerald-500 bg-emerald-50/50"
+                        ? "border-success-500 bg-success-50/50"
                         : "border-slate-100 hover:border-slate-200"
                     }`}
                   >
@@ -112,10 +112,10 @@ export default function DifficultyModal({
                       value="basic"
                       checked={difficulty === "basic"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-emerald-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-success-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-emerald-700">
+                      <div className="font-bold text-success-700">
                         Basic (ผู้เริ่มต้น)
                       </div>
                       <div className="text-xs text-slate-500 mt-1">
@@ -128,7 +128,7 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "intermediate"
-                        ? "border-blue-500 bg-blue-50/50"
+                        ? "border-primary-500 bg-primary-50/50"
                         : "border-slate-100 hover:border-slate-200"
                     }`}
                   >
@@ -138,10 +138,10 @@ export default function DifficultyModal({
                       value="intermediate"
                       checked={difficulty === "intermediate"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-blue-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-primary-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-blue-700">
+                      <div className="font-bold text-primary-700">
                         Intermediate (มาตรฐาน)
                       </div>
                       <div className="text-xs text-slate-500 mt-1">
@@ -154,7 +154,7 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "advanced"
-                        ? "border-rose-500 bg-rose-50/50"
+                        ? "border-danger-500 bg-danger-50/50"
                         : "border-slate-100 hover:border-slate-200"
                     }`}
                   >
@@ -164,10 +164,10 @@ export default function DifficultyModal({
                       value="advanced"
                       checked={difficulty === "advanced"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-rose-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-danger-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-rose-700">
+                      <div className="font-bold text-danger-700">
                         Advanced (ผู้เชี่ยวชาญ)
                       </div>
                       <div className="text-xs text-slate-500 mt-1">
@@ -190,7 +190,7 @@ export default function DifficultyModal({
                 <button
                   onClick={handleStart}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm hover:shadow-md shadow-blue-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-primary-600 text-white font-medium hover:bg-primary-700 shadow-sm hover:shadow-md shadow-primary-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
                 >
                   {isLoading ? (
                     <>

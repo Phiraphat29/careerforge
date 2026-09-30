@@ -62,7 +62,7 @@ export default function SignInButton({ className, children }: SignInButtonProps)
         >
             {isLoading ? (
                 <>
-                    <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
+                    <Loader2 className="w-5 h-5 animate-spin text-primary-600" />
                     <span className="text-slate-700">กำลังเชื่อมต่อไปยัง Google...</span>
                 </>
             ) : (

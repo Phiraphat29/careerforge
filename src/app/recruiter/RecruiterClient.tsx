@@ -41,10 +41,12 @@ export default function RecruiterClient({
 
   const getScoreColor = (score: number) => {
     if (score >= 80)
-      return "bg-emerald-100 text-emerald-700 border-emerald-200";
-    if (score >= 60) return "bg-blue-100 text-blue-700 border-blue-200";
-    if (score >= 40) return "bg-amber-100 text-amber-700 border-amber-200";
-    return "bg-red-100 text-red-700 border-red-200";
+      return "bg-success-100 dark:bg-success-900/40 text-success-700 dark:text-success-400 border-success-200 dark:border-success-700/50";
+    if (score >= 60)
+      return "bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-400 border-primary-200 dark:border-primary-700/50";
+    if (score >= 40)
+      return "bg-warning-100 dark:bg-warning-900/30 text-warning-700 dark:text-warning-500 border-warning-200 dark:border-warning-700/50";
+    return "bg-danger-100 dark:bg-danger-900/40 text-danger-700 dark:text-danger-400 border-danger-200 dark:border-danger-700/50";
   };
 
   const filteredCandidates = useMemo(() => {
@@ -66,8 +68,8 @@ export default function RecruiterClient({
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-              <Users className="w-4 h-4 text-indigo-600" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-50 border border-secondary-200 text-secondary-700 dark:text-secondary-50 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+              <Users className="w-4 h-4 text-secondary-600 dark:text-secondary-50" />
               Talent Pool Directory
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -187,7 +189,7 @@ export default function RecruiterClient({
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-50 font-medium"
+                      className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-200 font-medium transition duration-300 ease-in-out"
                       onPress={() =>
                         router.push(
                           `/resume-preview?userId=${candidate.userId}`,
@@ -200,7 +202,7 @@ export default function RecruiterClient({
                     <Button
                       size="sm"
                       isDisabled={!candidate.reportId}
-                      className={`flex-1 font-medium ${candidate.reportId ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-slate-100 text-slate-400"}`}
+                      className={`flex-1 font-medium ${candidate.reportId ? "bg-secondary-600 text-white hover:bg-secondary-700 transition duration-300 ease-in-out" : "bg-slate-100 text-slate-400"}`}
                       onPress={() => {
                         if (candidate.reportId) {
                           router.push(`/report/${candidate.reportId}`);

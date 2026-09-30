@@ -69,8 +69,8 @@ export default function ShareSessionAlertDialog({
             >
               <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-                    <Info className="w-5 h-5 text-blue-500" />
+                  <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
+                    <Info className="w-5 h-5 text-primary-500" />
                   </div>
                   <h3 className="text-xl font-extrabold text-slate-800">
                     ยืนยันการเปิดแชร์รายงาน
@@ -88,7 +88,7 @@ export default function ShareSessionAlertDialog({
               <div className="p-6 py-5">
                 <p className="text-slate-600 text-sm leading-relaxed">
                   ระบบอนุญาตให้คุณเปิดโชว์รายงานการสัมภาษณ์ได้เพียง{" "}
-                  <span className="font-bold text-blue-600">
+                  <span className="font-bold text-primary-600">
                     1 รายการเท่านั้น
                   </span>
                   <br />
@@ -111,7 +111,7 @@ export default function ShareSessionAlertDialog({
                 <button
                   onClick={handleConfirm}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm hover:shadow-md shadow-blue-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-primary-600 text-white font-medium hover:bg-primary-700 shadow-sm hover:shadow-md shadow-primary-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
                 >
                   {isLoading ? (
                     <>

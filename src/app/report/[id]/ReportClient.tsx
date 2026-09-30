@@ -93,17 +93,17 @@ export default function ReportClient({
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-emerald-500";
-    if (score >= 60) return "text-blue-500";
-    if (score >= 40) return "text-amber-500";
-    return "text-red-500";
+    if (score >= 80) return "text-success-500";
+    if (score >= 60) return "text-primary-500";
+    if (score >= 40) return "text-warning-500";
+    return "text-danger-500";
   };
 
   const getScoreRingColor = (score: number) => {
-    if (score >= 80) return "border-emerald-500";
-    if (score >= 60) return "border-blue-500";
-    if (score >= 40) return "border-amber-500";
-    return "border-red-500";
+    if (score >= 80) return "border-success-500";
+    if (score >= 60) return "border-primary-500";
+    if (score >= 40) return "border-warning-500";
+    return "border-danger-500";
   };
 
   return (
@@ -113,8 +113,8 @@ export default function ReportClient({
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in-up">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-            <Trophy className="w-4 h-4 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800/50 text-primary-700 dark:text-primary-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+            <Trophy className="w-4 h-4 text-primary-600 dark:text-primary-400" />
             Interview Report Card
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -124,7 +124,7 @@ export default function ReportClient({
             ตำแหน่ง:{" "}
             <span className="font-semibold text-slate-700">{jobTitle}</span>
             {difficulty && (
-              <span className="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wide align-middle">
+              <span className="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-secondary-100 dark:bg-secondary-900/40 text-secondary-800 dark:text-secondary-300 border border-secondary-200 dark:border-secondary-800/50 uppercase tracking-wide align-middle">
                 Level: {difficulty}
               </span>
             )}
@@ -141,7 +141,7 @@ export default function ReportClient({
                 aria-checked={isPublic}
                 disabled={isUpdating}
                 onClick={() => handleToggle(!isPublic)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-indigo-600" : "bg-slate-300"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-secondary-600" : "bg-slate-300"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
               >
                 <span className="sr-only">Toggle Share Interview</span>
                 <span
@@ -156,7 +156,7 @@ export default function ReportClient({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Left Column: Overall Score */}
           <div className="lg:col-span-1">
-            <Card className="bg-white border border-slate-200/80 shadow-sm p-8 flex flex-col items-center justify-center h-full text-center">
+            <Card className="bg-white border border-slate-200/80 shadow-sm p-8 flex flex-col items-center justify-center h-full text-center rounded-3xl">
               <h2 className="text-lg font-bold text-slate-700 uppercase tracking-wide mb-6">
                 คะแนนภาพรวม (Overall Score)
               </h2>
@@ -184,10 +184,10 @@ export default function ReportClient({
           {/* Right Column: Details */}
           <div className="lg:col-span-2 space-y-6">
             {/* Strengths */}
-            <Card className="bg-white border border-emerald-100 shadow-sm overflow-hidden">
-              <div className="bg-emerald-50/80 border-b border-emerald-100 px-5 py-3 flex items-center gap-2">
-                <Target className="w-5 h-5 text-emerald-600" />
-                <h3 className="font-bold text-emerald-800">
+            <Card className="bg-white border border-success-200/60 dark:border-success-900/50 shadow-sm overflow-hidden rounded-3xl">
+              <div className="bg-success-50/80 dark:bg-success-900/20 border-b border-success-100 dark:border-success-900/50 px-5 py-4 rounded-3xl flex items-center gap-2">
+                <Target className="w-5 h-5 text-success-600 dark:text-success-400" />
+                <h3 className="font-bold text-success-800 dark:text-success-300">
                   จุดแข็งที่พบ (Strengths)
                 </h3>
               </div>
@@ -199,10 +199,10 @@ export default function ReportClient({
             </Card>
 
             {/* Weaknesses */}
-            <Card className="bg-white border border-amber-100 shadow-sm overflow-hidden">
-              <div className="bg-amber-50/80 border-b border-amber-100 px-5 py-3 flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-600" />
-                <h3 className="font-bold text-amber-800">
+            <Card className="bg-white border border-warning-200/60 dark:border-warning-900/50 shadow-sm overflow-hidden rounded-3xl">
+              <div className="bg-warning-50/80 dark:bg-warning-900/20 border-b border-warning-100 dark:border-warning-900/50 px-5 py-4 rounded-3xl flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-warning-600 dark:text-warning-400" />
+                <h3 className="font-bold text-warning-800 dark:text-warning-300">
                   สิ่งที่ควรพัฒนา (Areas for Improvement)
                 </h3>
               </div>
@@ -214,10 +214,10 @@ export default function ReportClient({
             </Card>
 
             {/* Advice */}
-            <Card className="bg-white border border-blue-100 shadow-sm overflow-hidden">
-              <div className="bg-blue-50/80 border-b border-blue-100 px-5 py-3 flex items-center gap-2">
-                <Lightbulb className="w-5 h-5 text-blue-600" />
-                <h3 className="font-bold text-blue-800">
+            <Card className="bg-white border border-primary-200/60 dark:border-primary-900/50 shadow-sm overflow-hidden rounded-3xl">
+              <div className="bg-primary-50/80 dark:bg-primary-900/20 border-b border-primary-100 dark:border-primary-900/50 px-5 py-4 rounded-3xl flex items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                <h3 className="font-bold text-primary-800 dark:text-primary-300">
                   คำแนะนำจาก HR AI (Advice)
                 </h3>
               </div>
@@ -233,7 +233,7 @@ export default function ReportClient({
         {/* Transcript Section */}
         <div className="mt-12">
           <h2 className="text-xl font-extrabold text-slate-800 mb-6 flex items-center gap-2">
-            <MessageCircle className="w-6 h-6 text-indigo-500" />
+            <MessageCircle className="w-6 h-6 text-secondary-500" />
             บันทึกการสนทนา (Interview Transcript)
           </h2>
           <Card className="bg-white border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
@@ -243,7 +243,7 @@ export default function ReportClient({
                   <div key={idx} className="space-y-4">
                     {/* HR Question */}
                     <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">
-                      <div className="w-8 h-8 rounded-full shrink-0 bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-[10px] border border-blue-200">
+                      <div className="w-8 h-8 rounded-full shrink-0 bg-primary-100 text-primary-600 flex items-center justify-center font-bold text-[10px] border border-primary-200">
                         HR
                       </div>
                       <div className="flex flex-col items-start">
@@ -261,14 +261,14 @@ export default function ReportClient({
                         ME
                       </div>
                       <div className="flex flex-col items-end">
-                        <div className="p-3 sm:p-4 rounded-2xl bg-blue-600 text-white rounded-tr-sm shadow-md">
+                        <div className="p-3 sm:p-4 rounded-2xl bg-primary-600 text-white rounded-tr-sm shadow-md">
                           <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-left">
                             {log.answer_text || "(No answer provided)"}
                           </p>
                         </div>
 
                         {log.ai_feedback && (
-                          <div className="mt-2 text-xs sm:text-sm bg-indigo-50 border border-indigo-100 text-indigo-700 p-2 sm:p-3 rounded-lg flex items-start gap-2 max-w-full text-left">
+                          <div className="mt-2 text-xs sm:text-sm bg-secondary-50 dark:bg-secondary-900/30 border border-secondary-200 dark:border-secondary-800/60 text-secondary-700 dark:text-secondary-300 p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left">
                             <p className="leading-relaxed text-justify">
                               <b>คำแนะนำ:</b> {log.ai_feedback}
                             </p>
@@ -304,7 +304,7 @@ export default function ReportClient({
             <Button
               size="lg"
               onPress={() => router.push("/jobs")}
-              className="bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/30 text-white font-semibold flex items-center gap-2"
+              className="bg-primary-600 hover:bg-primary-700 shadow-md shadow-primary-500/30 text-white font-semibold flex items-center gap-2"
             >
               <Trophy className="w-4 h-4" />
               ไปดูงานที่ระบบแนะนำ

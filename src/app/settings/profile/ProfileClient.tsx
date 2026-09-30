@@ -4,7 +4,15 @@ import { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { Save, Loader2, AlertCircle, ArrowLeft } from "lucide-react";
+import {
+  Save,
+  Loader2,
+  AlertCircle,
+  ArrowLeft,
+  Settings,
+  UserCircle,
+} from "lucide-react";
+import { Button, Card } from "@heroui/react";
 import {
   onboardingSchema,
   type OnboardingFormData,
@@ -89,44 +97,50 @@ export default function ProfileClient({
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in-up">
       {/* Header */}
-      <div className="mb-8 flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            ⚙️ ข้อมูลส่วนตัวและการตั้งค่า
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 dark:text-primary-50 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+            <UserCircle className="w-4 h-4 text-primary-600 dark:text-primary-50" />
+            Account Settings
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+            ข้อมูลส่วนตัวและการตั้งค่า
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="text-slate-500 mt-2 text-sm sm:text-base max-w-2xl">
             แก้ไขข้อมูลเรซูเม่และโปรไฟล์ของคุณให้เป็นปัจจุบัน
+            เพื่อเพิ่มโอกาสในการได้งานที่ใช่
           </p>
         </div>
-        <button
-          onClick={() => router.push("/jobs")}
-          className="p-2 sm:px-4 sm:py-2 bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer"
+        <Button
+          size="md"
+          onPress={() => router.push("/jobs")}
+          className="text-primary-700 bg-primary-50 font-semibold flex items-center gap-2 shrink-0 mt-2 sm:mt-0"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span className="hidden sm:block">กลับ</span>
-        </button>
+          กลับไปหน้าหลัก
+        </Button>
       </div>
 
       {/* 📄 Form Card */}
-      <div className="bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-9 relative overflow-hidden">
+      <Card className="bg-white border border-slate-200/80 shadow-sm p-6 sm:p-9 relative overflow-hidden">
         {/* Top Accent Gradient Line */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary-600 via-secondary-600 to-success-400" />
 
         {/* Submit Alerts */}
         {submitError && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2.5 animate-fade-in">
-            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-            <div className="flex-1 font-medium">{submitError}</div>
+          <div className="mb-6 p-4 rounded-xl bg-danger-50 dark:bg-danger-900/40 border border-danger-200 dark:border-danger-700/50 text-sm text-danger-700 dark:text-danger-400 flex items-start gap-2.5 animate-fade-in">
+            <AlertCircle className="w-5 h-5 shrink-0" />
+            <div className="flex-1 font-medium mt-0.5">{submitError}</div>
           </div>
         )}
 
         {submitSuccess && (
-          <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 flex items-start gap-2.5 animate-fade-in">
-            <div className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <div className="mb-6 p-4 rounded-xl bg-success-50 dark:bg-success-900/40 border border-success-200 dark:border-success-700/50 text-sm text-success-700 dark:text-success-400 flex items-start gap-2.5 animate-fade-in">
+            <div className="w-5 h-5 rounded-full bg-success-500 text-white flex items-center justify-center shrink-0">
               <svg
-                className="w-3 h-3"
+                className="w-3.5 h-3.5"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -139,7 +153,7 @@ export default function ProfileClient({
                 />
               </svg>
             </div>
-            <div className="flex-1 font-medium text-sm">
+            <div className="flex-1 font-medium mt-0.5">
               บันทึกข้อมูลสำเร็จเรียบร้อยแล้ว!
             </div>
           </div>
@@ -148,7 +162,7 @@ export default function ProfileClient({
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
             {/* Reusing Onboarding Steps but vertically stacked! */}
-            <div className="space-y-12 divide-y divide-slate-100">
+            <div className="space-y-12 divide-y divide-slate-100 dark:divide-slate-700/50">
               <div className="pt-2">
                 <StepOne />
               </div>
@@ -161,28 +175,28 @@ export default function ProfileClient({
             </div>
 
             {/* Bottom Submit Button */}
-            <div className="pt-8 border-t border-slate-100 flex items-center justify-end">
-              <button
+            <div className="pt-8 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-end">
+              <Button
                 type="submit"
-                disabled={isSubmitting}
-                className="px-7 py-3 rounded-xl text-sm font-bold text-white bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:opacity-95 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                isDisabled={isSubmitting}
+                className="px-7 py-5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-lg shadow-primary-500/25 transition-all duration-300"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>กำลังบันทึกข้อมูล...</span>
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    กำลังบันทึกข้อมูล...
                   </>
                 ) : (
                   <>
-                    <Save className="w-4 h-4" />
-                    <span>บันทึกการเปลี่ยนแปลง</span>
+                    <Save className="w-4 h-4 mr-2" />
+                    บันทึกการเปลี่ยนแปลง
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </form>
         </FormProvider>
-      </div>
+      </Card>
     </div>
   );
 }

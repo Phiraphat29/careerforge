@@ -35,7 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${notoSansThai.className} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${notoSansThai.className} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           src="https://kit.fontawesome.com/2d05e739d6.js"

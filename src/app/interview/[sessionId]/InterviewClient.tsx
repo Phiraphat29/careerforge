@@ -250,7 +250,7 @@ export default function InterviewClient({
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center">
         {unfocusCount > 0 && (
-          <div className="w-full mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2 rounded-xl flex items-center gap-3 animate-fade-in-up">
+          <div className="w-full mb-4 bg-danger-50 dark:bg-danger-900/40 border border-danger-200 dark:border-danger-800/60 text-danger-700 dark:text-danger-400 px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in-up shadow-sm">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <span className="text-sm font-medium">
               ⚠️ ระบบตรวจพบการสลับหน้าจอไปแล้ว {unfocusCount} ครั้ง (ข้อมูลนี้จะถูกบันทึกลงใบประเมิน)
@@ -263,7 +263,7 @@ export default function InterviewClient({
           <div>
             <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               🎙️ จำลองสัมภาษณ์:{" "}
-              <span className="text-blue-600">{jobTitle}</span>
+              <span className="text-primary-600">{jobTitle}</span>
             </h1>
             <p className="text-slate-500 text-sm mt-1">
               พยายามตอบคำถามโดยใช้หลัก STAR Method (Situation, Task, Action,
@@ -277,11 +277,11 @@ export default function InterviewClient({
               </span>
               <div className="bg-slate-100 rounded-full h-2.5 w-24 overflow-hidden">
                 <div
-                  className="bg-blue-600 h-full transition-all duration-500 ease-out"
+                  className="bg-primary-600 h-full transition-all duration-500 ease-out"
                   style={{ width: `${(Math.min(turn, 5) / 5) * 100}%` }}
                 />
               </div>
-              <span className="text-sm font-bold text-blue-700">
+              <span className="text-sm font-bold text-primary-700">
                 {Math.min(turn, 5)}/5
               </span>
             </div>
@@ -291,7 +291,7 @@ export default function InterviewClient({
               variant="ghost"
               onPress={handleQuit}
               isDisabled={isSending || isEvaluating || isQuitting}
-              className="font-medium text-red-500 hover:text-red-600 hover:bg-red-50 border-red-200"
+              className="font-medium text-danger-500 dark:text-danger-400 hover:text-danger-600 dark:hover:text-danger-300 hover:bg-danger-50 dark:hover:bg-danger-900/40"
             >
               {isQuitting ? (
                 <Spinner size="sm" color="current" />
@@ -312,7 +312,7 @@ export default function InterviewClient({
                 className={`flex gap-3 sm:gap-4 max-w-[90%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
               >
                 <Avatar
-                  className={`shrink-0 ${msg.role === "ai" ? "bg-slate-100 text-blue-600" : "bg-blue-600 text-slate-100"}`}
+                  className={`shrink-0 ${msg.role === "ai" ? "bg-slate-100 text-primary-600" : "bg-primary-600 text-slate-100"}`}
                   size="sm"
                 >
                   {msg.role === "ai" ? (
@@ -329,7 +329,7 @@ export default function InterviewClient({
                     className={`p-3 sm:p-4 rounded-2xl ${
                       msg.role === "ai"
                         ? "bg-slate-100 text-slate-800 rounded-tl-sm"
-                        : "bg-blue-600 text-white rounded-tr-sm shadow-md"
+                        : "bg-primary-600 text-white rounded-tr-sm shadow-md"
                     }`}
                   >
                     <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
@@ -338,8 +338,8 @@ export default function InterviewClient({
                   </div>
 
                   {msg.feedback && (
-                    <div className="mt-2 text-xs sm:text-sm bg-indigo-50 border border-indigo-100 text-indigo-700 p-2 sm:p-3 rounded-lg flex items-start gap-2 max-w-full">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-indigo-500" />
+                    <div className="mt-2 text-xs sm:text-sm bg-secondary-50 dark:bg-secondary-900/30 border border-secondary-200 dark:border-secondary-800/60 text-secondary-700 dark:text-secondary-300 p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-secondary-500 dark:text-secondary-400" />
                       <p className="leading-relaxed text-justify">
                         <b>คำแนะนำจาก HR:</b> {msg.feedback}
                       </p>
@@ -359,11 +359,11 @@ export default function InterviewClient({
             )}
 
             {isEvaluating && (
-              <div className="flex flex-col items-center justify-center p-8 text-blue-600 gap-4 bg-blue-50/50 rounded-xl border border-blue-100 my-4 animate-fade-in-up">
+              <div className="flex flex-col items-center justify-center p-8 text-primary-600 gap-4 bg-primary-50/50 rounded-xl border border-primary-100 my-4 animate-fade-in-up">
                 <Spinner size="lg" />
                 <div className="text-center">
                   <p className="font-bold text-lg">โปรดรอสักครู่</p>
-                  <p className="text-sm text-blue-500/80 mt-1">
+                  <p className="text-sm text-primary-500/80 mt-1">
                     ขณะนี้ HR กำลังประเมินการสัมภาษณ์ของคุณ
                   </p>
                 </div>
@@ -374,9 +374,9 @@ export default function InterviewClient({
           </div>
 
           {currentHint && (
-            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 animate-fade-in-up">
-              <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-              <div className="text-sm text-amber-800 leading-relaxed">
+            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-warning-50 dark:bg-warning-900/20 border border-warning-200 dark:border-warning-800/50 rounded-xl flex items-start gap-3 animate-fade-in-up">
+              <Lightbulb className="w-5 h-5 text-warning-500 dark:text-warning-400 shrink-0 mt-0.5" />
+              <div className="text-sm text-warning-800 dark:text-warning-200 leading-relaxed">
                 <span className="font-bold">คำใบ้</span> {currentHint}
               </div>
             </div>
