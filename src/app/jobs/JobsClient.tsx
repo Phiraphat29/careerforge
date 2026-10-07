@@ -77,10 +77,10 @@ export default function JobsClient({ user }: { user: User }) {
         <div className="lg:col-span-2 space-y-6">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-              🛰️ AI Job Radar (งานที่แนะนำเพื่อคุณ)
+              🛰️ งานที่แนะนำสำหรับคุณ
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
-              เราสแกนคลังทักษะจากเรซูเม่และเปรียบเทียบกับอาชีพชั้นนำในระบบ
+              เราสแกนทักษะจากเรซูเม่และเปรียบเทียบกับอาชีพในระบบ
               เพื่อจัดสรรงานที่เหมาะที่สุดให้คุณ
             </p>
           </div>

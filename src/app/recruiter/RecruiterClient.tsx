@@ -73,7 +73,7 @@ export default function RecruiterClient({
               Talent Pool Directory
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              ค้นหาแคนดิเดต (Employer Portal)
+              ค้นหาแคนดิเดต
             </h1>
             <p className="text-slate-500 mt-2 text-base sm:text-lg max-w-2xl">
               ค้นพบผู้สมัครที่มีศักยภาพ ตรวจสอบเรซูเม่

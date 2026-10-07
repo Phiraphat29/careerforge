@@ -102,8 +102,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "basic"
-                        ? "border-success-500 bg-success-50/50"
-                        : "border-slate-100 hover:border-slate-200"
+                        ? "border-success-500 bg-success-50/50 dark:border-success-700 dark:bg-success-700/50"
+                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
                     }`}
                   >
                     <input
@@ -128,8 +128,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "intermediate"
-                        ? "border-primary-500 bg-primary-50/50"
-                        : "border-slate-100 hover:border-slate-200"
+                        ? "border-primary-500 bg-primary-50/50 dark:border-primary-700 dark:bg-primary-700/50"
+                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
                     }`}
                   >
                     <input
@@ -154,8 +154,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "advanced"
-                        ? "border-danger-500 bg-danger-50/50"
-                        : "border-slate-100 hover:border-slate-200"
+                        ? "border-danger-500 bg-danger-50/50 dark:border-danger-700 dark:bg-danger-700/50"
+                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
                     }`}
                   >
                     <input
@@ -183,7 +183,7 @@ export default function DifficultyModal({
                 <button
                   onClick={() => onOpenChange(false)}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 disabled:opacity-50 cursor-pointer"
                 >
                   ยกเลิก
                 </button>
