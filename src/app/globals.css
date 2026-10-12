@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@layer components {
+  .skeleton-bg {
+    @apply bg-slate-200 dark:bg-slate-700;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
