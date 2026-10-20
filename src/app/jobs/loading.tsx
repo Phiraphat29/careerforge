@@ -22,12 +22,12 @@ export default function JobsLoading() {
                 className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/60 p-5 space-y-3 shadow-sm w-full overflow-hidden rounded-3xl"
               >
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-                  <Skeleton className="w-1/3 h-6 rounded-lg bg-slate-200 dark:bg-slate-700" />
-                  <Skeleton className="w-16 h-6 rounded-full bg-slate-200 dark:bg-slate-700" />
+                  <Skeleton className="w-1/3 h-6 rounded-lg skeleton-bg" />
+                  <Skeleton className="w-16 h-6 rounded-full skeleton-bg" />
                 </div>
-                <Skeleton className="w-full h-12 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                <Skeleton className="w-full h-12 rounded-lg skeleton-bg" />
                 <hr className="border-t border-slate-100 dark:border-slate-800 my-2" />
-                <Skeleton className="w-full h-8 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                <Skeleton className="w-full h-8 rounded-lg skeleton-bg" />
               </Card>
             ))}
           </div>
