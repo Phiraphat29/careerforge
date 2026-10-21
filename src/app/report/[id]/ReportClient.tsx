@@ -156,7 +156,7 @@ export default function ReportClient({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Left Column: Overall Score */}
           <div className="lg:col-span-1">
-            <Card className="bg-surface border border-border shadow-xs p-8 flex flex-col items-center justify-center h-full text-center rounded-3xl">
+            <Card className="bg-surface border border-border shadow-xs p-8 flex flex-col items-center justify-center h-full text-center rounded-2xl">
               <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
                 คะแนนภาพรวม (Overall Score)
               </h2>
@@ -184,8 +184,8 @@ export default function ReportClient({
           {/* Right Column: Details */}
           <div className="lg:col-span-2 space-y-6">
             {/* Strengths */}
-            <Card className="bg-surface border border-success/30 shadow-xs overflow-hidden rounded-3xl">
-              <div className="bg-success/10 border-b border-success/20 px-5 py-4 rounded-t-3xl flex items-center gap-2">
+            <Card className="bg-surface border border-success/30 shadow-xs overflow-hidden rounded-2xl">
+              <div className="bg-success/10 border-b border-success/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <Target className="w-5 h-5 text-success" />
                 <h3 className="font-bold text-success">
                   จุดแข็งที่พบ (Strengths)
@@ -199,8 +199,8 @@ export default function ReportClient({
             </Card>
 
             {/* Weaknesses */}
-            <Card className="bg-surface border border-warning/30 shadow-xs overflow-hidden rounded-3xl">
-              <div className="bg-warning/10 border-b border-warning/20 px-5 py-4 rounded-t-3xl flex items-center gap-2">
+            <Card className="bg-surface border border-warning/30 shadow-xs overflow-hidden rounded-2xl">
+              <div className="bg-warning/10 border-b border-warning/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-warning" />
                 <h3 className="font-bold text-warning">
                   สิ่งที่ควรพัฒนา (Areas for Improvement)
@@ -214,8 +214,8 @@ export default function ReportClient({
             </Card>
 
             {/* Advice */}
-            <Card className="bg-surface border border-primary/30 shadow-xs overflow-hidden rounded-3xl">
-              <div className="bg-primary/10 border-b border-primary/20 px-5 py-4 rounded-t-3xl flex items-center gap-2">
+            <Card className="bg-surface border border-primary/30 shadow-xs overflow-hidden rounded-2xl">
+              <div className="bg-primary/10 border-b border-primary/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-primary" />
                 <h3 className="font-bold text-primary">
                   คำแนะนำจาก HR AI (Advice)
@@ -236,7 +236,7 @@ export default function ReportClient({
             <MessageCircle className="w-6 h-6 text-primary" />
             บันทึกการสนทนา (Interview Transcript)
           </h2>
-          <Card className="bg-surface border border-border shadow-xs overflow-hidden flex flex-col">
+          <Card className="bg-surface border border-border shadow-xs overflow-hidden flex flex-col rounded-2xl">
             <div className="p-4 sm:p-6 space-y-8">
               {logs && logs.length > 0 ? (
                 logs.map((log, idx) => (
@@ -294,7 +294,7 @@ export default function ReportClient({
             onPress={() =>
               isOwnProfile ? router.push("/jobs") : router.back()
             }
-            className="border-border text-foreground font-semibold flex items-center gap-2 hover:bg-surface-hover"
+            className="border-border text-foreground font-semibold flex items-center gap-2 hover:bg-surface-hover rounded-xl"
           >
             <ArrowLeft className="w-4 h-4" />
             {isOwnProfile ? "กลับไปหน้าหางาน" : "กลับหน้า Recruiter"}
@@ -304,7 +304,7 @@ export default function ReportClient({
             <Button
               size="lg"
               onPress={() => router.push("/jobs")}
-              className="bg-primary hover:bg-primary-hover shadow-xs text-primary-foreground font-semibold flex items-center gap-2"
+              className="bg-primary hover:bg-primary-hover shadow-xs text-primary-foreground font-semibold flex items-center gap-2 rounded-xl"
             >
               <Trophy className="w-4 h-4" />
               ไปดูงานที่ระบบแนะนำ

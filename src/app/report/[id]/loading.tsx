@@ -20,7 +20,7 @@ export default function ReportLoading() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Left Column: Overall Score */}
           <div className="lg:col-span-1">
-            <Card className="bg-surface border border-border shadow-xs p-8 flex flex-col items-center justify-center h-full text-center rounded-3xl">
+            <Card className="bg-surface border border-border shadow-xs p-8 flex flex-col items-center justify-center h-full text-center rounded-2xl">
               <Skeleton className="w-48 h-6 rounded-lg mb-6 skeleton-bg" />
               <Skeleton className="w-48 h-48 rounded-full mb-6 skeleton-bg" />
               <Skeleton className="w-full h-4 rounded-md skeleton-bg" />
@@ -31,7 +31,7 @@ export default function ReportLoading() {
           {/* Right Column: Details */}
           <div className="lg:col-span-2 space-y-6">
             {/* Strengths */}
-            <Card className="bg-surface border border-success/30 shadow-xs overflow-hidden rounded-3xl">
+            <Card className="bg-surface border border-success/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-success/10 border-b border-success/20 px-5 py-4 flex items-center gap-2">
                 <Skeleton className="w-5 h-5 rounded-full skeleton-bg" />
                 <Skeleton className="w-40 h-6 rounded-md skeleton-bg" />
@@ -44,7 +44,7 @@ export default function ReportLoading() {
             </Card>
 
             {/* Weaknesses */}
-            <Card className="bg-surface border border-warning/30 shadow-xs overflow-hidden rounded-3xl">
+            <Card className="bg-surface border border-warning/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-warning/10 border-b border-warning/20 px-5 py-4 flex items-center gap-2">
                 <Skeleton className="w-5 h-5 rounded-full skeleton-bg" />
                 <Skeleton className="w-48 h-6 rounded-md skeleton-bg" />
@@ -57,7 +57,7 @@ export default function ReportLoading() {
             </Card>
 
             {/* Advice */}
-            <Card className="bg-surface border border-primary/30 shadow-xs overflow-hidden rounded-3xl">
+            <Card className="bg-surface border border-primary/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-primary/10 border-b border-primary/20 px-5 py-4 flex items-center gap-2">
                 <Skeleton className="w-5 h-5 rounded-full skeleton-bg" />
                 <Skeleton className="w-40 h-6 rounded-md skeleton-bg" />
@@ -78,7 +78,7 @@ export default function ReportLoading() {
              <Skeleton className="w-6 h-6 rounded-full skeleton-bg" />
              <Skeleton className="w-64 h-8 rounded-lg skeleton-bg" />
           </div>
-          <Card className="bg-surface border border-border shadow-xs overflow-hidden flex flex-col p-4 sm:p-6 space-y-8 rounded-3xl">
+          <Card className="bg-surface border border-border shadow-xs overflow-hidden flex flex-col p-4 sm:p-6 space-y-8 rounded-2xl">
              {/* Fake Chat bubbles */}
              <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">
                <Skeleton className="w-8 h-8 rounded-full shrink-0 skeleton-bg" />
@@ -87,7 +87,7 @@ export default function ReportLoading() {
              
              <div className="flex gap-3 sm:gap-4 max-w-[90%] ml-auto flex-row-reverse">
                <Skeleton className="w-8 h-8 rounded-full shrink-0 skeleton-bg" />
-               <Skeleton className="w-72 sm:w-[400px] h-32 rounded-2xl rounded-tr-xs skeleton-bg" />
+               <Skeleton className="w-72 sm:w-100 h-32 rounded-2xl rounded-tr-xs skeleton-bg" />
              </div>
 
              <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">

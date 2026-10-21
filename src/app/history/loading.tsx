@@ -41,7 +41,7 @@ export default function HistoryLoading() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <Card
               key={i}
-              className="bg-surface border border-border p-4 sm:p-5 shadow-xs w-full overflow-hidden"
+              className="bg-surface border border-border p-4 sm:p-5 shadow-xs w-full overflow-hidden rounded-2xl"
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 {/* Info */}

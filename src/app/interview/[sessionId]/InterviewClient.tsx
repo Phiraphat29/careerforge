@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 import { Button, Card, Spinner, Avatar, Chip } from "@heroui/react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound, AlertTriangle } from "lucide-react";
+import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound, AlertTriangle, Mic } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
@@ -253,7 +253,7 @@ export default function InterviewClient({
           <div className="w-full mb-4 bg-danger/10 border border-danger/30 text-danger px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in-up shadow-xs">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <span className="text-sm font-medium">
-              ⚠️ ระบบตรวจพบการสลับหน้าจอไปแล้ว {unfocusCount} ครั้ง (ข้อมูลนี้จะถูกบันทึกลงใบประเมิน)
+              ระบบตรวจพบการสลับหน้าจอไปแล้ว {unfocusCount} ครั้ง (ข้อมูลนี้จะถูกบันทึกลงใบประเมิน)
             </span>
           </div>
         )}
@@ -262,8 +262,10 @@ export default function InterviewClient({
         <div className="w-full flex flex-col sm:flex-row justify-between items-center bg-surface p-4 sm:px-6 rounded-2xl shadow-xs border border-border mb-6 shrink-0">
           <div>
             <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
-              🎙️ จำลองสัมภาษณ์:{" "}
-              <span className="text-primary">{jobTitle}</span>
+              <Mic className="w-5 h-5 text-primary shrink-0" />
+              <span>
+                จำลองสัมภาษณ์: <span className="text-primary">{jobTitle}</span>
+              </span>
             </h1>
             <p className="text-muted text-sm mt-1">
               พยายามตอบคำถามโดยใช้หลัก STAR Method (Situation, Task, Action,
@@ -291,7 +293,7 @@ export default function InterviewClient({
               variant="ghost"
               onPress={handleQuit}
               isDisabled={isSending || isEvaluating || isQuitting}
-              className="font-medium text-danger hover:bg-danger/10"
+              className="font-medium text-danger hover:bg-danger/10 rounded-xl"
             >
               {isQuitting ? (
                 <Spinner size="sm" color="current" />
@@ -304,7 +306,7 @@ export default function InterviewClient({
         </div>
 
         {/* Chat Box */}
-        <Card className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100">
+        <Card className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl">
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
             {messages.map((msg, idx) => (
               <div

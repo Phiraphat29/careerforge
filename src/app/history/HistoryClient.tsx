@@ -119,7 +119,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
           <Button
             size="md"
             onPress={() => router.push("/jobs")}
-            className="text-primary bg-primary/10 border border-primary/20 font-semibold flex items-center gap-2 shrink-0"
+            className="text-primary bg-primary/10 border border-primary/20 font-semibold flex items-center gap-2 shrink-0 rounded-xl"
           >
             <ArrowLeft className="w-4 h-4" />
             กลับไปหน้าหางาน
@@ -139,7 +139,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
         )}
 
         {sessions.length === 0 ? (
-          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-3xl">
+          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-2xl">
             <div className="flex flex-col items-center gap-4 text-muted p-4">
               <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mb-2">
                 <FileText className="w-8 h-8 text-muted" />
@@ -154,14 +154,15 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
               <Button
                 size="lg"
                 onPress={() => router.push("/jobs")}
-                className="mt-4 bg-primary text-white shadow-md font-bold"
+                className="mt-4 bg-primary text-white shadow-md font-bold rounded-xl flex items-center gap-2"
               >
-                ดูงานที่แนะนำ 🚀
+                <span>ดูงานที่แนะนำ</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </Card>
         ) : filteredSessions.length === 0 ? (
-          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-3xl">
+          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-2xl">
             <div className="flex flex-col items-center gap-4 text-muted p-4">
               <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mb-2">
                 <Filter className="w-8 h-8 text-muted" />
@@ -180,7 +181,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                   setDifficultyFilter("all");
                   setScoreFilter("all");
                 }}
-                className="mt-2 font-semibold"
+                className="mt-2 font-semibold rounded-xl"
               >
                 ล้างตัวกรองทั้งหมด
               </Button>
@@ -198,7 +199,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
               return (
                 <Card
                   key={session.session_id}
-                  className="bg-surface border border-border hover:border-primary/50 hover:shadow-md transition-all duration-300 shadow-sm w-full overflow-hidden rounded-3xl"
+                  className="bg-surface border border-border hover:border-primary/50 hover:shadow-md transition-all duration-300 shadow-sm w-full overflow-hidden rounded-2xl"
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center p-4 sm:p-5 gap-4">
                     {/* Info */}
@@ -253,7 +254,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                         isIconOnly
                         variant="ghost"
                         size="sm"
-                        className="text-danger hover:bg-danger/10"
+                        className="text-danger hover:bg-danger/10 rounded-xl"
                         onPress={() => confirmDelete(session.session_id)}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -276,7 +277,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                             onPress={() =>
                               router.push(`/report/${report.report_id}`)
                             }
-                            className="bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5"
+                            className="bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5 rounded-xl"
                           >
                             ดูผลประเมิน
                             <ArrowRight className="w-4 h-4" />
@@ -287,7 +288,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                           onPress={() =>
                             router.push(`/interview/${session.session_id}`)
                           }
-                          className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-semibold shadow-md flex items-center gap-1.5"
+                          className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-semibold shadow-md flex items-center gap-1.5 rounded-xl"
                         >
                           <Play className="w-4 h-4" />
                           สัมภาษณ์ต่อ

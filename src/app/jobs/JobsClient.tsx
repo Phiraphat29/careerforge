@@ -4,6 +4,17 @@ import { useEffect, useState } from "react";
 import { Button, Card, CardHeader, Skeleton, Chip } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
+import {
+  Briefcase,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  Compass,
+  FileText,
+  Info,
+  AlertCircle,
+  FolderOpen,
+} from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DifficultyModal from "@/app/jobs/components/DifficultyModal";
@@ -72,16 +83,16 @@ export default function JobsClient({ user }: { user: User }) {
       {/* 🧭 Top Navigation Bar */}
       <DashboardNavbar user={user} />
 
-      {/* 🚀 Main Dashboard Content (Two-Panel Layout) */}
+      {/* Main Dashboard Content (Two-Panel Layout) */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 animate-fade-in-up">
         <div className="lg:col-span-2 space-y-6">
           <div>
-            <h1 className="text-2xl font-extrabold text-foreground tracking-tight flex items-center gap-2">
-              🛰️ งานที่แนะนำสำหรับคุณ
+            <h1 className="text-2xl font-extrabold text-foreground tracking-tight flex items-center gap-2.5">
+              <Briefcase className="w-6 h-6 text-primary shrink-0" />
+              <span>ตำแหน่งงานที่แนะนำสำหรับคุณ</span>
             </h1>
             <p className="text-muted text-sm mt-1">
-              เราสแกนทักษะจากเรซูเม่และเปรียบเทียบกับอาชีพในระบบ
-              เพื่อจัดสรรงานที่เหมาะที่สุดให้คุณ
+              วิเคราะห์จากทักษะและประสบการณ์ในเรซูเม่ เพื่อจับคู่กับสายงานที่เหมาะสมที่สุด
             </p>
           </div>
 
@@ -90,11 +101,11 @@ export default function JobsClient({ user }: { user: User }) {
               {[1, 2, 3].map((i) => (
                 <Card
                   key={i}
-                  className="bg-surface border border-border p-5 space-y-3 shadow-sm w-full overflow-hidden rounded-3xl"
+                  className="bg-surface border border-border p-5 space-y-3 shadow-xs w-full overflow-hidden rounded-2xl"
                 >
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                     <Skeleton className="w-1/3 h-6 rounded-lg skeleton-bg" />
-                    <Skeleton className="w-16 h-6 rounded-full skeleton-bg" />
+                    <Skeleton className="w-16 h-6 rounded-lg skeleton-bg" />
                   </div>
                   <Skeleton className="w-full h-12 rounded-lg skeleton-bg" />
                   <hr className="border-t border-border-subtle my-2" />
@@ -103,40 +114,40 @@ export default function JobsClient({ user }: { user: User }) {
               ))}
             </div>
           ) : error ? (
-            <Card className="bg-danger/10 border border-danger/20 text-center py-10 shadow-sm rounded-3xl">
-              <div className="flex flex-col items-center gap-4 text-muted p-4">
-                <span className="text-4xl">⚠️</span>
+            <Card className="bg-danger/10 border border-danger/20 text-center py-10 shadow-xs rounded-2xl">
+              <div className="flex flex-col items-center gap-3 text-muted p-4">
+                <AlertCircle className="w-10 h-10 text-danger" />
                 <h3 className="text-lg font-bold text-danger">
                   การจับคู่ล้มเหลว
                 </h3>
                 <p className="max-w-md text-sm">{error}</p>
-                <Button onPress={() => window.location.reload()} size="sm">
+                <Button onPress={() => window.location.reload()} size="sm" className="rounded-xl">
                   ลองใหม่อีกครั้ง
                 </Button>
               </div>
             </Card>
           ) : recommendations.length === 0 ? (
-            <Card className="bg-surface border border-border text-center py-10 shadow-sm rounded-3xl">
+            <Card className="bg-surface border border-border text-center py-10 shadow-xs rounded-2xl">
               <div className="flex flex-col items-center gap-3 text-muted p-4">
-                <span className="text-4xl">📂</span>
+                <FolderOpen className="w-10 h-10 text-muted" />
                 <h3 className="text-lg font-bold text-foreground">
                   ไม่พบข้อมูลงานแนะนำ
                 </h3>
                 <p className="text-sm">
-                  กรุณากลับไปเช็กทักษะ Onboard ของคุณในระบบ
+                  กรุณาตรวจสอบข้อมูลทักษะในโปรไฟล์ของคุณอีกครั้ง
                 </p>
-                <Button size="sm" onPress={() => router.push("/onboarding")}>
+                <Button size="sm" onPress={() => router.push("/onboarding")} className="rounded-xl">
                   กรอกข้อมูลทักษะใหม่
                 </Button>
               </div>
             </Card>
           ) : (
-            // 🃏 Recommended Job Cards List
+            // Recommended Job Cards List
             <div className="space-y-4">
               {recommendations.map((job) => (
                 <Card
                   key={job.id}
-                  className="bg-surface border border-border hover:border-primary/50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 shadow-sm w-full overflow-hidden rounded-3xl"
+                  className="bg-surface border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200 shadow-xs w-full overflow-hidden rounded-2xl"
                 >
                   <CardHeader className="flex flex-col sm:flex-row justify-between items-start gap-3 pb-2">
                     <div className="space-y-1 w-full min-w-0">
@@ -144,16 +155,16 @@ export default function JobsClient({ user }: { user: User }) {
                         {job.title}
                       </h3>
                       <p className="text-muted text-xs">
-                        Standard Career Match
+                        อาชีพมาตรฐานในระบบ
                       </p>
                     </div>
                     {/* Match Score Gauge */}
                     <div className="flex flex-col items-start sm:items-end shrink-0">
                       <Chip
                         size="sm"
-                        className="bg-primary/10 text-primary border border-primary/20 font-bold"
+                        className="bg-primary/10 text-primary border border-primary/20 font-bold rounded-lg"
                       >
-                        {job.match_percentage}% Match
+                        ความเหมาะสม {job.match_percentage}%
                       </Chip>
                     </div>
                   </CardHeader>
@@ -167,8 +178,9 @@ export default function JobsClient({ user }: { user: User }) {
                     </div>
 
                     <div>
-                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2">
-                        💡 เหตุผลที่ AI แนะนำ:
+                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-primary" />
+                        <span>เหตุผลที่แนะนำ:</span>
                       </h4>
                       <p className="text-muted text-sm leading-relaxed text-justify">
                         {job.match_reason}
@@ -176,8 +188,9 @@ export default function JobsClient({ user }: { user: User }) {
                     </div>
 
                     <div>
-                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2">
-                        🛠️ ทักษะที่จำเป็น (Required Skills):
+                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                        <span>ทักษะที่จำเป็น:</span>
                       </h4>
                       <div className="flex flex-wrap gap-1.5">
                         {/* Safe check for parsed JSON array of skills */}
@@ -188,7 +201,7 @@ export default function JobsClient({ user }: { user: User }) {
                           <Chip
                             key={idx}
                             size="sm"
-                            className="bg-surface-raised text-foreground border border-border text-xs"
+                            className="bg-surface-raised text-foreground border border-border text-xs rounded-lg"
                           >
                             {skill}
                           </Chip>
@@ -199,15 +212,16 @@ export default function JobsClient({ user }: { user: User }) {
                     <hr className="border-t border-border-subtle my-3" />
 
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-2 gap-4">
-                      <p className="text-xs text-muted italic">
+                      <p className="text-xs text-muted">
                         พร้อมเข้าซ้อมจำลองการตอบคำถามกับ AI แล้วหรือยัง?
                       </p>
                       <Button
                         onPress={() => handleOpenDifficultyModal(job.id)}
-                        className="w-full sm:w-auto bg-linear-to-r from-blue-700 to-indigo-600 hover:opacity-80 text-white font-semibold shadow-md transition-all duration-300"
+                        className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs hover:shadow-sm transition-all duration-200 rounded-xl"
                         size="sm"
                       >
-                        ซ้อมสัมภาษณ์ตำแหน่งนี้ 🚀
+                        <span>ซ้อมสัมภาษณ์ตำแหน่งนี้</span>
+                        <ArrowRight className="w-4 h-4 ml-1" />
                       </Button>
                     </div>
                   </div>
@@ -217,12 +231,13 @@ export default function JobsClient({ user }: { user: User }) {
           )}
         </div>
 
-        {/* 🧭 Right Column: Dashboard Quick Actions Panel (1/3 width) */}
+        {/* Right Column: Dashboard Quick Actions Panel (1/3 width) */}
         <div className="space-y-6 sticky top-24 self-start">
-          <Card className="bg-surface border border-border shadow-sm p-4 rounded-3xl">
+          <Card className="bg-surface border border-border shadow-xs p-4 rounded-2xl">
             <CardHeader className="pb-2">
-              <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
-                📌 เมนูด่วน
+              <h3 className="text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-primary" />
+                <span>เมนูด่วน</span>
               </h3>
             </CardHeader>
             <div className="p-4 space-y-4">
@@ -232,7 +247,7 @@ export default function JobsClient({ user }: { user: User }) {
                 </span>
                 <Button
                   size="sm"
-                  className="bg-primary/10 text-primary font-bold hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer"
+                  className="bg-primary/10 text-primary font-bold hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer rounded-xl"
                   onPress={() => router.push("/history")}
                 >
                   ดูประวัติ
@@ -245,7 +260,7 @@ export default function JobsClient({ user }: { user: User }) {
                 </span>
                 <Button
                   size="sm"
-                  className="bg-surface-raised text-foreground font-bold hover:bg-surface-hover transition-all duration-300 cursor-pointer"
+                  className="bg-surface-raised text-foreground font-bold hover:bg-surface-hover transition-all duration-200 cursor-pointer rounded-xl"
                   onPress={() => router.push("/settings/profile")}
                 >
                   อัปเดตข้อมูล
@@ -254,39 +269,32 @@ export default function JobsClient({ user }: { user: User }) {
               <hr className="border-t border-border-subtle" />
               <Button
                 onPress={() => router.push("/resume-preview")}
-                className="w-full text-sm font-semibold py-5 shadow-md shadow-blue-500/20 bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-400 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-700/30 text-white transition-all duration-300"
+                className="w-full text-sm font-semibold py-5 shadow-xs bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
-                🔍 ตรวจดู / ดาวน์โหลดเรซูเม่ A4
+                <FileText className="w-4 h-4" />
+                <span>ตรวจดู / ดาวน์โหลดเรซูเม่ A4</span>
               </Button>
             </div>
           </Card>
 
-          <Card className="bg-primary-subtle border border-primary/20 p-4 shadow-sm rounded-3xl">
+          <Card className="bg-primary-subtle border border-primary/20 p-4 shadow-xs rounded-2xl">
             <div className="space-y-3 p-4">
               <h4 className="text-md font-bold text-primary flex items-center gap-1.5">
-                💡 คำแนะนำจากผู้พัฒนา
+                <Info className="w-4 h-4 text-primary shrink-0" />
+                <span>แนวทางการตอบแบบ STAR Method</span>
               </h4>
               <p className="text-muted text-xs leading-relaxed">
-                การซ้อมสัมภาษณ์จะทำการจำลองบทเรียนจริงจำนวน <b>5 คำถาม</b>{" "}
-                ต่อหนึ่งรอบ
+                การซ้อมสัมภาษณ์จะจำลองสถานการณ์จริง <b>5 คำถาม</b> ต่อหนึ่งรอบ
+                ระบบจะประเมินตามโครงสร้าง <b>STAR Method</b> เพื่อให้คำแนะนำที่นำไปปรับใช้ได้จริง
                 <br />
                 <br />
-                AI จะสวมบทบาทเสมือนเป็น HR ของจริง
-                กรุณาตอบข้อมูลด้วยภาษาระดับทางการตามหลัก <b>STAR Method</b>{" "}
-                เพื่อสกัดคะแนนสูงสุดมาโชว์ที่กระดานประเมินผล Report Card ครับ!
+                <b>S (Situation)</b>: เล่าบริบทหรือสถานการณ์ที่เคยเจอ
                 <br />
+                <b>T (Task)</b>: สิ่งที่คุณต้องรับผิดชอบหรือโจทย์ที่ต้องแก้
                 <br />
-                <b>S (Situation)</b>: เล่าบริบทของเหตุการณ์ที่เกิดขึ้นในอดีต
-                ว่าเจอเรื่องอะไร
+                <b>A (Action)</b>: วิธีการที่คุณลงมือทำเพื่อแก้ปัญหานั้น
                 <br />
-                <b>T (Task)</b>: อธิบายเป้าหมายหรือโจทย์ที่เราต้องรับผิดชอบ
-                หรือปัญหาที่ต้องแก้ไขในสถานการณ์นั้น
-                <br />
-                <b>A (Action)</b>: เล่าขั้นตอน วิธีการ หรือสิ่งที่เราลงมือทำจริง
-                ๆ เพื่อแก้ปัญหาหรือบรรลุเป้าหมาย
-                <br />
-                <b>R (Result)</b>: ผลลัพธ์ที่เกิดขึ้นจากการกระทำของเรา
-                มีตัวเลขหรือความสำเร็จที่วัดผลได้ชัดเจน
+                <b>R (Result)</b>: ผลลัพธ์ที่เกิดขึ้น มีตัวเลขหรือผลงานที่ชัดเจน
               </p>
             </div>
           </Card>

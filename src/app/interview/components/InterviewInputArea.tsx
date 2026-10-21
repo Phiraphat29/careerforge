@@ -77,7 +77,7 @@ export default function InterviewInputArea({
   };
 
   return (
-    <div className="p-3 sm:p-4 bg-surface-raised border-t border-border rounded-2xl shrink-0 flex flex-col gap-3">
+    <div className="p-3 sm:p-4 bg-surface-raised border-t border-border shrink-0 flex flex-col gap-3">
       <div className="flex justify-end items-center gap-2">
         <span
           className="text-xs text-muted font-medium cursor-pointer select-none"
@@ -198,7 +198,7 @@ export default function InterviewInputArea({
             <Button
               isIconOnly
               size="lg"
-              className="bg-warning/15 text-warning hover:bg-warning/25 shadow-xs h-13 w-13 animate-pulse"
+              className="bg-warning/15 text-warning hover:bg-warning/25 shadow-xs h-13 w-13 animate-pulse rounded-xl"
               onPress={handleGetHint}
               isDisabled={isFetchingHint}
             >
@@ -213,7 +213,7 @@ export default function InterviewInputArea({
           <Button
             isIconOnly
             size="lg"
-            className="bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs h-13 w-13"
+            className="bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs h-13 w-13 rounded-xl"
             onPress={handleSendClick}
             isDisabled={isSendDisabled}
           >

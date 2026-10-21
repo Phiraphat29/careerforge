@@ -64,7 +64,7 @@ export default function LogoutAlertDialog({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
-              className="w-full max-w-md bg-surface rounded-3xl shadow-2xl border border-border pointer-events-auto overflow-hidden"
+              className="w-full max-w-md bg-surface rounded-2xl shadow-2xl border border-border pointer-events-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header with Icon */}

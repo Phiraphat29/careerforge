@@ -19,7 +19,7 @@ export default function JobsLoading() {
             {[1, 2, 3].map((i) => (
               <Card
                 key={i}
-                className="bg-surface border border-border p-5 space-y-3 shadow-sm w-full overflow-hidden rounded-3xl"
+                className="bg-surface border border-border p-5 space-y-3 shadow-sm w-full overflow-hidden rounded-2xl"
               >
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                   <Skeleton className="w-1/3 h-6 rounded-lg skeleton-bg" />
@@ -34,14 +34,14 @@ export default function JobsLoading() {
         </div>
 
         <div className="space-y-6 sticky top-24 self-start">
-          <Card className="bg-surface border border-border shadow-sm p-4 h-64 rounded-3xl">
+          <Card className="bg-surface border border-border shadow-sm p-4 h-64 rounded-2xl">
             <Skeleton className="w-1/2 h-4 rounded-md mb-6" />
             <Skeleton className="w-full h-10 rounded-lg mb-4" />
             <Skeleton className="w-full h-10 rounded-lg mb-4" />
             <Skeleton className="w-full h-12 rounded-lg" />
           </Card>
 
-          <Card className="bg-primary-subtle border border-primary/20 p-4 shadow-sm h-64 rounded-3xl">
+          <Card className="bg-primary-subtle border border-primary/20 p-4 shadow-sm h-64 rounded-2xl">
             <Skeleton className="w-1/2 h-5 rounded-md mb-4" />
             <Skeleton className="w-full h-4 rounded-md mb-2" />
             <Skeleton className="w-full h-4 rounded-md mb-2" />

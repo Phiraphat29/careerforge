@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { BrainCircuit, X } from "lucide-react";
+import { BrainCircuit, X, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { startInterviewSession } from "@/app/interview/action";
@@ -198,7 +198,10 @@ export default function DifficultyModal({
                       <span>กำลังเตรียมการ...</span>
                     </>
                   ) : (
-                    <span>เริ่มสัมภาษณ์ 🚀</span>
+                    <>
+                      <span>เริ่มสัมภาษณ์</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
                   )}
                 </button>
               </div>

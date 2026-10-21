@@ -19,7 +19,7 @@ export default function InterviewLoading() {
           </div>
         </div>
 
-        <Card className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100">
+        <Card className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl">
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
             <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">
               <Skeleton className="w-8 h-8 rounded-full shrink-0 skeleton-bg" />

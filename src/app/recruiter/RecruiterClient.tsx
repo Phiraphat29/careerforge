@@ -81,11 +81,11 @@ export default function RecruiterClient({
             </p>
           </div>
 
-          <div className="flex items-center bg-surface border border-border rounded-full px-4 py-2 shadow-xs w-full md:w-auto">
+          <div className="flex items-center bg-surface border border-border rounded-xl px-4 py-2.5 shadow-xs w-full md:w-auto">
             <Search className="w-5 h-5 text-muted mr-2" />
             <input
               type="text"
-              placeholder="ค้นหาทักษะ, ชื่อแคนดิเดต, ตำแหน่งงาน"
+              placeholder="ค้นหาทักษะ, ชื่อแคนดิเดต, ตำแหน่งงาน..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="bg-transparent border-none outline-none text-sm w-full md:w-64 text-foreground placeholder:text-muted"
@@ -99,9 +99,9 @@ export default function RecruiterClient({
             {filteredCandidates.map((candidate) => (
               <Card
                 key={candidate.userId}
-                className="bg-surface border border-border shadow-xs hover:shadow-md transition-shadow overflow-visible"
+                className="bg-surface border border-border shadow-xs hover:shadow-md transition-shadow overflow-hidden rounded-2xl flex flex-col"
               >
-                <div className="p-6">
+                <div className="p-6 flex-1 flex flex-col">
                   {/* Card Header: Avatar & Name */}
                   <div className="flex items-start gap-4 mb-4">
                     <Avatar>
@@ -129,7 +129,7 @@ export default function RecruiterClient({
                         key={idx}
                         size="sm"
                         variant="primary"
-                        className="bg-surface-raised text-foreground border border-border/50 text-[10px]"
+                        className="bg-surface-raised text-foreground border border-border/50 text-[10px] rounded-lg"
                       >
                         {skill}
                       </Chip>
@@ -138,7 +138,7 @@ export default function RecruiterClient({
                       <Chip
                         size="sm"
                         variant="primary"
-                        className="bg-surface-raised text-muted border border-border/50 text-[10px]"
+                        className="bg-surface-raised text-muted border border-border/50 text-[10px] rounded-lg"
                       >
                         +{candidate.skills.length - 5}
                       </Chip>
@@ -188,7 +188,7 @@ export default function RecruiterClient({
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="flex-1 border border-border text-foreground hover:bg-surface-hover font-medium transition duration-300 ease-in-out"
+                      className="flex-1 border border-border text-foreground hover:bg-surface-hover font-medium transition duration-300 ease-in-out rounded-xl"
                       onPress={() =>
                         router.push(
                           `/resume-preview?userId=${candidate.userId}`,
@@ -196,12 +196,12 @@ export default function RecruiterClient({
                       }
                     >
                       <FileText className="w-4 h-4 mr-1" />
-                      ส่องเรซูเม่
+                      ดูเรซูเม่
                     </Button>
                     <Button
                       size="sm"
                       isDisabled={!candidate.reportId}
-                      className={`flex-1 font-medium ${candidate.reportId ? "bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs transition duration-300 ease-in-out" : "bg-muted text-muted-foreground/60"}`}
+                      className={`flex-1 font-medium rounded-xl ${candidate.reportId ? "bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs transition duration-300 ease-in-out" : "bg-muted text-muted-foreground/60"}`}
                       onPress={() => {
                         if (candidate.reportId) {
                           router.push(`/report/${candidate.reportId}`);
@@ -209,7 +209,7 @@ export default function RecruiterClient({
                       }}
                     >
                       <ExternalLink className="w-4 h-4 mr-1" />
-                      ดูบันทึกแชท
+                      ดูผลสัมภาษณ์
                     </Button>
                   </div>
                 </div>
