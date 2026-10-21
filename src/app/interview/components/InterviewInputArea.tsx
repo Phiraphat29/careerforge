@@ -9,6 +9,7 @@ interface InterviewInputAreaProps {
   isSending: boolean;
   isEvaluating: boolean;
   isQuitting: boolean;
+  isStreaming?: boolean;
   showHintBtn: boolean;
   isFetchingHint: boolean;
   handleGetHint: () => void;
@@ -19,6 +20,7 @@ export default function InterviewInputArea({
   isSending,
   isEvaluating,
   isQuitting,
+  isStreaming = false,
   showHintBtn,
   isFetchingHint,
   handleGetHint,
@@ -68,7 +70,8 @@ export default function InterviewInputArea({
       : !answer.trim()) ||
     isSending ||
     isEvaluating ||
-    isQuitting;
+    isQuitting ||
+    isStreaming;
 
   const autoResize = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const target = e.target;
@@ -107,13 +110,13 @@ export default function InterviewInputArea({
         <div className="flex-1 flex flex-col gap-2">
           {!isStarMode ? (
             <TextArea
-              placeholder="พิมพ์คำตอบของคุณที่นี่..."
+              placeholder={isStreaming ? "HR กำลังพูดคำถาม กรุณารอสักครู่..." : "พิมพ์คำตอบของคุณที่นี่..."}
               value={answer}
               onChange={(e: any) => {
                 setAnswer(e.target.value);
                 autoResize(e);
               }}
-              disabled={isSending || isEvaluating || isQuitting}
+              disabled={isSending || isEvaluating || isQuitting || isStreaming}
               className="w-full text-sm sm:text-base resize-none bg-surface border-border shadow-xs rounded-xl p-3 animate-fade-in-up transition-height duration-200"
               style={{ minHeight: "80px" }}
               onKeyDown={(e: any) => {
@@ -136,7 +139,7 @@ export default function InterviewInputArea({
                     setStarSituation(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
                   className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
@@ -152,7 +155,7 @@ export default function InterviewInputArea({
                     setStarTask(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
                   className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
@@ -168,7 +171,7 @@ export default function InterviewInputArea({
                     setStarAction(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
                   className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
@@ -184,7 +187,7 @@ export default function InterviewInputArea({
                     setStarResult(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
                   className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />

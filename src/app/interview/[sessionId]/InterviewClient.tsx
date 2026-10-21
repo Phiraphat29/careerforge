@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
 import InterviewInputArea from "../components/InterviewInputArea";
 import WarningModal from "../components/WarningModal";
+import StreamingMessage from "../components/StreamingMessage";
 
 interface InterviewClientProps {
   user: User;
@@ -23,6 +24,7 @@ interface Message {
   role: "ai" | "user";
   content: string;
   feedback?: string;
+  isStreaming?: boolean;
 }
 
 export default function InterviewClient({
@@ -111,9 +113,39 @@ export default function InterviewClient({
     };
   }, [isEvaluating, turn]);
 
+  const isAnyStreaming = messages.some((m) => m.isStreaming);
+
+  const handleStreamingFinish = (msgIdx: number) => {
+    setMessages((prev) =>
+      prev.map((m, idx) => (idx === msgIdx ? { ...m, isStreaming: false } : m))
+    );
+  };
+
+  const handleSkipStreaming = () => {
+    if (isAnyStreaming) {
+      setMessages((prev) =>
+        prev.map((m) => (m.isStreaming ? { ...m, isStreaming: false } : m))
+      );
+    }
+  };
+
+  // Stream Turn 1 question when candidate enters the room freshly
+  const isInitialTurnOne = logs.length === 1 && !logs[0].answer_text;
+  useEffect(() => {
+    if (isInitialTurnOne) {
+      const key = `streamed_turn1_${session.session_id}`;
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, "true");
+        setMessages((prev) =>
+          prev.map((m, idx) => (idx === 0 ? { ...m, isStreaming: true } : m))
+        );
+      }
+    }
+  }, [isInitialTurnOne, session.session_id]);
+
   // Idle Timer logic
   useEffect(() => {
-    if (isSending || isEvaluating || isQuitting || turn > 5) {
+    if (isSending || isEvaluating || isQuitting || isAnyStreaming || turn > 5) {
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
       setShowHintBtn(false);
       return;
@@ -134,11 +166,11 @@ export default function InterviewClient({
       window.removeEventListener("keydown", resetTimer);
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     };
-  }, [isSending, isEvaluating, isQuitting, turn]);
+  }, [isSending, isEvaluating, isQuitting, isAnyStreaming, turn]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isEvaluating]);
+  }, [messages, isEvaluating, isSending, isAnyStreaming]);
 
   const handleSend = async (currentAnswer: string): Promise<boolean> => {
     setCurrentHint(null);
@@ -202,7 +234,7 @@ export default function InterviewClient({
       setTurn(data.nextTurnNumber);
       setMessages((prev) => [
         ...prev,
-        { role: "ai", content: data.nextQuestion },
+        { role: "ai", content: data.nextQuestion, isStreaming: true },
       ]);
       return true;
     } catch (err: any) {
@@ -306,7 +338,10 @@ export default function InterviewClient({
         </div>
 
         {/* Chat Box */}
-        <Card className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl">
+        <Card
+          onClick={handleSkipStreaming}
+          className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl"
+        >
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
             {messages.map((msg, idx) => (
               <div
@@ -334,13 +369,26 @@ export default function InterviewClient({
                         : "bg-primary text-primary-foreground rounded-tr-xs shadow-xs"
                     }`}
                   >
-                    <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
-                      {msg.content}
-                    </p>
+                    {msg.role === "ai" ? (
+                      <StreamingMessage
+                        content={msg.content}
+                        isStreaming={msg.isStreaming}
+                        onUpdate={() =>
+                          messagesEndRef.current?.scrollIntoView({
+                            behavior: "smooth",
+                          })
+                        }
+                        onFinish={() => handleStreamingFinish(idx)}
+                      />
+                    ) : (
+                      <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+                        {msg.content}
+                      </p>
+                    )}
                   </div>
 
                   {msg.feedback && (
-                    <div className="mt-2 text-xs sm:text-sm bg-success/10 border border-success/30 text-success p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left">
+                    <div className="mt-2 text-xs sm:text-sm bg-success/10 border border-success/30 text-success p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left animate-fade-in-up">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-success" />
                       <p className="leading-relaxed text-justify">
                         <b>คำแนะนำจาก HR:</b> {msg.feedback}
@@ -389,6 +437,7 @@ export default function InterviewClient({
             isSending={isSending}
             isEvaluating={isEvaluating}
             isQuitting={isQuitting}
+            isStreaming={isAnyStreaming}
             showHintBtn={showHintBtn}
             isFetchingHint={isFetchingHint}
             handleGetHint={handleGetHint}

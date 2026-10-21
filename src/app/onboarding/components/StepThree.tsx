@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import {
   Sparkles,
@@ -13,6 +13,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { generateAISummary } from "../action";
+import StreamingMessage from "@/components/StreamingMessage";
 
 const POPULAR_SKILLS = [
   "React",
@@ -35,13 +36,25 @@ export default function StepThree() {
     getValues,
     setValue,
     watch,
+    setFocus,
     formState: { errors },
   } = useFormContext();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isStreamingSummary, setIsStreamingSummary] = useState(false);
+  const [streamingSummary, setStreamingSummary] = useState("");
   const [generateError, setGenerateError] = useState<string | null>(null);
 
   const skillsValue = watch("skills") || "";
   const summaryValue = watch("summary") || "";
+
+  // Ensure summary is preserved if unmounted during streaming
+  useEffect(() => {
+    return () => {
+      if (isStreamingSummary && streamingSummary) {
+        setValue("summary", streamingSummary, { shouldValidate: true });
+      }
+    };
+  }, [isStreamingSummary, streamingSummary, setValue]);
 
   // Parse current skills into array
   const currentSkills = useMemo(() => {
@@ -92,7 +105,8 @@ export default function StepThree() {
     try {
       const res = await generateAISummary(education, skills, projects);
       if (res.summary) {
-        setValue("summary", res.summary, { shouldValidate: true });
+        setStreamingSummary(res.summary);
+        setIsStreamingSummary(true);
       } else if (res.error) {
         setGenerateError("เกิดข้อผิดพลาด: " + res.error);
       }
@@ -251,9 +265,9 @@ export default function StepThree() {
           <button
             type="button"
             onClick={handleGenerateAI}
-            disabled={isGenerating}
+            disabled={isGenerating || isStreamingSummary}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all duration-300 cursor-pointer ${
-              isGenerating
+              isGenerating || isStreamingSummary
                 ? "bg-muted text-muted-foreground/60 border border-border cursor-not-allowed"
                 : "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-95"
             }`}
@@ -262,6 +276,11 @@ export default function StepThree() {
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span>AI กำลังเขียน...</span>
+              </>
+            ) : isStreamingSummary ? (
+              <>
+                <Sparkles className="w-3.5 h-3.5 text-primary animate-spin" />
+                <span>AI กำลังพิมพ์คำโปรย...</span>
               </>
             ) : (
               <>
@@ -281,16 +300,34 @@ export default function StepThree() {
         )}
 
         <div className="relative rounded-2xl shadow-2xs">
-          <textarea
-            rows={3}
-            placeholder="สรุปความเป็นมืออาชีพ ทักษะเด่น และเป้าหมายการทำงาน (หรือกดปุ่ม 'ให้ AI ช่วยเขียน' ด้านบน)"
-            {...register("summary")}
-            className={`w-full p-3.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
-              errors.summary
-                ? "border-danger focus:border-danger focus:ring-3 focus:ring-danger/15"
-                : "border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15"
-            }`}
-          />
+          {isStreamingSummary ? (
+            <div className="w-full min-h-24 p-3.5 bg-surface text-sm text-foreground rounded-2xl border border-primary/40 ring-3 ring-primary/10 transition-all duration-200">
+              <StreamingMessage
+                content={streamingSummary}
+                isStreaming={isStreamingSummary}
+                textClassName="text-sm text-foreground leading-relaxed whitespace-pre-wrap"
+                onTick={(textSoFar) => {
+                  setValue("summary", textSoFar, { shouldValidate: false });
+                }}
+                onFinish={() => {
+                  setValue("summary", streamingSummary, { shouldValidate: true });
+                  setIsStreamingSummary(false);
+                  setTimeout(() => setFocus("summary"), 50);
+                }}
+              />
+            </div>
+          ) : (
+            <textarea
+              rows={3}
+              placeholder="สรุปความเป็นมืออาชีพ ทักษะเด่น และเป้าหมายการทำงาน (หรือกดปุ่ม 'ให้ AI ช่วยเขียน' ด้านบน)"
+              {...register("summary")}
+              className={`w-full p-3.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-2xl border transition-all duration-200 outline-none resize-none leading-relaxed ${
+                errors.summary
+                  ? "border-danger focus:border-danger focus:ring-3 focus:ring-danger/15"
+                  : "border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15"
+              }`}
+            />
+          )}
         </div>
 
         <div className="flex justify-between items-center text-[11px] text-muted">
