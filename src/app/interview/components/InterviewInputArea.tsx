@@ -9,6 +9,7 @@ interface InterviewInputAreaProps {
   isSending: boolean;
   isEvaluating: boolean;
   isQuitting: boolean;
+  isStreaming?: boolean;
   showHintBtn: boolean;
   isFetchingHint: boolean;
   handleGetHint: () => void;
@@ -19,6 +20,7 @@ export default function InterviewInputArea({
   isSending,
   isEvaluating,
   isQuitting,
+  isStreaming = false,
   showHintBtn,
   isFetchingHint,
   handleGetHint,
@@ -68,7 +70,8 @@ export default function InterviewInputArea({
       : !answer.trim()) ||
     isSending ||
     isEvaluating ||
-    isQuitting;
+    isQuitting ||
+    isStreaming;
 
   const autoResize = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const target = e.target;
@@ -77,10 +80,10 @@ export default function InterviewInputArea({
   };
 
   return (
-    <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200/80 dark:border-slate-700/50 rounded-2xl shrink-0 flex flex-col gap-3">
+    <div className="p-3 sm:p-4 bg-surface-raised border-t border-border shrink-0 flex flex-col gap-3">
       <div className="flex justify-end items-center gap-2">
         <span
-          className="text-xs text-slate-600 dark:text-slate-400 font-medium cursor-pointer select-none"
+          className="text-xs text-muted font-medium cursor-pointer select-none"
           onClick={() => setIsStarMode(!isStarMode)}
         >
           ช่วยใบ้โครงสร้างคำตอบ (STAR)
@@ -90,8 +93,8 @@ export default function InterviewInputArea({
           role="switch"
           aria-checked={isStarMode}
           onClick={() => setIsStarMode(!isStarMode)}
-          className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${
-            isStarMode ? "bg-primary-600" : "bg-slate-300"
+          className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            isStarMode ? "bg-primary" : "bg-muted"
           }`}
         >
           <span
@@ -107,14 +110,14 @@ export default function InterviewInputArea({
         <div className="flex-1 flex flex-col gap-2">
           {!isStarMode ? (
             <TextArea
-              placeholder="พิมพ์คำตอบของคุณที่นี่..."
+              placeholder={isStreaming ? "HR กำลังพูดคำถาม กรุณารอสักครู่..." : "พิมพ์คำตอบของคุณที่นี่..."}
               value={answer}
               onChange={(e: any) => {
                 setAnswer(e.target.value);
                 autoResize(e);
               }}
-              disabled={isSending || isEvaluating || isQuitting}
-              className="w-full text-sm sm:text-base resize-none bg-white dark:bg-slate-900/50 border-slate-300 dark:border-slate-700 shadow-sm rounded-xl p-3 animate-fade-in-up transition-height duration-200"
+              disabled={isSending || isEvaluating || isQuitting || isStreaming}
+              className="w-full text-sm sm:text-base resize-none bg-surface border-border shadow-xs rounded-xl p-3 animate-fade-in-up transition-height duration-200"
               style={{ minHeight: "80px" }}
               onKeyDown={(e: any) => {
                 if (e.key === "Enter" && !e.shiftKey) {
@@ -124,9 +127,9 @@ export default function InterviewInputArea({
               }}
             />
           ) : (
-            <div className="flex flex-col gap-3 bg-white dark:bg-slate-900/30 p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm animate-fade-in-up">
+            <div className="flex flex-col gap-3 bg-surface p-3 sm:p-4 rounded-xl border border-border shadow-xs animate-fade-in-up">
               <div className="flex flex-row items-start gap-2 sm:gap-3">
-                <label className="text-sm text-slate-700 dark:text-slate-300 font-bold shrink-0 mt-2.5 min-w-36 text-right">
+                <label className="text-sm text-foreground font-bold shrink-0 mt-2.5 min-w-36 text-right">
                   สถานการณ์:
                 </label>
                 <TextArea
@@ -136,13 +139,13 @@ export default function InterviewInputArea({
                     setStarSituation(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
-                  className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5 transition-height duration-200"
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
+                  className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
               </div>
               <div className="flex flex-row items-start gap-2 sm:gap-3">
-                <label className="text-sm text-slate-700 dark:text-slate-300 font-bold shrink-0 mt-2.5 min-w-36 text-right">
+                <label className="text-sm text-foreground font-bold shrink-0 mt-2.5 min-w-36 text-right">
                   หน้าที่ความรับผิดชอบ:
                 </label>
                 <TextArea
@@ -152,13 +155,13 @@ export default function InterviewInputArea({
                     setStarTask(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
-                  className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5 transition-height duration-200"
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
+                  className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
               </div>
               <div className="flex flex-row items-start gap-2 sm:gap-3">
-                <label className="text-sm text-slate-700 dark:text-slate-300 font-bold shrink-0 mt-2.5 min-w-36 text-right">
+                <label className="text-sm text-foreground font-bold shrink-0 mt-2.5 min-w-36 text-right">
                   การดำเนินการ:
                 </label>
                 <TextArea
@@ -168,13 +171,13 @@ export default function InterviewInputArea({
                     setStarAction(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
-                  className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5 transition-height duration-200"
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
+                  className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
               </div>
               <div className="flex flex-row items-start gap-2 sm:gap-3">
-                <label className="text-sm text-slate-700 dark:text-slate-300 font-bold shrink-0 mt-2.5 min-w-36 text-right">
+                <label className="text-sm text-foreground font-bold shrink-0 mt-2.5 min-w-36 text-right">
                   ผลลัพธ์ที่ได้:
                 </label>
                 <TextArea
@@ -184,8 +187,8 @@ export default function InterviewInputArea({
                     setStarResult(e.target.value);
                     autoResize(e);
                   }}
-                  disabled={isSending || isEvaluating || isQuitting}
-                  className="flex-1 w-full text-sm resize-none bg-slate-50 border-slate-200 rounded-lg p-2.5 transition-height duration-200"
+                  disabled={isSending || isEvaluating || isQuitting || isStreaming}
+                  className="flex-1 w-full text-sm resize-none bg-surface-raised border-border rounded-lg p-2.5 transition-height duration-200"
                   style={{ minHeight: "60px" }}
                 />
               </div>
@@ -198,7 +201,7 @@ export default function InterviewInputArea({
             <Button
               isIconOnly
               size="lg"
-              className="bg-warning-100 dark:bg-warning-900/30 text-warning-600 dark:text-warning-400 hover:bg-warning-200 dark:hover:bg-warning-900/50 shadow-sm h-13 w-13 animate-pulse"
+              className="bg-warning/15 text-warning hover:bg-warning/25 shadow-xs h-13 w-13 animate-pulse rounded-xl"
               onPress={handleGetHint}
               isDisabled={isFetchingHint}
             >
@@ -213,7 +216,7 @@ export default function InterviewInputArea({
           <Button
             isIconOnly
             size="lg"
-            className="bg-primary-600 hover:bg-primary-700 shadow-md h-13 w-13"
+            className="bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs h-13 w-13 rounded-xl"
             onPress={handleSendClick}
             isDisabled={isSendDisabled}
           >
@@ -226,7 +229,7 @@ export default function InterviewInputArea({
         </div>
       </div>
       {!isStarMode && (
-        <p className="text-[10px] text-center text-slate-400 mt-2">
+        <p className="text-[10px] text-center text-muted mt-2">
           เคล็ดลับ: สามารถกด Shift + Enter เพื่อขึ้นบรรทัดใหม่
         </p>
       )}

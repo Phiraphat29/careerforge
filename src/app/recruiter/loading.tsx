@@ -2,8 +2,8 @@ import { Skeleton, Card } from "@heroui/react";
 
 export default function RecruiterLoading() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
-      <div className="h-16 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center px-6 justify-between">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <div className="h-16 w-full bg-surface border-b border-border flex items-center px-6 justify-between">
         <Skeleton className="w-32 h-6 rounded-lg skeleton-bg" />
         <Skeleton className="w-10 h-10 rounded-full skeleton-bg" />
       </div>
@@ -17,7 +17,7 @@ export default function RecruiterLoading() {
             <Skeleton className="w-full h-12 rounded-lg skeleton-bg" />
           </div>
 
-          <Skeleton className="w-full md:w-64 h-10 rounded-full skeleton-bg" />
+          <Skeleton className="w-full md:w-64 h-10 rounded-xl skeleton-bg" />
         </div>
 
         {/* Candidates Grid */}
@@ -25,7 +25,7 @@ export default function RecruiterLoading() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <Card
               key={i}
-              className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden p-6"
+              className="bg-surface border border-border shadow-xs overflow-hidden p-6 rounded-2xl"
             >
               {/* Card Header: Avatar & Name */}
               <div className="flex items-start gap-4 mb-4">
@@ -38,9 +38,9 @@ export default function RecruiterLoading() {
 
               {/* Skills Preview */}
               <div className="mb-4 flex gap-1.5">
-                <Skeleton className="w-12 h-6 rounded-full skeleton-bg" />
-                <Skeleton className="w-16 h-6 rounded-full skeleton-bg" />
-                <Skeleton className="w-10 h-6 rounded-full skeleton-bg" />
+                <Skeleton className="w-12 h-6 rounded-lg skeleton-bg" />
+                <Skeleton className="w-16 h-6 rounded-lg skeleton-bg" />
+                <Skeleton className="w-10 h-6 rounded-lg skeleton-bg" />
               </div>
 
               {/* Summary */}
@@ -55,8 +55,8 @@ export default function RecruiterLoading() {
 
               {/* Action Buttons */}
               <div className="flex items-center gap-2 mt-auto">
-                <Skeleton className="w-1/2 h-8 rounded-lg skeleton-bg" />
-                <Skeleton className="w-1/2 h-8 rounded-lg skeleton-bg" />
+                <Skeleton className="w-1/2 h-8 rounded-xl skeleton-bg" />
+                <Skeleton className="w-1/2 h-8 rounded-xl skeleton-bg" />
               </div>
             </Card>
           ))}
@@ -64,7 +64,7 @@ export default function RecruiterLoading() {
       </main>
 
       {/* Fake Footer */}
-      <div className="h-16 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center">
+      <div className="h-16 w-full bg-surface border-t border-border flex items-center justify-center">
         <Skeleton className="w-48 h-4 rounded-md skeleton-bg" />
       </div>
     </div>

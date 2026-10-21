@@ -26,12 +26,12 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
 
   return (
     <>
-      <nav className="w-full border-b border-slate-200 bg-white/95 dark:bg-slate-800/95 sm:bg-white/80 sm:backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center transition-colors">
+      <nav className="w-full border-b border-border bg-surface/95 sm:bg-surface/80 sm:backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center transition-colors">
         <Button
           className="flex items-center gap-2 cursor-pointer bg-transparent"
           onClick={() => router.push("/jobs")}
         >
-          <span className="text-xl font-extrabold bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 bg-clip-text text-transparent tracking-wider uppercase">
+          <span className="text-xl font-extrabold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent tracking-wider uppercase">
             CareerForge
           </span>
         </Button>
@@ -39,51 +39,51 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
         <div className="flex items-center gap-4">
           <Button
             onPress={() => router.push("/recruiter")}
-            className="hidden sm:flex bg-secondary-50 hover:bg-secondary-100 dark:bg-secondary-800 dark:hover:bg-secondary-700 dark:text-secondary-50 text-secondary-700 font-semibold border border-secondary-200 dark:border-secondary-800 transition-all duration-300 cursor-pointer"
+            className="hidden sm:flex bg-secondary-subtle hover:opacity-90 text-secondary dark:text-indigo-400 font-semibold border border-secondary/20 transition-all duration-300 cursor-pointer rounded-xl"
             size="sm"
           >
             <Users className="w-4 h-4" /> สำหรับผู้ว่าจ้าง
           </Button>
           <Button
             onPress={() => router.push("/resume-preview")}
-            className="hidden sm:flex bg-primary-50 hover:bg-primary-100 text-primary-700 font-semibold border border-primary-200 transition-all duration-300 cursor-pointer"
+            className="hidden sm:flex bg-primary-subtle hover:opacity-90 text-primary dark:text-blue-400 font-semibold border border-primary/20 transition-all duration-300 cursor-pointer rounded-xl"
             size="sm"
           >
             <FileUser className="w-4 h-4" /> เรซูเม่ของฉัน
           </Button>
           <Dropdown>
             <Dropdown.Trigger>
-              <div className="flex items-center gap-3 bg-slate-100/50 dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-700 rounded-full py-1.5 px-3 hover:bg-primary-100 dark:hover:bg-primary-900 cursor-pointer transition-colors duration-300">
+              <div className="flex items-center gap-3 bg-surface-raised border border-border rounded-full py-1.5 px-3 hover:bg-primary-subtle cursor-pointer transition-colors duration-300">
                 <img
                   src={user.user_metadata.avatar_url}
                   alt="User avatar"
-                  className="w-8 h-8 rounded-full object-cover border border-slate-300"
+                  className="w-8 h-8 rounded-full object-cover border border-border"
                   referrerPolicy="no-referrer"
                 />
                 <div className="hidden sm:flex flex-col">
-                  <span className="text-slate-800 text-sm font-bold leading-tight truncate max-w-37.5">
+                  <span className="text-foreground text-sm font-bold leading-tight truncate max-w-37.5">
                     {user.user_metadata?.full_name || "User"}
                   </span>
-                  <span className="text-slate-500 text-xs leading-tight">
+                  <span className="text-muted text-xs leading-tight">
                     Candidate
                   </span>
                 </div>
               </div>
             </Dropdown.Trigger>
             <Dropdown.Popover>
-              <Dropdown.Menu>
-                <Dropdown.Section className="sm:hidden border-b border-slate-200 pb-2 mb-2">
+              <Dropdown.Menu className="bg-surface border border-border text-foreground">
+                <Dropdown.Section className="sm:hidden border-b border-border pb-2 mb-2">
                   <Header>ทางลัด</Header>
                   <Dropdown.Item
                     key="employer_portal"
-                    className="cursor-pointer hover:bg-secondary-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    className="cursor-pointer hover:bg-secondary hover:text-white transition-all duration-300 flex items-center gap-2"
                     onPress={() => router.push("/recruiter")}
                   >
                     สำหรับผู้ว่าจ้าง
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="my_resume"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2"
                     onPress={() => router.push("/resume-preview")}
                   >
                     เรซูเม่ของฉัน
@@ -94,14 +94,14 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
                   <Header>การตั้งค่าบัญชี</Header>
                   <Dropdown.Item
                     key="history"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2"
                     onPress={() => router.push("/history")}
                   >
                     ประวัติการสัมภาษณ์
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="profile"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
                     onPress={() => router.push("/settings/profile")}
                   >
                     แก้ไขข้อมูลส่วนตัว
@@ -112,43 +112,43 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
                   <Header>ลักษณะที่ปรากฏ (Theme)</Header>
                   <Dropdown.Item
                     key="light"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
                     onPress={() => setTheme("light")}
                   >
                     <div className="flex items-center justify-between w-full">
                       <div className="flex items-center gap-2">
-                        <Sun className="w-4 h-4 text-warning-500" /> โหมดสว่าง
+                        <Sun className="w-4 h-4 text-warning" /> โหมดสว่าง
                       </div>
                       {mounted && theme === "light" && (
-                        <Check className="w-4 h-4 text-primary-600" />
+                        <Check className="w-4 h-4 text-primary" />
                       )}
                     </div>
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="dark"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
                     onPress={() => setTheme("dark")}
                   >
                     <div className="flex items-center justify-between w-full">
                       <div className="flex items-center gap-2">
-                        <Moon className="w-4 h-4 text-secondary-400" /> โหมดมืด
+                        <Moon className="w-4 h-4 text-secondary" /> โหมดมืด
                       </div>
                       {mounted && theme === "dark" && (
-                        <Check className="w-4 h-4 text-primary-600" />
+                        <Check className="w-4 h-4 text-primary" />
                       )}
                     </div>
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="system"
-                    className="cursor-pointer hover:bg-primary-600 hover:text-white transition-all duration-300"
+                    className="cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
                     onPress={() => setTheme("system")}
                   >
                     <div className="flex items-center justify-between w-full">
                       <div className="flex items-center gap-2">
-                        <Monitor className="w-4 h-4 text-slate-500" /> ตามระบบ
+                        <Monitor className="w-4 h-4 text-muted" /> ตามระบบ
                       </div>
                       {mounted && theme === "system" && (
-                        <Check className="w-4 h-4 text-primary-600" />
+                        <Check className="w-4 h-4 text-primary" />
                       )}
                     </div>
                   </Dropdown.Item>
@@ -158,7 +158,7 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
                   <Header>ออกจากระบบ</Header>
                   <Dropdown.Item
                     key="logout"
-                    className="text-danger-500 hover:text-white hover:bg-danger-500 transition-all duration-300 ease-in-out cursor-pointer"
+                    className="text-danger hover:text-white hover:bg-danger transition-all duration-300 ease-in-out cursor-pointer"
                     onPress={() => setIsLogoutOpen(true)}
                   >
                     ออกจากระบบ

@@ -3,7 +3,7 @@ import { Skeleton, Card } from "@heroui/react";
 export default function OnboardingLoading() {
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 animate-fade-in-up mt-8">
-      <Card className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/50 dark:border-slate-800/50 shadow-2xl overflow-hidden rounded-3xl min-h-150 flex flex-col p-8">
+      <Card className="bg-surface backdrop-blur-xl border border-border shadow-xs overflow-hidden rounded-3xl min-h-150 flex flex-col p-8">
         <div className="w-full mb-8">
           <Skeleton className="w-full h-2 rounded-full mb-4 skeleton-bg" />
           <div className="flex justify-between w-full">
@@ -30,7 +30,7 @@ export default function OnboardingLoading() {
           </div>
         </div>
 
-        <div className="w-full flex justify-between mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+        <div className="w-full flex justify-between mt-8 pt-6 border-t border-border">
           <Skeleton className="w-24 h-10 rounded-lg skeleton-bg" />
           <Skeleton className="w-32 h-10 rounded-lg skeleton-bg" />
         </div>

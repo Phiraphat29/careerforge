@@ -47,7 +47,7 @@ export default async function SettingsProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <DashboardNavbar user={user} />
 
       <main className="flex-1 w-full">

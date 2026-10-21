@@ -84,10 +84,10 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "bg-success-50 dark:bg-success-900/20 text-success-700 dark:text-success-300 border-success-200 dark:border-success-800/50";
-    if (score >= 60) return "bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800/50";
-    if (score >= 40) return "bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-300 border-warning-200 dark:border-warning-800/50";
-    return "bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-300 border-danger-200 dark:border-danger-800/50";
+    if (score >= 80) return "bg-success/10 text-success border-success/20";
+    if (score >= 60) return "bg-primary/10 text-primary border border-primary/20";
+    if (score >= 40) return "bg-warning/10 text-warning border-warning/20";
+    return "bg-danger/10 text-danger border-danger/20";
   };
 
   const formatDate = (dateStr: string) => {
@@ -102,24 +102,24 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <DashboardNavbar user={user} />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in-up">
         <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-              <Clock className="w-8 h-8 text-primary-600" />
+            <h1 className="text-3xl font-extrabold text-foreground tracking-tight flex items-center gap-2">
+              <Clock className="w-8 h-8 text-primary" />
               ประวัติการสัมภาษณ์
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-2 text-sm">
+            <p className="text-muted mt-2 text-sm">
               ดูประวัติการซ้อมสัมภาษณ์ย้อนหลัง และทบทวนผลประเมินของคุณ
             </p>
           </div>
           <Button
             size="md"
             onPress={() => router.push("/jobs")}
-            className="text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-900/30 font-semibold flex items-center gap-2 shrink-0"
+            className="text-primary bg-primary/10 border border-primary/20 font-semibold flex items-center gap-2 shrink-0 rounded-xl"
           >
             <ArrowLeft className="w-4 h-4" />
             กลับไปหน้าหางาน
@@ -139,12 +139,12 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
         )}
 
         {sessions.length === 0 ? (
-          <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center py-16 shadow-sm rounded-3xl">
-            <div className="flex flex-col items-center gap-4 text-slate-500 dark:text-slate-400 p-4">
-              <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-2">
-                <FileText className="w-8 h-8 text-slate-400 dark:text-slate-500" />
+          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-2xl">
+            <div className="flex flex-col items-center gap-4 text-muted p-4">
+              <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mb-2">
+                <FileText className="w-8 h-8 text-muted" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-xl font-bold text-foreground">
                 ยังไม่มีประวัติการสัมภาษณ์
               </h3>
               <p className="text-sm max-w-md">
@@ -154,19 +154,20 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
               <Button
                 size="lg"
                 onPress={() => router.push("/jobs")}
-                className="mt-4 bg-primary-600 text-white shadow-md font-bold"
+                className="mt-4 bg-primary text-white shadow-md font-bold rounded-xl flex items-center gap-2"
               >
-                ดูงานที่แนะนำ 🚀
+                <span>ดูงานที่แนะนำ</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </Card>
         ) : filteredSessions.length === 0 ? (
-          <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center py-16 shadow-sm rounded-3xl">
-            <div className="flex flex-col items-center gap-4 text-slate-500 dark:text-slate-400 p-4">
-              <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-2">
-                <Filter className="w-8 h-8 text-slate-400 dark:text-slate-500" />
+          <Card className="bg-surface border border-border text-center py-16 shadow-sm rounded-2xl">
+            <div className="flex flex-col items-center gap-4 text-muted p-4">
+              <div className="w-16 h-16 bg-surface-raised rounded-full flex items-center justify-center mb-2">
+                <Filter className="w-8 h-8 text-muted" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-xl font-bold text-foreground">
                 ไม่พบประวัติการสัมภาษณ์ที่ตรงกับเงื่อนไข
               </h3>
               <p className="text-sm max-w-md">
@@ -180,7 +181,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                   setDifficultyFilter("all");
                   setScoreFilter("all");
                 }}
-                className="mt-2 font-semibold"
+                className="mt-2 font-semibold rounded-xl"
               >
                 ล้างตัวกรองทั้งหมด
               </Button>
@@ -198,19 +199,19 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
               return (
                 <Card
                   key={session.session_id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/60 hover:border-primary-400/50 dark:hover:border-primary-400/50 hover:shadow-md transition-all duration-300 shadow-sm w-full overflow-hidden rounded-3xl"
+                  className="bg-surface border border-border hover:border-primary/50 hover:shadow-md transition-all duration-300 shadow-sm w-full overflow-hidden rounded-2xl"
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center p-4 sm:p-5 gap-4">
                     {/* Info */}
                     <div className="flex-1 space-y-1 w-full min-w-0">
                       <div className="flex items-center gap-2 mb-2">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white truncate">
+                        <h3 className="text-lg font-bold text-foreground truncate">
                           {jobTitle}
                         </h3>
                         {session.difficulty && (
                           <Chip
                             size="sm"
-                            className="bg-secondary-50 dark:bg-secondary-900/20 text-secondary-700 dark:text-secondary-300 border border-secondary-200 dark:border-secondary-800/50 text-[10px] font-bold h-5 px-1.5 uppercase"
+                            className="bg-secondary/10 text-secondary border border-secondary/20 text-[10px] font-bold h-5 px-1.5 uppercase"
                           >
                             {session.difficulty}
                           </Chip>
@@ -218,7 +219,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                         {isCompleted ? (
                           <Chip
                             size="sm"
-                            className="bg-success-50 dark:bg-success-900/20 text-success-700 dark:text-success-300 border border-success-200 dark:border-success-800/50 text-[10px] font-bold h-5 px-1.5 uppercase"
+                            className="bg-success/10 text-success border border-success/20 text-[10px] font-bold h-5 px-1.5 uppercase"
                           >
                             <CheckCircle2 className="w-3 h-3 inline-block mr-1" />
                             Completed
@@ -226,7 +227,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                         ) : (
                           <Chip
                             size="sm"
-                            className="bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-300 border border-warning-200 dark:border-warning-800/50 text-[10px] font-bold h-5 px-1.5 uppercase"
+                            className="bg-warning/10 text-warning border border-warning/20 text-[10px] font-bold h-5 px-1.5 uppercase"
                           >
                             In Progress
                           </Chip>
@@ -234,26 +235,26 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                         {session.is_shared_to_recruiters && (
                           <Chip
                             size="sm"
-                            className="bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/50 text-[10px] font-bold h-5 px-1.5 uppercase ml-1"
+                            className="bg-primary/10 text-primary border border-primary/20 text-[10px] font-bold h-5 px-1.5 uppercase ml-1"
                           >
                             <Globe className="w-3 h-3 inline-block mr-1" />
                             Shared
                           </Chip>
                         )}
                       </div>
-                      <p className="text-slate-500 dark:text-slate-400 text-sm flex items-center gap-1.5">
+                      <p className="text-muted text-sm flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5" />
                         {formatDate(session.created_at)}
                       </p>
                     </div>
 
                     {/* Score / Action */}
-                    <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 shrink-0 mt-2 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-0 border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 shrink-0 mt-2 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-0 border-border-subtle">
                       <Button
                         isIconOnly
                         variant="ghost"
                         size="sm"
-                        className="text-danger-400 hover:text-danger-600 dark:hover:text-danger-300 hover:bg-danger-50 dark:hover:bg-danger-900/30"
+                        className="text-danger hover:bg-danger/10 rounded-xl"
                         onPress={() => confirmDelete(session.session_id)}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -262,7 +263,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                       {isCompleted ? (
                         <>
                           <div className="flex flex-col items-center">
-                            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-0.5">
+                            <span className="text-[10px] font-bold text-muted uppercase tracking-wider mb-0.5">
                               Score
                             </span>
                             <Chip
@@ -276,7 +277,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                             onPress={() =>
                               router.push(`/report/${report.report_id}`)
                             }
-                            className="bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5"
+                            className="bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5 rounded-xl"
                           >
                             ดูผลประเมิน
                             <ArrowRight className="w-4 h-4" />
@@ -287,7 +288,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                           onPress={() =>
                             router.push(`/interview/${session.session_id}`)
                           }
-                          className="w-full sm:w-auto bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-md flex items-center gap-1.5"
+                          className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-semibold shadow-md flex items-center gap-1.5 rounded-xl"
                         >
                           <Play className="w-4 h-4" />
                           สัมภาษณ์ต่อ

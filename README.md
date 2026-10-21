@@ -70,7 +70,7 @@
 1. **Clone repository:**
 
    ```bash
-   git clone https://github.com/your-username/careerforge.git
+   git clone https://github.com/Phiraphat29/careerforge.git
    cd careerforge
    ```
 

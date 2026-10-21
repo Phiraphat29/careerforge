@@ -101,14 +101,14 @@ export default function ProfileClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 dark:text-primary-50 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-            <UserCircle className="w-4 h-4 text-primary-600 dark:text-primary-50" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider mb-4 shadow-xs">
+            <UserCircle className="w-4 h-4 text-primary" />
             Account Settings
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight flex items-center gap-2">
             ข้อมูลส่วนตัวและการตั้งค่า
           </h1>
-          <p className="text-slate-500 mt-2 text-sm sm:text-base max-w-2xl">
+          <p className="text-muted mt-2 text-sm sm:text-base max-w-2xl">
             แก้ไขข้อมูลเรซูเม่และโปรไฟล์ของคุณให้เป็นปัจจุบัน
             เพื่อเพิ่มโอกาสในการได้งานที่ใช่
           </p>
@@ -116,7 +116,7 @@ export default function ProfileClient({
         <Button
           size="md"
           onPress={() => router.push("/jobs")}
-          className="text-primary-700 bg-primary-50 font-semibold flex items-center gap-2 shrink-0 mt-2 sm:mt-0"
+          className="text-primary bg-primary/10 hover:bg-primary/20 font-semibold flex items-center gap-2 shrink-0 mt-2 sm:mt-0"
         >
           <ArrowLeft className="w-4 h-4" />
           กลับไปหน้าหลัก
@@ -124,21 +124,21 @@ export default function ProfileClient({
       </div>
 
       {/* 📄 Form Card */}
-      <Card className="bg-white border border-slate-200/80 shadow-sm p-6 sm:p-9 relative overflow-hidden">
+      <Card className="bg-surface border border-border shadow-xs p-6 sm:p-9 relative overflow-hidden">
         {/* Top Accent Gradient Line */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary-600 via-secondary-600 to-success-400" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary via-primary-hover to-secondary" />
 
         {/* Submit Alerts */}
         {submitError && (
-          <div className="mb-6 p-4 rounded-xl bg-danger-50 dark:bg-danger-900/40 border border-danger-200 dark:border-danger-700/50 text-sm text-danger-700 dark:text-danger-400 flex items-start gap-2.5 animate-fade-in">
+          <div className="mb-6 p-4 rounded-xl bg-danger/10 border border-danger/30 text-sm text-danger flex items-start gap-2.5 animate-fade-in">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <div className="flex-1 font-medium mt-0.5">{submitError}</div>
           </div>
         )}
 
         {submitSuccess && (
-          <div className="mb-6 p-4 rounded-xl bg-success-50 dark:bg-success-900/40 border border-success-200 dark:border-success-700/50 text-sm text-success-700 dark:text-success-400 flex items-start gap-2.5 animate-fade-in">
-            <div className="w-5 h-5 rounded-full bg-success-500 text-white flex items-center justify-center shrink-0">
+          <div className="mb-6 p-4 rounded-xl bg-success/10 border border-success/30 text-sm text-success flex items-start gap-2.5 animate-fade-in">
+            <div className="w-5 h-5 rounded-full bg-success text-white flex items-center justify-center shrink-0">
               <svg
                 className="w-3.5 h-3.5"
                 fill="none"
@@ -162,7 +162,7 @@ export default function ProfileClient({
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
             {/* Reusing Onboarding Steps but vertically stacked! */}
-            <div className="space-y-12 divide-y divide-slate-100 dark:divide-slate-700/50">
+            <div className="space-y-12 divide-y divide-border">
               <div className="pt-2">
                 <StepOne />
               </div>
@@ -175,11 +175,11 @@ export default function ProfileClient({
             </div>
 
             {/* Bottom Submit Button */}
-            <div className="pt-8 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-end">
+            <div className="pt-8 border-t border-border flex items-center justify-end">
               <Button
                 type="submit"
                 isDisabled={isSubmitting}
-                className="px-7 py-5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-lg shadow-primary-500/25 transition-all duration-300"
+                className="px-7 py-5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-300"
               >
                 {isSubmitting ? (
                   <>
