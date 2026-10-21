@@ -41,10 +41,10 @@ export default function StepOne() {
     <div className="space-y-6 animate-fade-in">
       {/* Step Header */}
       <div>
-        <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+        <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
           <span>ข้อมูลส่วนตัวและการติดต่อ</span>
         </h3>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-muted mt-1">
           กรอกข้อมูลส่วนบุคคลและช่องทางติดต่อเพื่อระบุในส่วนหัวของเรซูเม่
         </p>
       </div>
@@ -52,26 +52,26 @@ export default function StepOne() {
       <div className="space-y-4.5">
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-            ชื่อ - นามสกุล <span className="text-danger-500">*</span>
+          <label className="block text-xs font-semibold text-foreground mb-1.5">
+            ชื่อ - นามสกุล <span className="text-danger">*</span>
           </label>
           <div className="relative rounded-xl shadow-2xs">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
               <User className="w-4 h-4" />
             </div>
             <input
               type="text"
               placeholder="e.g. Somchai Prasert"
               {...register("full_name")}
-              className={`w-full pl-10 pr-3.5 py-2.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-xl border transition-all duration-200 outline-none ${
+              className={`w-full pl-10 pr-3.5 py-2.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-xl border transition-all duration-200 outline-none ${
                 errors.full_name
-                  ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
-                  : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
+                  ? "border-danger focus:border-danger focus:ring-3 focus:ring-danger/15"
+                  : "border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15"
               }`}
             />
           </div>
           {errors.full_name && (
-            <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1.5 font-medium animate-fade-in">
+            <p className="flex items-center gap-1.5 text-danger text-xs mt-1.5 font-medium animate-fade-in">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.full_name.message as string}</span>
             </p>
@@ -81,30 +81,30 @@ export default function StepOne() {
         {/* Email (Readonly Google Account) */}
         <div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-0 mb-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
-              อีเมล <span className="text-danger-500">*</span>
+            <label className="block text-xs font-semibold text-foreground">
+              อีเมล <span className="text-danger">*</span>
             </label>
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-success-600 bg-success-50 px-2 py-0.5 rounded-full border border-success-200/60 w-fit">
+            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-success bg-success/10 px-2 py-0.5 rounded-full border border-success/30 w-fit">
               <CheckCircle2 className="w-2.5 h-2.5" />
               Verified with Google
             </span>
           </div>
           <div className="relative rounded-xl">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
               <Mail className="w-4 h-4" />
             </div>
             <input
               type="email"
               {...register("email")}
               readOnly
-              className="w-full pl-10 pr-10 py-2.5 bg-slate-50/90 text-sm text-slate-600 rounded-xl border border-slate-200 cursor-not-allowed select-none outline-none"
+              className="w-full pl-10 pr-10 py-2.5 bg-surface-raised text-sm text-muted rounded-xl border border-border cursor-not-allowed select-none outline-none"
             />
-            <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
-              <Lock className="w-3.5 h-3.5 text-slate-400" />
+            <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-muted">
+              <Lock className="w-3.5 h-3.5 text-muted" />
             </div>
           </div>
           {errors.email && (
-            <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1.5 font-medium animate-fade-in">
+            <p className="flex items-center gap-1.5 text-danger text-xs mt-1.5 font-medium animate-fade-in">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.email.message as string}</span>
             </p>
@@ -113,26 +113,26 @@ export default function StepOne() {
 
         {/* Phone */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-            เบอร์โทรติดต่อ <span className="text-danger-500">*</span>
+          <label className="block text-xs font-semibold text-foreground mb-1.5">
+            เบอร์โทรติดต่อ <span className="text-danger">*</span>
           </label>
           <div className="relative rounded-xl shadow-2xs">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
               <Phone className="w-4 h-4" />
             </div>
             <input
               type="tel"
               placeholder="e.g. 081-234-5678"
               {...register("phone")}
-              className={`w-full pl-10 pr-3.5 py-2.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-xl border transition-all duration-200 outline-none ${
+              className={`w-full pl-10 pr-3.5 py-2.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-xl border transition-all duration-200 outline-none ${
                 errors.phone
-                  ? "border-danger-400 focus:border-danger-500 focus:ring-3 focus:ring-danger-500/15"
-                  : "border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15"
+                  ? "border-danger focus:border-danger focus:ring-3 focus:ring-danger/15"
+                  : "border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15"
               }`}
             />
           </div>
           {errors.phone && (
-            <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1.5 font-medium animate-fade-in">
+            <p className="flex items-center gap-1.5 text-danger text-xs mt-1.5 font-medium animate-fade-in">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{errors.phone.message as string}</span>
             </p>
@@ -140,12 +140,12 @@ export default function StepOne() {
         </div>
 
         {/* Social & Portfolio Links Group */}
-        <div className="pt-3 border-t border-slate-100">
+        <div className="pt-3 border-t border-border">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-            <span className="text-xs font-bold text-slate-800">
+            <span className="text-xs font-bold text-foreground">
               ลิงก์ผลงานและโปรไฟล์ออนไลน์
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-muted">
               ไม่บังคับ (Optional)
             </span>
           </div>
@@ -154,18 +154,18 @@ export default function StepOne() {
             {/* GitHub URL */}
             <div>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
                   <GithubIcon className="w-4 h-4" />
                 </div>
                 <input
                   type="url"
                   placeholder="https://github.com/your_username"
                   {...register("github_url")}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15 transition-all duration-200 outline-none"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-xl border border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15 transition-all duration-200 outline-none"
                 />
               </div>
               {errors.github_url && (
-                <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
+                <p className="flex items-center gap-1.5 text-danger text-xs mt-1 font-medium animate-fade-in">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.github_url.message as string}</span>
                 </p>
@@ -175,18 +175,18 @@ export default function StepOne() {
             {/* LinkedIn URL */}
             <div>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
                   <LinkedinIcon className="w-4 h-4" />
                 </div>
                 <input
                   type="url"
                   placeholder="https://www.linkedin.com/in/your_username"
                   {...register("linkedin_url")}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15 transition-all duration-200 outline-none"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-xl border border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15 transition-all duration-200 outline-none"
                 />
               </div>
               {errors.linkedin_url && (
-                <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
+                <p className="flex items-center gap-1.5 text-danger text-xs mt-1 font-medium animate-fade-in">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.linkedin_url.message as string}</span>
                 </p>
@@ -196,18 +196,18 @@ export default function StepOne() {
             {/* Portfolio URL */}
             <div>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
                   <Globe className="w-4 h-4" />
                 </div>
                 <input
                   type="url"
                   placeholder="https://your_portfolio.com"
                   {...register("portfolio_url")}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-white text-sm text-slate-900 placeholder:text-slate-400 rounded-xl border border-slate-200 hover:border-slate-300 focus:border-primary-500 focus:ring-3 focus:ring-primary-500/15 transition-all duration-200 outline-none"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-surface text-sm text-foreground placeholder:text-muted rounded-xl border border-border hover:border-border-subtle focus:border-primary focus:ring-3 focus:ring-primary/15 transition-all duration-200 outline-none"
                 />
               </div>
               {errors.portfolio_url && (
-                <p className="flex items-center gap-1.5 text-danger-500 text-xs mt-1 font-medium animate-fade-in">
+                <p className="flex items-center gap-1.5 text-danger text-xs mt-1 font-medium animate-fade-in">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.portfolio_url.message as string}</span>
                 </p>

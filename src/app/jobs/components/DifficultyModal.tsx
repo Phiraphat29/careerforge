@@ -71,21 +71,21 @@ export default function DifficultyModal({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
-              className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
+              className="w-full max-w-md bg-surface rounded-2xl shadow-2xl border border-border pointer-events-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
+              <div className="p-6 pb-4 border-b border-border-subtle flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
-                    <BrainCircuit className="w-5 h-5 text-primary-600" />
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <BrainCircuit className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-800">
+                  <h3 className="text-xl font-extrabold text-foreground">
                     เลือกระดับความยาก
                   </h3>
                 </div>
                 <button
                   onClick={() => onOpenChange(false)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:bg-surface-raised hover:text-foreground transition-colors cursor-pointer"
                   disabled={isLoading}
                 >
                   <X className="w-5 h-5" />
@@ -93,7 +93,7 @@ export default function DifficultyModal({
               </div>
 
               <div className="p-6 py-5 space-y-4">
-                <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                <p className="text-muted text-sm leading-relaxed mb-4">
                   ระบบจะปรับรูปแบบคำถามและพฤติกรรมของ AI (HR)
                   ตามระดับความยากที่คุณเลือก
                 </p>
@@ -102,8 +102,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "basic"
-                        ? "border-success-500 bg-success-50/50 dark:border-success-700 dark:bg-success-700/50"
-                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
+                        ? "border-success bg-success/10 text-success"
+                        : "border-border hover:border-muted/50 bg-surface text-foreground"
                     }`}
                   >
                     <input
@@ -112,13 +112,13 @@ export default function DifficultyModal({
                       value="basic"
                       checked={difficulty === "basic"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-success-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-emerald-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-success-700">
+                      <div className="font-bold text-success">
                         Basic (ผู้เริ่มต้น)
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">
+                      <div className="text-xs text-muted mt-1">
                         ใจดี ให้กำลังใจ คำถามเปิดกว้าง ไม่กดดัน
                         และช่วยไกด์แนวทางตอบ
                       </div>
@@ -128,8 +128,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "intermediate"
-                        ? "border-primary-500 bg-primary-50/50 dark:border-primary-700 dark:bg-primary-700/50"
-                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-border hover:border-muted/50 bg-surface text-foreground"
                     }`}
                   >
                     <input
@@ -138,13 +138,13 @@ export default function DifficultyModal({
                       value="intermediate"
                       checked={difficulty === "intermediate"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-primary-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-blue-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-primary-700">
+                      <div className="font-bold text-primary">
                         Intermediate (มาตรฐาน)
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">
+                      <div className="text-xs text-muted mt-1">
                         ถามเชิงพฤติกรรมตามมาตรฐาน HR ทั่วไป
                         เน้นการประยุกต์ใช้จริง
                       </div>
@@ -154,8 +154,8 @@ export default function DifficultyModal({
                   <label
                     className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       difficulty === "advanced"
-                        ? "border-danger-500 bg-danger-50/50 dark:border-danger-700 dark:bg-danger-700/50"
-                        : "border-slate-100 hover:border-slate-200 dark:border-slate-700 dark:hover:border-slate-600"
+                        ? "border-danger bg-danger/10 text-danger"
+                        : "border-border hover:border-muted/50 bg-surface text-foreground"
                     }`}
                   >
                     <input
@@ -164,13 +164,13 @@ export default function DifficultyModal({
                       value="advanced"
                       checked={difficulty === "advanced"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-danger-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-rose-600 cursor-pointer w-4 h-4"
                     />
                     <div>
-                      <div className="font-bold text-danger-700">
+                      <div className="font-bold text-danger">
                         Advanced (ผู้เชี่ยวชาญ)
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">
+                      <div className="text-xs text-muted mt-1">
                         กดดัน เจาะลึกถึงแก่น ท้าทายความคิด
                         เหมาะสำหรับผู้ที่ต้องการความท้าทายสูงสุด
                       </div>
@@ -183,14 +183,14 @@ export default function DifficultyModal({
                 <button
                   onClick={() => onOpenChange(false)}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-muted font-medium hover:bg-surface-raised hover:text-foreground transition-all duration-300 disabled:opacity-50 cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   onClick={handleStart}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl bg-primary-600 text-white font-medium hover:bg-primary-700 shadow-sm hover:shadow-md shadow-primary-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary-hover shadow-sm hover:shadow-md shadow-primary/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
                 >
                   {isLoading ? (
                     <>

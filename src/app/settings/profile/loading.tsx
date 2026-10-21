@@ -13,11 +13,11 @@ export default function ProfileLoading() {
       </div>
 
       {/* 📄 Form Card Skeleton */}
-      <Card className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 dark:border-slate-800/90 shadow-xl shadow-slate-200/50 dark:shadow-none p-6 sm:p-9 relative overflow-hidden">
+      <Card className="bg-surface rounded-3xl border border-border shadow-xs p-6 sm:p-9 relative overflow-hidden">
         {/* Top Accent Gradient Line (Static) */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-slate-200 dark:bg-slate-800" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-muted/30" />
 
-        <div className="space-y-12 divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="space-y-12 divide-y divide-border">
           {/* Step One Skeleton */}
           <div className="pt-2 space-y-6">
             <Skeleton className="w-1/3 h-6 rounded-lg mb-4 skeleton-bg" />
@@ -43,7 +43,7 @@ export default function ProfileLoading() {
         </div>
 
         {/* Bottom Submit Button Skeleton */}
-        <div className="pt-8 mt-8 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
+        <div className="pt-8 mt-8 border-t border-border flex items-center justify-end">
            <Skeleton className="w-40 h-12 rounded-xl skeleton-bg" />
         </div>
       </Card>

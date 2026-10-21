@@ -64,21 +64,21 @@ export default function ShareSessionAlertDialog({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
-              className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 pointer-events-auto overflow-hidden"
+              className="w-full max-w-md bg-surface rounded-2xl shadow-2xl border border-border pointer-events-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-6 pb-4 border-b border-slate-50 flex items-center justify-between">
+              <div className="p-6 pb-4 border-b border-border-subtle flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
-                    <Info className="w-5 h-5 text-primary-500" />
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Info className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-800">
+                  <h3 className="text-xl font-extrabold text-foreground">
                     ยืนยันการเปิดแชร์รายงาน
                   </h3>
                 </div>
                 <button
                   onClick={() => onOpenChange(false)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:bg-surface-raised hover:text-foreground transition-colors"
                   disabled={isLoading}
                 >
                   <X className="w-5 h-5" />
@@ -86,13 +86,13 @@ export default function ShareSessionAlertDialog({
               </div>
 
               <div className="p-6 py-5">
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <p className="text-muted text-sm leading-relaxed">
                   ระบบอนุญาตให้คุณเปิดโชว์รายงานการสัมภาษณ์ได้เพียง{" "}
-                  <span className="font-bold text-primary-600">
+                  <span className="font-bold text-primary">
                     1 รายการเท่านั้น
                   </span>
                   <br />
-                  <span className="text-slate-500 mt-2 inline-block">
+                  <span className="text-muted/80 mt-2 inline-block">
                     หากคุณกดยืนยัน
                     รายงานที่คุณเคยเปิดแชร์ไว้ก่อนหน้านี้จะถูกปิดสถานะการแชร์ลงทันที
                     คุณต้องการดำเนินการต่อหรือไม่?
@@ -104,14 +104,14 @@ export default function ShareSessionAlertDialog({
                 <button
                   onClick={() => onOpenChange(false)}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl text-slate-600 font-medium hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-muted font-medium hover:bg-surface-raised hover:text-foreground transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   onClick={handleConfirm}
                   disabled={isLoading}
-                  className="px-5 py-2.5 rounded-xl bg-primary-600 text-white font-medium hover:bg-primary-700 shadow-sm hover:shadow-md shadow-primary-500/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary-hover shadow-sm hover:shadow-md shadow-primary/25 transition-all active:scale-95 flex items-center gap-2 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
                 >
                   {isLoading ? (
                     <>

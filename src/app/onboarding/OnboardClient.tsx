@@ -141,12 +141,12 @@ export default function OnboardClient({
               >
                 {/* Step Circle */}
                 <div
-                  className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-bold text-sm sm:text-base transition-all duration-300 shadow-sm ${
+                  className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-bold text-sm sm:text-base transition-all duration-300 shadow-xs ${
                     isCompleted
-                      ? "bg-success-500 text-white shadow-success-500/25"
+                      ? "bg-success text-white shadow-xs"
                       : isCurrent
-                        ? "bg-linear-to-tr from-primary-600 to-secondary-600 text-white shadow-md shadow-primary-500/30 ring-4 ring-primary-100"
-                        : "bg-white text-slate-400 border border-slate-200"
+                        ? "bg-primary text-primary-foreground shadow-xs ring-4 ring-primary/20"
+                        : "bg-surface text-muted border border-border"
                   }`}
                 >
                   {isCompleted ? (
@@ -161,15 +161,15 @@ export default function OnboardClient({
                   <span
                     className={`block text-xs font-bold transition-colors ${
                       isCurrent
-                        ? "text-primary-600"
+                        ? "text-primary"
                         : isCompleted
-                          ? "text-slate-800"
-                          : "text-slate-400"
+                          ? "text-foreground"
+                          : "text-muted"
                     }`}
                   >
                     {s.title}
                   </span>
-                  <span className="hidden sm:block text-[11px] text-slate-400">
+                  <span className="hidden sm:block text-[11px] text-muted">
                     Step {s.id}
                   </span>
                 </div>
@@ -178,46 +178,46 @@ export default function OnboardClient({
           })}
 
           {/* Stepper Connecting Background Line */}
-          <div className="absolute top-5 sm:top-6 left-6 right-6 h-0.5 bg-slate-200 z-0" />
+          <div className="absolute top-5 sm:top-6 left-6 right-6 h-0.5 bg-border z-0" />
 
           {/* Active Stepper Connecting Filled Line */}
           <div
-            className="absolute top-5 sm:top-6 left-6 h-0.5 bg-linear-to-r from-primary-600 via-secondary-600 to-success-500 transition-all duration-500 z-0"
+            className="absolute top-5 sm:top-6 left-6 h-0.5 bg-primary transition-all duration-500 z-0"
             style={{ width: `${((step - 1) / (STEPS.length - 1)) * 90}%` }}
           />
         </div>
 
         {/* Dynamic Progress Indicator Pill */}
-        <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-          <span className="font-medium text-slate-600">
+        <div className="mt-4 flex items-center justify-between text-xs text-muted">
+          <span className="font-medium text-foreground">
             ความสมบูรณ์ของข้อมูล:{" "}
-            <strong className="text-primary-600 font-bold">
+            <strong className="text-primary font-bold">
               {progressPercent}%
             </strong>
           </span>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-muted">
             ขั้นตอนที่ {step} จาก 3
           </span>
         </div>
 
         {/* Mini progress bar */}
-        <div className="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden mt-1.5">
+        <div className="w-full bg-muted/30 h-1.5 rounded-full overflow-hidden mt-1.5">
           <div
-            className="h-full bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 rounded-full transition-all duration-500"
+            className="h-full bg-primary rounded-full transition-all duration-500"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* 📄 Centered Form Card */}
-      <div className="bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-9 relative overflow-hidden">
+      <div className="bg-surface rounded-3xl border border-border shadow-xs p-6 sm:p-9 relative overflow-hidden">
         {/* Top Accent Gradient Line */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary-600 via-secondary-600 to-sky-400" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-primary via-primary-hover to-secondary" />
 
         {/* Submit Error Alert */}
         {submitError && (
-          <div className="mb-6 p-4 rounded-2xl bg-danger-50 border border-danger-200 text-xs text-danger-700 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-danger-500 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-2xl bg-danger/10 border border-danger/30 text-xs text-danger flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
             <div className="flex-1 font-medium">{submitError}</div>
           </div>
         )}
@@ -240,14 +240,14 @@ export default function OnboardClient({
             </AnimatePresence>
 
             {/* Bottom Navigation Buttons */}
-            <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+            <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
               {/* Prev Button */}
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={prevStep}
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground hover:bg-surface-hover bg-surface-raised border border-border transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>ย้อนกลับ</span>
@@ -261,7 +261,7 @@ export default function OnboardClient({
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-md shadow-primary-500/25 hover:shadow-lg hover:shadow-primary-500/35 transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
                 >
                   <span>ถัดไป</span>
                   <ArrowRight className="w-4 h-4" />
@@ -270,7 +270,7 @@ export default function OnboardClient({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-white bg-linear-to-r from-primary-600 via-secondary-600 to-success-400 hover:opacity-95 shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/35 transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-7 py-2.5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -279,7 +279,7 @@ export default function OnboardClient({
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-warning-300 animate-pulse" />
+                      <Sparkles className="w-4 h-4 text-warning animate-pulse" />
                       <span>บันทึก & สร้างเรซูเม่</span>
                     </>
                   )}

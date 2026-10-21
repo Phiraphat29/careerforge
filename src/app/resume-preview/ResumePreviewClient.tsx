@@ -122,7 +122,7 @@ export default function ResumePreviewClient({
                 aria-checked={isPublic}
                 disabled={isUpdating}
                 onClick={() => handleToggle(!isPublic)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-success-500" : "bg-slate-600"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${isPublic ? "bg-emerald-500" : "bg-slate-600"} ${isUpdating ? "opacity-50 cursor-not-allowed" : ""}`}
               >
                 <span className="sr-only">Toggle Public Profile</span>
                 <span
@@ -134,7 +134,7 @@ export default function ResumePreviewClient({
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Button
                 onPress={handlePrint}
-                className="w-full sm:w-auto bg-linear-to-r from-primary-600 to-secondary-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
+                className="w-full sm:w-auto bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
               >
                 🖨️ พิมพ์เรซูเม่ / เซฟเป็น PDF
               </Button>
@@ -284,7 +284,7 @@ export default function ResumePreviewClient({
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 print:text-black">
                     <CheckCircle2
                       size={12}
-                      className="text-success-600 print:text-black shrink-0"
+                      className="text-emerald-600 print:text-black shrink-0"
                     />
                     <span>{comp.title}</span>
                   </div>
@@ -382,7 +382,7 @@ export default function ResumePreviewClient({
                 )}
 
                 {eduInfo.gpa && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-primary-100/70 text-[#0047AB] font-bold text-[11px] border border-primary-200 print:border-black print:bg-transparent print:text-black">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-blue-100/70 text-[#0047AB] font-bold text-[11px] border border-blue-200 print:border-black print:bg-transparent print:text-black">
                     {eduInfo.gpa}
                   </span>
                 )}
