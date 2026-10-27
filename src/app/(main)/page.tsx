@@ -42,22 +42,22 @@ export default function Page() {
       {/* Hero Section */}
       <section className="relative w-full bg-slate-50/50 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-100 overflow-hidden">
         {/* Subtle Ambient Decorative Glows */}
-        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl -z-10 animate-glow" />
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-glow" />
         <div className="pointer-events-none absolute top-1/2 -right-24 w-96 h-96 bg-indigo-200/25 rounded-full blur-3xl -z-10 animate-glow delay-500" />
 
         <div className="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Column */}
           <div className="flex flex-col items-start">
             {/* Pill Badge */}
-            <div className="animate-fade-in-up inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold tracking-wide mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <div className="animate-fade-in-up inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-subtle border border-primary/20 text-primary text-xs font-semibold tracking-wide mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span>สนามซ้อมสัมภาษณ์ที่ไม่ต้องกลัวตอบผิด</span>
             </div>
 
             {/* Main Heading */}
             <h1 className="animate-fade-in-up delay-150 text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-tight mb-4 sm:mb-6">
               <span className="inline-block">ซ้อมให้มั่นใจ</span> <br />
-              <span className="inline-block bg-linear-to-r from-blue-700 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="inline-block bg-linear-to-r from-primary-hover via-primary to-indigo-600 bg-clip-text text-transparent">
                 ก่อนเจอคำถามจริงในห้องสัมภาษณ์
               </span>
             </h1>
@@ -73,7 +73,7 @@ export default function Page() {
             <div className="animate-fade-in-up delay-300">
               <Link
                 href="/sign-in"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99] cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99] cursor-pointer"
               >
                 <span>เริ่มลองซ้อมสัมภาษณ์</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -110,14 +110,14 @@ export default function Page() {
                   {/* Floating AI Feedback Badge */}
                   <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white/95 backdrop-blur-md rounded-xl p-3.5 shadow-xl border border-slate-100/90 max-w-65 z-10 animate-fade-in-up delay-500 animate-float">
                     <div className="flex items-center gap-1.5 mb-1.5">
-                      <BarChart2 className="w-3.5 h-3.5 text-blue-600" />
+                      <BarChart2 className="w-3.5 h-3.5 text-primary" />
                       <span className="text-xs font-bold text-slate-800">
                         คำแนะนำหลังตอบ
                       </span>
                     </div>
                     {/* Tiny Progress Bar */}
                     <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden mb-2">
-                      <div className="h-full bg-blue-600 rounded-full animate-progress-75" />
+                      <div className="h-full bg-primary rounded-full animate-progress-75" />
                     </div>
                     <p className="text-[11px] leading-snug text-slate-600 font-normal">
                       &ldquo;คำตอบชัดเจนดีแล้ว
@@ -163,8 +163,8 @@ export default function Page() {
               }`}
             >
               <div className="flex items-start justify-between">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
-                  <UserCheck className="w-5 h-5 text-blue-600" />
+                <div className="w-10 h-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center border border-primary/20">
+                  <UserCheck className="w-5 h-5 text-primary" />
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold tracking-wider uppercase border border-slate-200">
                   ห้องซ้อมแบบ Turn-based
@@ -215,8 +215,8 @@ export default function Page() {
                   : "opacity-0 translate-y-10"
               }`}
             >
-              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100">
-                <Target className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 rounded-full bg-primary-subtle text-primary flex items-center justify-center mb-4 border border-primary/20">
+                <Target className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">
                 มีตัวช่วยกระซิบ เมื่อนึกไม่ออก
@@ -254,11 +254,11 @@ export default function Page() {
                     <span className="text-slate-800">
                       โครงสร้างคำตอบ (STAR Method)
                     </span>
-                    <span className="text-blue-600 font-bold">88%</span>
+                    <span className="text-primary font-bold">88%</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full bg-blue-600 rounded-full ${
+                      className={`h-full bg-primary rounded-full ${
                         bentoInView ? "animate-progress-92" : "w-0"
                       }`}
                     />
@@ -271,11 +271,11 @@ export default function Page() {
                     <span className="text-slate-800">
                       ความตรงประเด็นและชัดเจน
                     </span>
-                    <span className="text-blue-600 font-bold">82%</span>
+                    <span className="text-primary font-bold">82%</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full bg-blue-600 rounded-full ${
+                      className={`h-full bg-primary rounded-full ${
                         bentoInView ? "animate-progress-78" : "w-0"
                       }`}
                     />

@@ -137,10 +137,10 @@
   --border: var(--color-zinc-200);
   --border-subtle: var(--color-zinc-100);
 
-  --primary: var(--color-blue-600);
-  --primary-hover: var(--color-blue-700);
+  --primary: #1549FC;
+  --primary-hover: #0D3BD9;
   --primary-foreground: #ffffff;
-  --primary-subtle: var(--color-blue-50);
+  --primary-subtle: #EEF3FF;
 
   --secondary: var(--color-indigo-600);
   --secondary-hover: var(--color-indigo-700);
@@ -175,10 +175,10 @@
   --border: var(--color-zinc-700);
   --border-subtle: var(--color-zinc-800);
 
-  --primary: var(--color-blue-500);
-  --primary-hover: var(--color-blue-400);
+  --primary: #386BFD;
+  --primary-hover: #608AFD;
   --primary-foreground: #ffffff;
-  --primary-subtle: color-mix(in srgb, var(--color-blue-500) 15%, transparent);
+  --primary-subtle: color-mix(in srgb, #386BFD 16%, transparent);
 
   --secondary: var(--color-indigo-500);
   --secondary-hover: var(--color-indigo-400);
@@ -215,10 +215,10 @@
   --border: var(--color-zinc-200);
   --border-subtle: var(--color-zinc-100);
 
-  --primary: var(--color-blue-600);
-  --primary-hover: var(--color-blue-700);
+  --primary: #1549FC;
+  --primary-hover: #0D3BD9;
   --primary-foreground: #ffffff;
-  --primary-subtle: var(--color-blue-50);
+  --primary-subtle: #EEF3FF;
 
   --secondary: var(--color-indigo-600);
   --secondary-hover: var(--color-indigo-700);

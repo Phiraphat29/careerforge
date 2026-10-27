@@ -19,8 +19,8 @@ export default function OnboardingLayout({
         />
 
         {/* Ambient Gradient Glow Accents */}
-        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-175 h-87.5 bg-linear-to-b from-blue-200/50 via-indigo-100/30 to-transparent blur-3xl -z-10" />
-        <div className="pointer-events-none absolute top-1/3 -left-40 w-96 h-96 bg-blue-300/15 rounded-full blur-3xl -z-10" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-175 h-87.5 bg-linear-to-b from-primary/20 via-indigo-100/20 to-transparent blur-3xl -z-10" />
+        <div className="pointer-events-none absolute top-1/3 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
         <div className="pointer-events-none absolute bottom-10 -right-40 w-96 h-96 bg-indigo-300/15 rounded-full blur-3xl -z-10" />
 
         {children}

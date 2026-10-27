@@ -138,7 +138,7 @@ export default function DifficultyModal({
                       value="intermediate"
                       checked={difficulty === "intermediate"}
                       onChange={(e) => setDifficulty(e.target.value)}
-                      className="mt-1 accent-blue-600 cursor-pointer w-4 h-4"
+                      className="mt-1 accent-primary cursor-pointer w-4 h-4"
                     />
                     <div>
                       <div className="font-bold text-primary">

@@ -217,7 +217,7 @@ export default function JobsClient({ user }: { user: User }) {
                       </p>
                       <Button
                         onPress={() => handleOpenDifficultyModal(job.id)}
-                        className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs hover:shadow-sm transition-all duration-200 rounded-xl"
+                        className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-medium shadow-xs hover:shadow-sm transition-all duration-200 rounded-xl"
                         size="sm"
                       >
                         <span>ซ้อมสัมภาษณ์ตำแหน่งนี้</span>
@@ -269,7 +269,7 @@ export default function JobsClient({ user }: { user: User }) {
               <hr className="border-t border-border-subtle" />
               <Button
                 onPress={() => router.push("/resume-preview")}
-                className="w-full text-sm font-semibold py-5 shadow-xs bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full text-sm font-semibold py-5 shadow-xs bg-primary hover:bg-primary-hover text-white rounded-xl transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>ตรวจดู / ดาวน์โหลดเรซูเม่ A4</span>

@@ -31,7 +31,7 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
           className="flex items-center gap-2 cursor-pointer bg-transparent"
           onClick={() => router.push("/jobs")}
         >
-          <span className="text-xl font-extrabold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent tracking-wider uppercase">
+          <span className="text-xl font-extrabold bg-linear-to-r from-primary to-indigo-600 bg-clip-text text-transparent tracking-wider uppercase">
             CareerForge
           </span>
         </Button>
@@ -46,7 +46,7 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
           </Button>
           <Button
             onPress={() => router.push("/resume-preview")}
-            className="hidden sm:flex bg-primary-subtle hover:opacity-90 text-primary dark:text-blue-400 font-semibold border border-primary/20 transition-all duration-300 cursor-pointer rounded-xl"
+            className="hidden sm:flex bg-primary-subtle hover:opacity-90 text-primary dark:text-primary font-semibold border border-primary/20 transition-all duration-300 cursor-pointer rounded-xl"
             size="sm"
           >
             <FileUser className="w-4 h-4" /> เรซูเม่ของฉัน

@@ -134,7 +134,7 @@ export default function ResumePreviewClient({
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Button
                 onPress={handlePrint}
-                className="w-full sm:w-auto bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer"
+                className="w-full sm:w-auto bg-linear-to-r from-primary to-indigo-600 text-white font-semibold shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer rounded-xl"
               >
                 🖨️ พิมพ์เรซูเม่ / เซฟเป็น PDF
               </Button>
@@ -382,7 +382,7 @@ export default function ResumePreviewClient({
                 )}
 
                 {eduInfo.gpa && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-blue-100/70 text-[#0047AB] font-bold text-[11px] border border-blue-200 print:border-black print:bg-transparent print:text-black">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-primary-subtle text-primary font-bold text-[11px] border border-primary/20 print:border-black print:bg-transparent print:text-black">
                     {eduInfo.gpa}
                   </span>
                 )}

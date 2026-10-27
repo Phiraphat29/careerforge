@@ -277,7 +277,7 @@ export default function HistoryClient({ user, sessions }: HistoryClientProps) {
                             onPress={() =>
                               router.push(`/report/${report.report_id}`)
                             }
-                            className="bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5 rounded-xl"
+                            className="bg-linear-to-r from-primary to-indigo-600 text-white font-semibold shadow-md ml-2 flex items-center gap-1.5 rounded-xl"
                           >
                             ดูผลประเมิน
                             <ArrowRight className="w-4 h-4" />
