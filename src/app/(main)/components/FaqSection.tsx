@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 const FAQ_ITEMS = [
@@ -12,12 +13,12 @@ const FAQ_ITEMS = [
   {
     question: "คำถามในการซ้อมมาจากไหน เหมือนกันทุกคนไหม?",
     answer:
-      "คำถามจะถูกสร้างขึ้นใหม่แบบเฉพาะบุคคล (Personalized) โดยนำทักษะและประสบการณ์จากเรซูเม่ของคุณมาจับคู่กับ Job Description ของตำแหน่งที่เลือก พร้อมตั้งคำถามเจาะลึกต่อเนื่อง (Follow-up) จากคำตอบก่อนหน้าของคุณโดยตรง",
+      "คำถามจะถูกสร้างขึ้นใหม่แบบเฉพาะบุคคล โดยนำทักษะและประสบการณ์จากเรซูเม่ของคุณมาจับคู่กับ Job Description ของตำแหน่งที่เลือก พร้อมตั้งคำถามเจาะลึกต่อเนื่องจากคำตอบก่อนหน้าของคุณโดยตรง",
   },
   {
     question: "ถ้าระหว่างซ้อมเกิดตื่นเต้นจนนึกคำตอบไม่ออก ต้องทำอย่างไร?",
     answer:
-      "ภายในห้องสัมภาษณ์มีระบบ 'ตัวช่วยกระซิบ (The Whisperer)' คอยซัพพอร์ต เมื่อคุณติดขัดหรือกดขอคำใบ้ ระบบจะแสดงไกด์ไลน์โครงสร้างการตอบตามหลัก STAR Method ทันที โดยไม่เฉลยคำตอบตรง ๆ เพื่อให้คุณฝึกเรียบเรียงคำพูดด้วยตัวเอง",
+      "ภายในห้องสัมภาษณ์มีระบบตัวช่วยกระซิบคอยซัพพอร์ต เมื่อคุณติดขัดหรือกดขอคำใบ้ ระบบจะแสดงไกด์ไลน์โครงสร้างการตอบตามหลัก STAR Method ทันที โดยไม่เฉลยคำตอบตรง ๆ เพื่อให้คุณฝึกเรียบเรียงคำพูดด้วยตัวเอง",
   },
   {
     question: "เกณฑ์การประเมินผล STAR Method คืออะไร?",
@@ -27,7 +28,7 @@ const FAQ_ITEMS = [
   {
     question: "สามารถซ้อมซ้ำหรือเปลี่ยนสายงานได้กี่ครั้ง?",
     answer:
-      "ซ้อมได้ไม่จำกัดจำนวนครั้ง คุณสามารถสลับซ้อมได้ครบทั้ง 30 อาชีพมาตรฐาน ปรับระดับความท้าทายตั้งแต่ Basic ไปจนถึง Advanced และเปิดดูประวัติผลการประเมินย้อนหลัง (History) เพื่อติดตามพัฒนาการของตัวเองได้ตลอดเวลา",
+      "ซ้อมได้ไม่จำกัดจำนวนครั้ง คุณสามารถสลับซ้อมได้ครบทั้ง 30 อาชีพมาตรฐาน ปรับระดับความท้าทายตั้งแต่ Basic ไปจนถึง Advanced และเปิดดูประวัติผลการประเมินย้อนหลังเพื่อติดตามพัฒนาการของตัวเองได้ตลอดเวลา",
   },
 ];
 
@@ -58,7 +59,7 @@ export default function FaqSection() {
             return (
               <div
                 key={faq.question}
-                className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-all"
+                className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden transition-colors"
               >
                 <button
                   type="button"
@@ -69,16 +70,28 @@ export default function FaqSection() {
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-180 text-primary" : ""
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                    {faq.answer}
-                  </div>
-                )}
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="faq-answer"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

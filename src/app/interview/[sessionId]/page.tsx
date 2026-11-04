@@ -52,7 +52,7 @@ export default async function InterviewSessionPage({
     redirect(`/report/${sessionId}`);
   }
 
-  const { data: logs, error: logsError } = await supabase
+  const { data: logs } = await supabase
     .from("interview_logs")
     .select("*")
     .eq("session_id", sessionId)
