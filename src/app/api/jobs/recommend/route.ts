@@ -30,7 +30,8 @@ export async function GET() {
 
     const { data: jobs, error: jobsError } = await supabase
       .from("jobs")
-      .select("job_id, title, required_skills");
+      .select("*")
+      .is("user_id", null);
 
     if (jobsError || !jobs || jobs.length === 0) {
       return NextResponse.json({ error: "Master jobs data not found." }, { status: 500 });
@@ -45,28 +46,38 @@ export async function GET() {
       }))
     );
 
-    const recommendedJobIds = object.recommendations.map((r: any) => r.job_id);
-    const { data: fullJobs, error: fullJobsError } = await supabase
-      .from("jobs")
-      .select("*")
-      .in("job_id", recommendedJobIds);
-
-    if (fullJobsError || !fullJobs) {
-      return NextResponse.json({ error: "Failed to fetch recommended jobs details" }, { status: 500 });
-    }
+    const recommendedJobIds = new Set(
+      object.recommendations.map((r: any) => r.job_id)
+    );
 
     // Merge database job details with AI generated match metrics
-    const enrichedRecommendations = object.recommendations.map((rec: any) => {
-      const jobDetail = fullJobs.find(j => j.job_id === rec.job_id);
-      return {
-        ...jobDetail,
-        id: rec.job_id, // Map job_id to id for the frontend
-        match_reason: rec.match_reason,
-        match_percentage: rec.match_percentage,
-      };
-    }).sort((a: any, b: any) => b.match_percentage - a.match_percentage);
+    const enrichedRecommendations = object.recommendations
+      .map((rec: any) => {
+        const jobDetail = jobs.find((j) => j.job_id === rec.job_id);
+        return {
+          ...jobDetail,
+          id: rec.job_id, // Map job_id to id for the frontend
+          match_reason: rec.match_reason,
+          match_percentage: rec.match_percentage,
+        };
+      })
+      .sort((a: any, b: any) => b.match_percentage - a.match_percentage);
 
-    return NextResponse.json({ success: true, recommendations: enrichedRecommendations });
+    // Remaining non-recommended master jobs (the other 27 occupations)
+    const otherJobs = jobs
+      .filter((j) => !recommendedJobIds.has(j.job_id))
+      .map((j) => ({
+        id: j.job_id,
+        title: j.title,
+        description: j.description,
+        required_skills: j.required_skills,
+      }));
+
+    return NextResponse.json({
+      success: true,
+      recommendations: enrichedRecommendations,
+      otherJobs,
+    });
 
   } catch (error) {
     console.error("Matchmaking API failed:", error);

@@ -9,7 +9,6 @@ import {
   Loader2,
   AlertCircle,
   ArrowLeft,
-  Settings,
   UserCircle,
 } from "lucide-react";
 import { Button, Card } from "@heroui/react";
@@ -76,6 +75,7 @@ export default function ProfileClient({
       if (result.success) {
         // Clear job recommendations cache to force refresh with new data
         sessionStorage.removeItem(`careerforge_jobs_${userId}`);
+        sessionStorage.removeItem(`careerforge_jobs_v2_${userId}`);
 
         setSubmitSuccess(true);
         window.scrollTo({ top: 0, behavior: "smooth" });

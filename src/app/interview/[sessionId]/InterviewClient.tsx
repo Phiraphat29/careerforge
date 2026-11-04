@@ -3,8 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
-import { Button, Card, Spinner, Avatar, Chip } from "@heroui/react";
-import { motion } from "framer-motion";
+import { Button, Card, Spinner, Avatar } from "@heroui/react";
 import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound, AlertTriangle, Mic } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";

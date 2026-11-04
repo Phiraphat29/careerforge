@@ -25,7 +25,7 @@ export async function updateProfileData(formData: {
     .filter((s) => s !== "");
 
   if (formData.full_name && formData.full_name.trim()) {
-    const { error: profileError } = await supabase
+    await supabase
       .from("profiles")
       .update({ full_name: formData.full_name.trim() })
       .eq("user_id", user.id);

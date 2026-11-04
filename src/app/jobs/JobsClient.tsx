@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, Card, CardHeader, Skeleton, Chip } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Briefcase,
   Sparkles,
@@ -14,6 +15,9 @@ import {
   Info,
   AlertCircle,
   FolderOpen,
+  ChevronDown,
+  Search,
+  Layers,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
@@ -28,24 +32,43 @@ interface RecommendedJob {
   match_percentage: number;
 }
 
+interface OtherJob {
+  id: string;
+  title: string;
+  description: string;
+  required_skills: string[];
+}
+
 export default function JobsClient({ user }: { user: User }) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [recommendations, setRecommendations] = useState<RecommendedJob[]>([]);
+  const [otherJobs, setOtherJobs] = useState<OtherJob[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  const [isOtherJobsOpen, setIsOtherJobsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [isDifficultyModalOpen, setIsDifficultyModalOpen] = useState(false);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchRecommendations = async () => {
-      const cacheKey = `careerforge_jobs_${user.id}`;
+      const cacheKey = `careerforge_jobs_v2_${user.id}`;
       const cachedData = sessionStorage.getItem(cacheKey);
 
       if (cachedData) {
-        setRecommendations(JSON.parse(cachedData));
-        setLoading(false);
-        return;
+        try {
+          const parsed = JSON.parse(cachedData);
+          if (parsed && Array.isArray(parsed.recommendations)) {
+            setRecommendations(parsed.recommendations);
+            setOtherJobs(parsed.otherJobs || []);
+            setLoading(false);
+            return;
+          }
+        } catch {
+          sessionStorage.removeItem(cacheKey);
+        }
       }
 
       try {
@@ -57,11 +80,14 @@ export default function JobsClient({ user }: { user: User }) {
           throw new Error(data.error || "Failed to fetch job matches");
         }
 
-        sessionStorage.setItem(
-          cacheKey,
-          JSON.stringify(data.recommendations || []),
-        );
-        setRecommendations(data.recommendations || []);
+        const payload = {
+          recommendations: data.recommendations || [],
+          otherJobs: data.otherJobs || [],
+        };
+
+        sessionStorage.setItem(cacheKey, JSON.stringify(payload));
+        setRecommendations(payload.recommendations);
+        setOtherJobs(payload.otherJobs);
       } catch (err: any) {
         console.error("Matchmaking load failed:", err);
         setError(err.message || "เกิดข้อผิดพลาดในการโหลดงานแนะนำ");
@@ -77,6 +103,26 @@ export default function JobsClient({ user }: { user: User }) {
     setSelectedJobId(jobId);
     setIsDifficultyModalOpen(true);
   };
+
+  const parseSkills = (skills: string[] | string): string[] => {
+    if (Array.isArray(skills)) return skills;
+    try {
+      return JSON.parse(skills || "[]");
+    } catch {
+      return [];
+    }
+  };
+
+  const filteredOtherJobs = otherJobs.filter((job) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    const skills = parseSkills(job.required_skills);
+    return (
+      job.title.toLowerCase().includes(q) ||
+      (job.description && job.description.toLowerCase().includes(q)) ||
+      skills.some((s) => s.toLowerCase().includes(q))
+    );
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -142,91 +188,215 @@ export default function JobsClient({ user }: { user: User }) {
               </div>
             </Card>
           ) : (
-            // Recommended Job Cards List
-            <div className="space-y-4">
-              {recommendations.map((job) => (
-                <Card
-                  key={job.id}
-                  className="bg-surface border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200 shadow-xs w-full overflow-hidden rounded-2xl"
-                >
-                  <CardHeader className="flex flex-col sm:flex-row justify-between items-start gap-3 pb-2">
-                    <div className="space-y-1 w-full min-w-0">
-                      <h3 className="text-lg font-bold text-foreground tracking-wide truncate">
-                        {job.title}
-                      </h3>
-                      <p className="text-muted text-xs">
-                        อาชีพมาตรฐานในระบบ
-                      </p>
-                    </div>
-                    {/* Match Score Gauge */}
-                    <div className="flex flex-col items-start sm:items-end shrink-0">
-                      <Chip
-                        size="sm"
-                        className="bg-primary/10 text-primary border border-primary/20 font-bold rounded-lg"
-                      >
-                        ความเหมาะสม {job.match_percentage}%
-                      </Chip>
-                    </div>
-                  </CardHeader>
-                  <div className="py-2 px-4 space-y-4 mb-4">
-                    {/* Progress indicator */}
-                    <div className="w-full max-w-md bg-surface-raised rounded-full h-1.5 overflow-hidden mt-2">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ease-out ${job.match_percentage >= 80 ? "bg-success" : "bg-primary"}`}
-                        style={{ width: `${job.match_percentage}%` }}
-                      />
-                    </div>
+            <div className="space-y-6">
+              {/* Top 3 Recommended Job Cards List */}
+              <div className="space-y-4">
+                {recommendations.map((job) => (
+                  <Card
+                    key={job.id}
+                    className="bg-surface border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200 shadow-xs w-full overflow-hidden rounded-2xl"
+                  >
+                    <CardHeader className="flex flex-col sm:flex-row justify-between items-start gap-3 pb-2">
+                      <div className="space-y-1 w-full min-w-0">
+                        <h3 className="text-lg font-bold text-foreground tracking-wide truncate">
+                          {job.title}
+                        </h3>
+                        <p className="text-muted text-xs">
+                          อาชีพมาตรฐานในระบบ
+                        </p>
+                      </div>
+                      {/* Match Score Gauge */}
+                      <div className="flex flex-col items-start sm:items-end shrink-0">
+                        <Chip
+                          size="sm"
+                          className="bg-primary/10 text-primary border border-primary/20 font-bold rounded-lg"
+                        >
+                          ความเหมาะสม {job.match_percentage}%
+                        </Chip>
+                      </div>
+                    </CardHeader>
+                    <div className="py-2 px-4 space-y-4 mb-4">
+                      {/* Progress indicator */}
+                      <div className="w-full max-w-md bg-surface-raised rounded-full h-1.5 overflow-hidden mt-2">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ease-out ${job.match_percentage >= 80 ? "bg-success" : "bg-primary"}`}
+                          style={{ width: `${job.match_percentage}%` }}
+                        />
+                      </div>
 
-                    <div>
-                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-primary" />
-                        <span>เหตุผลที่แนะนำ:</span>
-                      </h4>
-                      <p className="text-muted text-sm leading-relaxed text-justify">
-                        {job.match_reason}
-                      </p>
-                    </div>
+                      <div>
+                        <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-primary" />
+                          <span>เหตุผลที่แนะนำ:</span>
+                        </h4>
+                        <p className="text-muted text-sm leading-relaxed text-justify">
+                          {job.match_reason}
+                        </p>
+                      </div>
 
-                    <div>
-                      <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
-                        <span>ทักษะที่จำเป็น:</span>
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {/* Safe check for parsed JSON array of skills */}
-                        {(Array.isArray(job.required_skills)
-                          ? job.required_skills
-                          : JSON.parse((job.required_skills as any) || "[]")
-                        ).map((skill: string, idx: number) => (
-                          <Chip
-                            key={idx}
-                            size="sm"
-                            className="bg-surface-raised text-foreground border border-border text-xs rounded-lg"
-                          >
-                            {skill}
-                          </Chip>
-                        ))}
+                      <div>
+                        <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                          <span>ทักษะที่จำเป็น:</span>
+                        </h4>
+                        <div className="flex flex-wrap gap-1.5">
+                          {parseSkills(job.required_skills).map(
+                            (skill: string, idx: number) => (
+                              <Chip
+                                key={idx}
+                                size="sm"
+                                className="bg-surface-raised text-foreground border border-border text-xs rounded-lg"
+                              >
+                                {skill}
+                              </Chip>
+                            ),
+                          )}
+                        </div>
+                      </div>
+
+                      <hr className="border-t border-border-subtle my-3" />
+
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-2 gap-4">
+                        <p className="text-xs text-muted">
+                          พร้อมเข้าซ้อมจำลองการตอบคำถามกับ AI แล้วหรือยัง?
+                        </p>
+                        <Button
+                          onPress={() => handleOpenDifficultyModal(job.id)}
+                          className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-medium shadow-xs hover:shadow-sm transition-all duration-200 rounded-xl"
+                          size="sm"
+                        >
+                          <span>ซ้อมสัมภาษณ์ตำแหน่งนี้</span>
+                          <ArrowRight className="w-4 h-4 ml-1" />
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Accordion Section for Remaining 27 Occupations */}
+              {otherJobs.length > 0 && (
+                <div className="rounded-2xl border border-border bg-surface shadow-xs overflow-hidden transition-all">
+                  {/* Accordion Header / Trigger Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsOtherJobsOpen((prev) => !prev)}
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-surface-hover/60 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                        <Layers className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h2 className="text-base font-bold text-foreground">
+                            สำรวจตำแหน่งงานมาตรฐานอื่น ๆ ในระบบ
+                          </h2>
+                          <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-surface-raised text-muted border border-border">
+                            อีก {otherJobs.length} อาชีพ
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted mt-0.5">
+                          อยากลองซ้อมข้ามสายงานหรือตำแหน่งอื่น ๆ ที่ไม่ได้อยู่ใน 3 อันดับแรก กดเพื่อเลือกซ้อมได้ทันที
+                        </p>
                       </div>
                     </div>
 
-                    <hr className="border-t border-border-subtle my-3" />
-
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-2 gap-4">
-                      <p className="text-xs text-muted">
-                        พร้อมเข้าซ้อมจำลองการตอบคำถามกับ AI แล้วหรือยัง?
-                      </p>
-                      <Button
-                        onPress={() => handleOpenDifficultyModal(job.id)}
-                        className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-medium shadow-xs hover:shadow-sm transition-all duration-200 rounded-xl"
-                        size="sm"
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="hidden sm:inline text-xs font-semibold text-primary">
+                        {isOtherJobsOpen ? "ซ่อนรายการ" : "ดูทั้งหมด"}
+                      </span>
+                      <div
+                        className={`w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-300 ${
+                          isOtherJobsOpen ? "rotate-180 bg-primary/10 text-primary" : "text-muted"
+                        }`}
                       >
-                        <span>ซ้อมสัมภาษณ์ตำแหน่งนี้</span>
-                        <ArrowRight className="w-4 h-4 ml-1" />
-                      </Button>
+                        <ChevronDown className="w-4 h-4" />
+                      </div>
                     </div>
-                  </div>
-                </Card>
-              ))}
+                  </button>
+
+                  {/* Accordion Sliding Content */}
+                  <AnimatePresence initial={false}>
+                    {isOtherJobsOpen && (
+                      <motion.div
+                        key="other-jobs-content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="p-5 pt-4 border-t border-border-subtle space-y-4 bg-background/40">
+                          {/* Quick Search Bar inside Accordion */}
+                          <div className="relative">
+                            <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <input
+                              type="text"
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              placeholder="ค้นหาชื่อตำแหน่งงาน หรือทักษะ เช่น Data, UX, Cloud, Python..."
+                              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-surface border border-border text-foreground placeholder:text-muted focus:outline-none focus:border-primary transition-colors"
+                            />
+                          </div>
+
+                          {filteredOtherJobs.length === 0 ? (
+                            <div className="text-center py-8 text-muted text-sm">
+                              ไม่พบตำแหน่งงานที่ตรงกับ &ldquo;{searchQuery}&rdquo;
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              {filteredOtherJobs.map((job) => {
+                                const skills = parseSkills(job.required_skills);
+                                return (
+                                  <div
+                                    key={job.id}
+                                    className="bg-surface rounded-xl p-4 border border-border hover:border-primary/40 shadow-xs hover:shadow-sm transition-all flex flex-col justify-between gap-4"
+                                  >
+                                    <div className="space-y-2">
+                                      <h3 className="text-base font-bold text-foreground">
+                                        {job.title}
+                                      </h3>
+                                      {job.description && (
+                                        <p className="text-xs text-muted leading-relaxed line-clamp-2">
+                                          {job.description}
+                                        </p>
+                                      )}
+                                      <div className="flex flex-wrap gap-1 pt-1">
+                                        {skills.map((skill, idx) => (
+                                          <span
+                                            key={idx}
+                                            className="px-2 py-0.5 rounded-md bg-surface-raised text-foreground border border-border-subtle text-[11px]"
+                                          >
+                                            {skill}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    </div>
+
+                                    <div className="pt-3 border-t border-border-subtle flex justify-end">
+                                      <Button
+                                        size="sm"
+                                        onPress={() =>
+                                          handleOpenDifficultyModal(job.id)
+                                        }
+                                        className="w-full sm:w-auto bg-primary/10 hover:bg-primary text-primary hover:text-white font-semibold rounded-xl transition-all duration-200"
+                                      >
+                                        <span>ซ้อมสัมภาษณ์</span>
+                                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                                      </Button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -77,13 +77,18 @@ export async function POST(req: Request) {
     // 5. Get Chat History for AI Context
     let chatHistory = "";
     if (messages && Array.isArray(messages) && messages.length > 0) {
-      // Build from client messages
+      // Ensure the latest user answer is included if client sent pre-append state
+      const normalizedMessages = [...messages];
+      if (normalizedMessages[normalizedMessages.length - 1]?.role === "ai") {
+        normalizedMessages.push({ role: "user", content: answerText });
+      }
+
       const turns: string[] = [];
       let currentTurn = 1;
-      for (let i = 0; i < messages.length; i += 2) {
-        const aiMsg = messages[i];
-        const userMsg = messages[i + 1];
-        turns.push(`Turn ${currentTurn}:\nHR: ${aiMsg?.content || ""}\nCandidate: ${userMsg?.content || "(No answer)"}`);
+      for (let i = 0; i < normalizedMessages.length; i += 2) {
+        const aiMsg = normalizedMessages[i];
+        const userMsg = normalizedMessages[i + 1];
+        turns.push(`Turn ${currentTurn}:\nHR: ${aiMsg?.content || ""}\nCandidate: ${userMsg?.content || answerText}`);
         currentTurn++;
       }
       chatHistory = turns.join("\n\n");
@@ -114,7 +119,7 @@ export async function POST(req: Request) {
 
     // 8. Create new turn for AI's Next Question
     const nextTurnNumber = turnNumber + 1;
-    const { data: newLog, error: newLogError } = await supabase
+    const { error: newLogError } = await supabase
       .from("interview_logs")
       .insert({
         session_id: sessionId,

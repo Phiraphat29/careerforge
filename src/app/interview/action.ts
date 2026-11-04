@@ -25,7 +25,7 @@ export async function startInterviewSession(jobId: string, difficulty: string = 
     throw new Error("Job not found");
   }
 
-  const { data: resume, error: resumeError } = await supabase
+  const { data: resume } = await supabase
     .from("resumes")
     .select("skills")
     .eq("user_id", user.id)
@@ -53,7 +53,7 @@ export async function startInterviewSession(jobId: string, difficulty: string = 
 
   const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty);
 
-  const { data: log, error: logError } = await supabase
+  const { error: logError } = await supabase
     .from("interview_logs")
     .insert({
       session_id: session.session_id,
