@@ -55,7 +55,7 @@ export default function InterviewClient({
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [isSending, setIsSending] = useState(false);
   const [isEvaluating, setIsEvaluating] = useState(false);
-  const [isQuitting, setIsQuitting] = useState(false);
+  const [isQuitting] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [turn, setTurn] = useState(maxTurn);
 
@@ -279,7 +279,7 @@ export default function InterviewClient({
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <DashboardNavbar user={user} />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center select-none">
         {unfocusCount > 0 && (
           <div className="w-full mb-4 bg-danger/10 border border-danger/30 text-danger px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in-up shadow-xs">
             <AlertTriangle className="w-5 h-5 shrink-0" />
@@ -339,13 +339,13 @@ export default function InterviewClient({
         {/* Chat Box */}
         <Card
           onClick={handleSkipStreaming}
-          className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl"
+          className="flex-1 bg-surface border border-border shadow-xs overflow-hidden flex flex-col mb-4 min-h-100 rounded-2xl select-none"
         >
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 select-none">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex gap-3 sm:gap-4 max-w-[90%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
+                className={`flex gap-3 sm:gap-4 max-w-[90%] select-none ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
               >
                 <Avatar
                   className={`shrink-0 ${msg.role === "ai" ? "bg-surface-raised text-primary" : "bg-primary text-primary-foreground"}`}
@@ -359,10 +359,10 @@ export default function InterviewClient({
                 </Avatar>
 
                 <div
-                  className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
+                  className={`flex flex-col select-none ${msg.role === "user" ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`p-3 sm:p-4 rounded-2xl ${
+                    className={`p-3 sm:p-4 rounded-2xl select-none ${
                       msg.role === "ai"
                         ? "bg-surface-raised text-foreground border border-border/50 rounded-tl-xs"
                         : "bg-primary text-primary-foreground rounded-tr-xs shadow-xs"
@@ -380,16 +380,16 @@ export default function InterviewClient({
                         onFinish={() => handleStreamingFinish(idx)}
                       />
                     ) : (
-                      <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+                      <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap select-none">
                         {msg.content}
                       </p>
                     )}
                   </div>
 
                   {msg.feedback && (
-                    <div className="mt-2 text-xs sm:text-sm bg-success/10 border border-success/30 text-success p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left animate-fade-in-up">
+                    <div className="mt-2 text-xs sm:text-sm bg-success/10 border border-success/30 text-success p-3 sm:p-4 rounded-xl flex items-start gap-2 max-w-full text-left animate-fade-in-up select-none">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-success" />
-                      <p className="leading-relaxed text-justify">
+                      <p className="leading-relaxed text-justify select-none">
                         <b>คำแนะนำจาก HR:</b> {msg.feedback}
                       </p>
                     </div>
@@ -423,9 +423,9 @@ export default function InterviewClient({
           </div>
 
           {currentHint && (
-            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-warning/10 border border-warning/30 rounded-xl flex items-start gap-3 animate-fade-in-up">
+            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-warning/10 border border-warning/30 rounded-xl flex items-start gap-3 animate-fade-in-up select-none">
               <Lightbulb className="w-5 h-5 text-warning shrink-0 mt-0.5" />
-              <div className="text-sm text-warning leading-relaxed">
+              <div className="text-sm text-warning leading-relaxed select-none">
                 <span className="font-bold">คำใบ้</span> {currentHint}
               </div>
             </div>

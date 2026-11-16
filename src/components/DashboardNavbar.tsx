@@ -1,14 +1,13 @@
 "use client";
 
-import { Button, Header } from "@heroui/react";
-import { useState } from "react";
+import { Button, Header, Dropdown } from "@heroui/react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
-import { Dropdown } from "@heroui/react";
 import { FileUser, Users, Moon, Sun, Monitor, Check } from "lucide-react";
-import LogoutAlertDialog from "./LogoutAlertDialog";
 import { useTheme } from "next-themes";
-import { useEffect } from "react";
+import LogoutAlertDialog from "./LogoutAlertDialog";
+import ResetAccountAlertDialog from "./ResetAccountAlertDialog";
 
 interface DashboardNavbarProps {
   user: User;
@@ -17,6 +16,7 @@ interface DashboardNavbarProps {
 export default function DashboardNavbar({ user }: DashboardNavbarProps) {
   const router = useRouter();
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+  const [isResetOpen, setIsResetOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -155,7 +155,14 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
                 </Dropdown.Section>
 
                 <Dropdown.Section>
-                  <Header>ออกจากระบบ</Header>
+                  <Header>การจัดการบัญชี</Header>
+                  <Dropdown.Item
+                    key="reset_account"
+                    className="text-danger hover:text-white hover:bg-danger transition-all duration-300 ease-in-out cursor-pointer"
+                    onPress={() => setIsResetOpen(true)}
+                  >
+                    รีเซ็ตข้อมูลบัญชี
+                  </Dropdown.Item>
                   <Dropdown.Item
                     key="logout"
                     className="text-danger hover:text-white hover:bg-danger transition-all duration-300 ease-in-out cursor-pointer"
@@ -169,6 +176,11 @@ export default function DashboardNavbar({ user }: DashboardNavbarProps) {
           </Dropdown>
         </div>
       </nav>
+      <ResetAccountAlertDialog
+        isOpen={isResetOpen}
+        onOpenChange={setIsResetOpen}
+        userId={user.id}
+      />
       <LogoutAlertDialog isOpen={isLogoutOpen} onOpenChange={setIsLogoutOpen} />
     </>
   );
