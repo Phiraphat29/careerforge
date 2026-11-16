@@ -25,8 +25,25 @@ export async function saveOnboardingData(formData: {
     .map((s) => s.trim())
     .filter((s) => s !== "");
 
-  // Update profile full_name if provided
-  if (formData.full_name && formData.full_name.trim()) {
+  // Ensure profile exists and update full_name if provided
+  const { data: existingProfile } = await supabase
+    .from("profiles")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!existingProfile) {
+    await supabase.from("profiles").insert({
+      user_id: user.id,
+      email: user.email || "",
+      full_name:
+        formData.full_name?.trim() ||
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        null,
+      avatar_url: user.user_metadata?.avatar_url || null,
+    });
+  } else if (formData.full_name && formData.full_name.trim()) {
     await supabase
       .from("profiles")
       .update({ full_name: formData.full_name.trim() })

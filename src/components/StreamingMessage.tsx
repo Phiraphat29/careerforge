@@ -118,9 +118,9 @@ export default function StreamingMessage({
     <div
       onClick={handleSkip}
       title={!isComplete ? hintText : undefined}
-      className={`cursor-pointer select-text ${className}`}
+      className={`cursor-pointer select-none ${className}`}
     >
-      <p className={textClassName}>
+      <p className={`select-none ${textClassName}`}>
         {displayedText}
         {!isComplete && (
           <span className={cursorClassName} />

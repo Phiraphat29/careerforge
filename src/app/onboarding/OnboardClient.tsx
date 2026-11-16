@@ -14,7 +14,9 @@ import {
   Check,
   Loader2,
   AlertCircle,
+  LogOut,
 } from "lucide-react";
+import { supabase } from "@/lib/supabase/client";
 import { onboardingSchema, type OnboardingFormData } from "./schema";
 import StepOne from "./components/StepOne";
 import StepTwo from "./components/StepTwo";
@@ -39,6 +41,7 @@ export default function OnboardClient({
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Form Config
@@ -65,7 +68,8 @@ export default function OnboardClient({
   const progressPercent = Math.round((step / STEPS.length) * 100);
 
   // Next Step with Validation
-  const nextStep = async () => {
+  const nextStep = async (e?: React.MouseEvent<HTMLButtonElement>) => {
+    e?.preventDefault();
     let isValid = false;
     if (step === 1) {
       isValid = await trigger([
@@ -89,6 +93,17 @@ export default function OnboardClient({
   const prevStep = () => {
     setStep((prev) => Math.max(prev - 1, 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackToSignIn = async () => {
+    setIsSigningOut(true);
+    try {
+      await supabase.auth.signOut();
+      router.replace("/sign-in");
+    } catch (err) {
+      console.error("Sign out failed:", err);
+      setIsSigningOut(false);
+    }
   };
 
   const onSubmit = async (data: OnboardingFormData) => {
@@ -121,6 +136,15 @@ export default function OnboardClient({
       );
       setIsSubmitting(false);
     }
+  };
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (step < 3) {
+      e.preventDefault();
+      nextStep();
+      return;
+    }
+    handleSubmit(onSubmit)(e);
   };
 
   return (
@@ -223,7 +247,7 @@ export default function OnboardClient({
         )}
 
         <FormProvider {...methods}>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={handleFormSubmit} className="space-y-8">
             {/* Animated Step Content Container */}
             <AnimatePresence mode="wait">
               <motion.div
@@ -241,9 +265,10 @@ export default function OnboardClient({
 
             {/* Bottom Navigation Buttons */}
             <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
-              {/* Prev Button */}
+              {/* Prev / Switch Account Button */}
               {step > 1 ? (
                 <button
+                  key="btn-prev"
                   type="button"
                   onClick={prevStep}
                   disabled={isSubmitting}
@@ -253,21 +278,42 @@ export default function OnboardClient({
                   <span>ย้อนกลับ</span>
                 </button>
               ) : (
-                <div />
+                <button
+                  key="btn-signout"
+                  type="button"
+                  onClick={handleBackToSignIn}
+                  disabled={isSigningOut || isSubmitting}
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-danger hover:bg-danger/10 hover:border-danger/30 bg-surface-raised border border-border transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                >
+                  {isSigningOut ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>กำลังออก...</span>
+                    </>
+                  ) : (
+                    <>
+                      <LogOut className="w-4 h-4" />
+                      <span>เปลี่ยนบัญชี</span>
+                    </>
+                  )}
+                </button>
               )}
 
               {/* Next / Submit Button */}
               {step < 3 ? (
                 <button
+                  key="btn-next"
                   type="button"
                   onClick={nextStep}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto"
+                  disabled={isSigningOut}
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 ml-auto disabled:opacity-50"
                 >
                   <span>ถัดไป</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
                 <button
+                  key="btn-submit"
                   type="submit"
                   disabled={isSubmitting}
                   className="px-7 py-2.5 rounded-xl text-sm font-bold text-primary-foreground bg-primary hover:bg-primary-hover shadow-xs transition-all duration-200 flex items-center gap-2.5 cursor-pointer active:scale-95 ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
@@ -279,7 +325,7 @@ export default function OnboardClient({
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-warning animate-pulse" />
+                      <Sparkles className="w-3.5 h-3.5 text-warning animate-pulse" />
                       <span>บันทึก & สร้างเรซูเม่</span>
                     </>
                   )}
