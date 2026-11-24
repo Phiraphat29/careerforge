@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getInitialQuestion } from "@/services/ai/router";
+import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
 
 export async function POST(req: Request) {
   try {
@@ -58,7 +59,8 @@ export async function POST(req: Request) {
     }
 
     // Call AI to get the first question
-    const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty);
+    const hrGender = getHRGenderFromSessionId(session.session_id);
+    const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty, hrGender);
 
     // Save the first question to interview_logs
     const { error: logError } = await supabase

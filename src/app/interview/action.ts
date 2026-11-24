@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { getInitialQuestion } from "@/services/ai/router";
+import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
 
 export async function startInterviewSession(jobId: string, difficulty: string = "intermediate") {
   if (!jobId) {
@@ -51,7 +52,8 @@ export async function startInterviewSession(jobId: string, difficulty: string = 
     throw new Error("Failed to create interview session");
   }
 
-  const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty);
+  const hrGender = getHRGenderFromSessionId(session.session_id);
+  const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty, hrGender);
 
   const { error: logError } = await supabase
     .from("interview_logs")

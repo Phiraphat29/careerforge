@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getHRResponse } from "@/services/ai/router";
+import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
 
 export async function POST(req: Request) {
   try {
@@ -63,13 +64,18 @@ export async function POST(req: Request) {
       throw new Error("Failed to save user answer");
     }
 
+    const hrGender = getHRGenderFromSessionId(sessionId);
+
     // 4. Check if it's the 5th turn (Last turn)
     if (turnNumber >= 5) {
       // Just acknowledge completion, no next question
       return NextResponse.json({
         success: true,
         isFinished: true,
-        feedback: "เยี่ยมมากครับ ขอบคุณสำหรับการเข้าร่วมสัมภาษณ์ในวันนี้",
+        feedback:
+          hrGender === "female"
+            ? "เยี่ยมมากค่ะ ขอบคุณสำหรับการเข้าร่วมสัมภาษณ์ในวันนี้นะคะ"
+            : "เยี่ยมมากครับ ขอบคุณสำหรับการเข้าร่วมสัมภาษณ์ในวันนี้",
         nextQuestion: null
       });
     }
@@ -108,7 +114,16 @@ export async function POST(req: Request) {
     }
 
     // 6. Call AI (Agent 2: HR)
-    const aiResponse = await getHRResponse(answerText, jobTitle, skillsString, chatHistory, session.difficulty || "intermediate");
+    const nextTurnNumber = turnNumber + 1;
+    const aiResponse = await getHRResponse(
+      answerText,
+      jobTitle,
+      skillsString,
+      chatHistory,
+      session.difficulty || "intermediate",
+      hrGender,
+      nextTurnNumber,
+    );
 
     // 7. Update current turn with AI Feedback
     await supabase
@@ -118,7 +133,6 @@ export async function POST(req: Request) {
       .eq("turn_number", turnNumber);
 
     // 8. Create new turn for AI's Next Question
-    const nextTurnNumber = turnNumber + 1;
     const { error: newLogError } = await supabase
       .from("interview_logs")
       .insert({

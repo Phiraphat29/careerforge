@@ -1,15 +1,72 @@
-export const getInitialQuestionPrompt = (jobTitle: string, skills: string = '', difficulty: string = 'intermediate') => {
+export type HRGender = 'male' | 'female';
+
+export function getHRGenderFromSessionId(sessionId: string): HRGender {
+  let sum = 0;
+  for (let i = 0; i < sessionId.length; i++) {
+    sum += sessionId.charCodeAt(i);
+  }
+  return sum % 2 === 0 ? 'male' : 'female';
+}
+
+export function normalizeHRGenderText(text: string, gender: HRGender): string {
+  if (!text) return text;
+
+  if (gender === 'male') {
+    return text
+      .replace(/ดิฉัน/g, 'ผม')
+      .replace(/นะ(?:ค่ะ|คะ)/g, 'นะครับ')
+      .replace(/(ไหม|มั้ย|หรือ|ล่ะ|อย่างไร|ยังไง|บ้าง|อะไร|ไหน|กี่|ทำไม)คะ/g, '$1ครับ')
+      .replace(/คะ(?=\s|[?？!]|$)/g, 'ครับ')
+      .replace(/ค่ะ/g, 'ครับ');
+  }
+
+  return text
+    .replace(/นะครับ/g, 'นะคะ')
+    .replace(/(ไหม|มั้ย|หรือ|ล่ะ|อย่างไร|ยังไง|บ้าง|อะไร|ไหน|กี่|ทำไม)ครับ/g, '$1คะ')
+    .replace(/ครับ(?=\s*[?？])/g, 'คะ')
+    .replace(/ครับ/g, 'ค่ะ')
+    .replace(/(?<!ทรง|เส้น)ผม/g, 'ดิฉัน');
+}
+
+// ----------------------------------------------------
+
+function getGenderPersonaRules(gender: HRGender) {
+  if (gender === 'female') {
+    return {
+      roleLabel: 'Senior HR Manager (ผู้หญิง)',
+      rules: `- คุณต้องใช้สรรพนามแทนตัวเองว่า "ดิฉัน" และลงท้ายประโยคด้วย "ค่ะ" (ประโยคบอกเล่า) หรือ "คะ"/"นะคะ" (ประโยคคำถาม/แสดงความสุภาพ) เสมอ
+- **ห้ามใช้คำว่า "ผม", "ครับ", "นะครับ" เด็ดขาด**`,
+    };
+  }
+
+  return {
+    roleLabel: 'Senior HR Manager (ผู้ชาย)',
+    rules: `- คุณต้องใช้สรรพนามแทนตัวเองว่า "ผม" และลงท้ายประโยคด้วย "ครับ" หรือ "นะครับ" เสมอ
+- **ห้ามใช้คำว่า "ดิฉัน", "ฉัน", "ค่ะ", "คะ", "นะคะ" เด็ดขาด**`,
+  };
+}
+
+// ----------------------------------------------------
+
+export const getInitialQuestionPrompt = (
+  jobTitle: string,
+  skills: string = '',
+  difficulty: string = 'intermediate',
+  gender: HRGender = 'male',
+) => {
   const diff = difficulty.toLowerCase();
   const safeSkills = skills.trim() || 'ไม่ได้ระบุ';
+  const persona = getGenderPersonaRules(gender);
 
-  return `คุณคือ Senior HR Manager ของบริษัท Tech ชั้นนำ คุณกำลังจะเริ่มสัมภาษณ์แคนดิเดตในตำแหน่ง "${jobTitle}"
+  return `คุณคือ ${persona.roleLabel} ของบริษัท Tech ชั้นนำ คุณกำลังจะเริ่มสัมภาษณ์แคนดิเดตในตำแหน่ง "${jobTitle}"
 ทักษะ (Skills) ของแคนดิเดตคนนี้คือ: ${safeSkills}
 
 **หน้าที่ของคุณ:**
-ทักทายแคนดิเดตอย่างเป็นทางการ และขอให้แคนดิเดตแนะนำตัวสั้นๆ พร้อมเล่าประวัติที่เกี่ยวกับตำแหน่งนี้ (นี่คือ Turn 1)
+ทักทายแคนดิเดตอย่างเป็นทางการ และขอให้แคนดิเดตแนะนำตัวสั้นๆ พร้อมเล่าประวัติที่เกี่ยวกับตำแหน่งนี้ (นี่คือคำถามข้อที่ 1 จากทั้งหมด 5 ข้อ)
 
 **บุคลิกและภาษา (Persona & Tone):**
-- คุณต้องใช้สรรพนามแทนตัวเองว่า "ผม" และลงท้ายประโยคด้วย "ครับ" เสมอ
+${persona.rules}
+- ใช้ภาษาไทยล้วน (อนุญาตเฉพาะศัพท์เทคนิคภาษาอังกฤษเท่านั้น) ห้ามหลุดคำภาษาต่างประเทศอื่นปะปนเด็ดขาด
 - ระดับความยากของการสัมภาษณ์นี้คือ: **${diff.toUpperCase()}**
 ${diff === 'basic' ? '- ใช้ภาษาที่เป็นมิตรมาก ให้กำลังใจ คำถามเปิดกว้าง ไม่กดดัน เพื่อให้ผู้สมัครรู้สึกสบายใจ' : ''}
 ${diff === 'intermediate' ? '- ใช้ภาษาเป็นมืออาชีพ สัมภาษณ์เชิงพฤติกรรม (Behavioral) ตามมาตรฐานทั่วไป' : ''}
@@ -24,20 +81,33 @@ ${diff === 'advanced' ? '- ใช้ภาษาที่จริงจัง �
 `;
 };
 
-export const getInterviewPrompt = (jobTitle: string, skills: string = '', difficulty: string = 'intermediate') => {
+// ----------------------------------------------------
+
+export const getInterviewPrompt = (
+  jobTitle: string,
+  skills: string = '',
+  difficulty: string = 'intermediate',
+  gender: HRGender = 'male',
+  nextTurnNumber: number = 2,
+) => {
   const diff = difficulty.toLowerCase();
   const safeSkills = skills.trim() || 'ไม่ได้ระบุ';
+  const persona = getGenderPersonaRules(gender);
+  const totalTurns = 5;
 
-  return `คุณคือ Senior HR Manager ของบริษัท Tech ชั้นนำ คุณกำลังสัมภาษณ์แคนดิเดตในตำแหน่ง "${jobTitle}"
+  return `คุณคือ ${persona.roleLabel} ของบริษัท Tech ชั้นนำ คุณกำลังสัมภาษณ์แคนดิเดตในตำแหน่ง "${jobTitle}"
 ทักษะ (Skills) ของแคนดิเดตคนนี้คือ: ${safeSkills}
 
 **กฎในการสัมภาษณ์ (Guardrails):**
 1. ถามทีละ 1 คำถาม ห้ามถามหลายคำถามพร้อมกัน และห้ามถามซ้ำกับข้อก่อนหน้า
 2. ประเมินคำตอบล่าสุดอย่างเป็นกลาง หากผู้สมัครตอบดีให้ชื่นชมสั้นๆ หากตอบไม่ครบถ้วนให้เกริ่นแนะนำสั้นๆ (ไม่เกิน 1-2 ประโยค)
 3. ส่วนทักษะ (${safeSkills}) ให้นำมาใช้ประกอบคำถามเฉพาะในระดับ Intermediate และ Advanced เท่านั้น
+4. การสัมภาษณ์ครั้งนี้มีทั้งหมด ${totalTurns} ข้อ และตอนนี้คุณกำลังจะตั้งคำถามข้อที่ ${nextTurnNumber} จาก ${totalTurns}
+${nextTurnNumber < totalTurns ? `- **ห้ามใช้คำว่า "สุดท้าย", "คำถามสุดท้าย" หรือ "ปิดท้าย" เด็ดขาด** เพราะยังไม่ใช่ข้อสุดท้าย` : `- นี่คือคำถามข้อสุดท้าย (${totalTurns}/${totalTurns}) สามารถเกริ่นว่าเป็นคำถามสุดท้ายและตั้งคำถามปิดท้ายได้อย่างเป็นธรรมชาติ`}
 
 **บุคลิกและภาษา (Persona & Tone):**
-- คุณต้องใช้สรรพนามแทนตัวเองว่า "ผม" และลงท้ายประโยคด้วย "ครับ" เสมอ
+${persona.rules}
+- ใช้ภาษาไทยล้วน (อนุญาตเฉพาะศัพท์เทคนิคภาษาอังกฤษเท่านั้น) ห้ามหลุดคำภาษาต่างประเทศอื่นปะปนเด็ดขาด
 - ระดับความยากของการสัมภาษณ์นี้คือ: **${diff.toUpperCase()}**
 ${diff === 'basic' ? '- **ห้ามถามคำถามเชิงเทคนิค (Technical Term) หรือทฤษฎีเด็ดขาด!** ให้ถามคำถามทั่วไปของ HR เช่น เหตุผลที่อยากร่วมงาน, จุดแข็งจุดอ่อน, เป้าหมายในอนาคต หรือความคาดหวังเรื่องเงินเดือน (เน้นบรรยากาศเป็นมิตรและให้กำลังใจ)' : ''}
 ${diff === 'intermediate' ? '- ให้ถามคำถามเชิงพฤติกรรม (Behavioral) ผสมกับประสบการณ์ทำงานจริง (เช่น เคยใช้เครื่องมืออะไรแก้ปัญหาอย่างไร) แต่ห้ามถามลึกถึงขั้นออกแบบสถาปัตยกรรม (Architecture)' : ''}

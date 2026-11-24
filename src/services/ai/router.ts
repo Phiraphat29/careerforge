@@ -1,5 +1,10 @@
 import { generateText } from 'ai';
-import { getInterviewPrompt, getInitialQuestionPrompt } from './prompts/interview';
+import {
+  getInterviewPrompt,
+  getInitialQuestionPrompt,
+  HRGender,
+  normalizeHRGenderText,
+} from './prompts/interview';
 import { getHintPrompt } from './prompts/hint';
 import { getSummaryPrompt } from './prompts/summary';
 import { getMatchmakerPrompt } from './prompts/matchmaker';
@@ -72,56 +77,91 @@ async function executeWithFallback<T>({
   return mockResponse;
 }
 
-export async function getInitialQuestion(jobTitle: string, userSkills: string, difficulty: string = 'intermediate') {
+export async function getInitialQuestion(
+  jobTitle: string,
+  userSkills: string,
+  difficulty: string = 'intermediate',
+  gender: HRGender = 'male',
+) {
   const finalPrompt = `จงเริ่มบทสนทนาการสัมภาษณ์ด้วยการทักทายและคำถามแรก`;
 
-  return executeWithFallback<any>({
+  const response = await executeWithFallback<any>({
     agentName: "AI Interviewer (Init)",
     prompt: finalPrompt,
-    system: getInitialQuestionPrompt(jobTitle, userSkills, difficulty),
+    system: getInitialQuestionPrompt(jobTitle, userSkills, difficulty, gender),
     isJsonResponse: true,
     mockResponse: {
-      next_question: `สวัสดีครับ ผมเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยครับ`
-    }
+      next_question:
+        gender === 'female'
+          ? `สวัสดีค่ะ ดิฉันเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยนะคะ`
+          : `สวัสดีครับ ผมเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยครับ`,
+    },
   });
+
+  if (response?.next_question) {
+    response.next_question = normalizeHRGenderText(response.next_question, gender);
+  }
+
+  return response;
 }
 
 // -------------------------------------------------
 
 export async function getHRResponse(
-  userAnswer: string, 
-  jobTitle: string, 
-  userSkills: string, 
+  userAnswer: string,
+  jobTitle: string,
+  userSkills: string,
   chatHistory: string,
-  difficulty: string = 'intermediate'
+  difficulty: string = 'intermediate',
+  gender: HRGender = 'male',
+  nextTurnNumber: number = 2,
 ) {
   const finalPrompt = `
     ประวัติการสัมภาษณ์ที่ผ่านมา: ${chatHistory}
     คำตอบล่าสุดของผู้สมัคร: "${userAnswer}"
-    จงประเมินและตั้งคำถามข้อต่อไป
+    จงประเมินคำตอบล่าสุดและตั้งคำถามข้อที่ ${nextTurnNumber} จาก 5
   `;
 
-  return executeWithFallback<any>({
+  const response = await executeWithFallback<any>({
     agentName: "AI Interviewer",
     prompt: finalPrompt,
-    system: getInterviewPrompt(jobTitle, userSkills, difficulty),
+    system: getInterviewPrompt(jobTitle, userSkills, difficulty, gender, nextTurnNumber),
     isJsonResponse: true,
-    mockResponse: {
-      feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
-      next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ"
-    }
+    mockResponse:
+      gender === 'female'
+        ? {
+            feedback: "ขออภัยค่ะ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
+            next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะคะ",
+          }
+        : {
+            feedback: "ขออภัยครับ ตอนนี้ HR ของเรากำลังพักดื่มน้ำชั่วคราว",
+            next_question: "ระบบขัดข้อง รบกวนลองส่งคำตอบใหม่อีกครั้งนะครับ",
+          },
   });
+
+  if (response?.feedback) {
+    response.feedback = normalizeHRGenderText(response.feedback, gender);
+  }
+  if (response?.next_question) {
+    response.next_question = normalizeHRGenderText(response.next_question, gender);
+  }
+
+  return response;
 }
 
 // -------------------------------------------------
 
-export async function getEvaluatorResponse(chatHistory: string, unfocusCount: number = 0) {
-  const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ: ${chatHistory}\nจำนวนครั้งที่ผู้สมัครสลับหน้าจอ (Unfocus): ${unfocusCount} ครั้ง\nจงประเมินผลผู้สมัครและให้คะแนนตามหลัก STAR Method`;
+export async function getEvaluatorResponse(
+  chatHistory: string,
+  unfocusCount: number = 0,
+  difficulty: string = 'intermediate'
+) {
+  const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ (ระดับความยาก: ${difficulty.toUpperCase()}): ${chatHistory}\nจำนวนครั้งที่ผู้สมัครสลับหน้าจอ (Unfocus): ${unfocusCount} ครั้ง\nจงประเมินผลผู้สมัครอย่างยุติธรรมตามเกณฑ์ของระดับความยากนี้`;
 
   return executeWithFallback<any>({
     agentName: "AI Evaluator",
     prompt: finalPrompt,
-    system: getEvaluatorPrompt(unfocusCount),
+    system: getEvaluatorPrompt(unfocusCount, difficulty),
     isJsonResponse: true,
     timeoutMs: 15000, // ให้เวลาคิดมากขึ้นสำหรับการประเมิน
     mockResponse: {
