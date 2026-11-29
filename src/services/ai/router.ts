@@ -1,4 +1,5 @@
 import { generateText } from 'ai';
+import type { z } from 'zod';
 import {
   getInterviewPrompt,
   getInitialQuestionPrompt,
@@ -11,12 +12,24 @@ import { getMatchmakerPrompt } from './prompts/matchmaker';
 import { getEvaluatorPrompt } from './prompts/evaluator';
 import { geminiModel } from './providers/gemini';
 import { compoundModel, gptOssModel, qwenModel } from './providers/groq';
+import {
+  initialQuestionSchema,
+  hrResponseSchema,
+  evaluatorResponseSchema,
+  matchmakerResponseSchema,
+  hintResponseSchema,
+  type InitialQuestionResult,
+  type HRResponseResult,
+  type EvaluatorResult,
+  type MatchmakerResult,
+  type HintResult,
+} from './schemas';
 
 const aiProviders = [
-    { name: 'Gemini 3.1 Flash-Lite (Primary)', model: geminiModel },
-    { name: 'Groq Qwen 3.8 27B (Fallback 1)', model: qwenModel },
-    { name: 'Groq GPT-OSS 120B (Fallback 2)', model: gptOssModel },
-    { name: 'Groq Compound (Fallback 3)', model: compoundModel },
+  { name: 'Gemini 3.1 Flash-Lite (Primary)', model: geminiModel },
+  { name: 'Groq Qwen 3.8 27B (Fallback 1)', model: qwenModel },
+  { name: 'Groq GPT-OSS 120B (Fallback 2)', model: gptOssModel },
+  { name: 'Groq Compound (Fallback 3)', model: compoundModel },
 ];
 
 type FallbackOptions<T> = {
@@ -24,6 +37,7 @@ type FallbackOptions<T> = {
   prompt: string;
   system?: string;
   isJsonResponse: boolean;
+  schema?: z.ZodType<T, unknown>;
   timeoutMs?: number;
   mockResponse: T;
 };
@@ -33,8 +47,9 @@ async function executeWithFallback<T>({
   prompt,
   system,
   isJsonResponse,
+  schema,
   timeoutMs = 8000,
-  mockResponse
+  mockResponse,
 }: FallbackOptions<T>): Promise<T> {
   for (const provider of aiProviders) {
     const controller = new AbortController();
@@ -42,7 +57,7 @@ async function executeWithFallback<T>({
 
     try {
       console.log(`[${agentName}] 🚀 กำลังเรียกใช้งาน: ${provider.name}...`);
-      
+
       const { text } = await generateText({
         model: provider.model,
         system,
@@ -54,20 +69,37 @@ async function executeWithFallback<T>({
 
       let cleanText = text.replace(/<think>[\s\S]*?<\/think>\n*/g, '').trim();
 
-      console.log(`[${agentName}] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
-      
       if (isJsonResponse) {
         cleanText = cleanText.replace(/```json\n?|\n?```/g, '').trim();
+
+        let parsed: unknown;
         try {
-          return JSON.parse(cleanText) as T;
-        } catch (parseError) {
+          parsed = JSON.parse(cleanText);
+        } catch {
           console.warn(`[${agentName}] ⚠️ Parse JSON พัง! ข้ามไปค่ายถัดไป...`);
           throw new Error("Invalid JSON Format");
         }
+
+        if (schema) {
+          const validated = schema.safeParse(parsed);
+          if (!validated.success) {
+            console.warn(
+              `[${agentName}] ⚠️ Zod Schema Validation ไม่ผ่าน! ข้ามไปค่ายถัดไป...`,
+              validated.error.issues,
+            );
+            throw new Error("Invalid Schema Format");
+          }
+          console.log(`[${agentName}] ✅ ${provider.name} ตอบกลับและผ่าน Zod Validation สำเร็จ!`);
+          return validated.data;
+        }
+
+        console.log(`[${agentName}] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
+        return parsed as T;
       }
 
+      console.log(`[${agentName}] ✅ ${provider.name} ตอบกลับสำเร็จ!`);
       return cleanText as unknown as T;
-    } catch (error) {
+    } catch {
       clearTimeout(timeoutId);
       console.warn(`[${agentName}] ⚠️ ${provider.name} ขัดข้องหรือ Timeout! กำลังสับสวิตช์...`);
     }
@@ -85,11 +117,12 @@ export async function getInitialQuestion(
 ) {
   const finalPrompt = `จงเริ่มบทสนทนาการสัมภาษณ์ด้วยการทักทายและคำถามแรก`;
 
-  const response = await executeWithFallback<any>({
+  const response = await executeWithFallback<InitialQuestionResult>({
     agentName: "AI Interviewer (Init)",
     prompt: finalPrompt,
     system: getInitialQuestionPrompt(jobTitle, userSkills, difficulty, gender),
     isJsonResponse: true,
+    schema: initialQuestionSchema,
     mockResponse: {
       next_question:
         gender === 'female'
@@ -122,11 +155,12 @@ export async function getHRResponse(
     จงประเมินคำตอบล่าสุดและตั้งคำถามข้อที่ ${nextTurnNumber} จาก 5
   `;
 
-  const response = await executeWithFallback<any>({
+  const response = await executeWithFallback<HRResponseResult>({
     agentName: "AI Interviewer",
     prompt: finalPrompt,
     system: getInterviewPrompt(jobTitle, userSkills, difficulty, gender, nextTurnNumber),
     isJsonResponse: true,
+    schema: hrResponseSchema,
     mockResponse:
       gender === 'female'
         ? {
@@ -154,37 +188,38 @@ export async function getHRResponse(
 export async function getEvaluatorResponse(
   chatHistory: string,
   unfocusCount: number = 0,
-  difficulty: string = 'intermediate'
+  difficulty: string = 'intermediate',
 ) {
   const finalPrompt = `ประวัติการสัมภาษณ์ทั้งหมด 5 ข้อ (ระดับความยาก: ${difficulty.toUpperCase()}): ${chatHistory}\nจำนวนครั้งที่ผู้สมัครสลับหน้าจอ (Unfocus): ${unfocusCount} ครั้ง\nจงประเมินผลผู้สมัครอย่างยุติธรรมตามเกณฑ์ของระดับความยากนี้`;
 
-  return executeWithFallback<any>({
+  return executeWithFallback<EvaluatorResult>({
     agentName: "AI Evaluator",
     prompt: finalPrompt,
     system: getEvaluatorPrompt(unfocusCount, difficulty),
     isJsonResponse: true,
+    schema: evaluatorResponseSchema,
     timeoutMs: 15000, // ให้เวลาคิดมากขึ้นสำหรับการประเมิน
     mockResponse: {
       overall_score: 75,
       strengths: "ระบบ AI ขัดข้องชั่วคราว (คะแนนจำลอง)",
       weaknesses: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ประเมินผลได้",
-      advice: "แนะนำให้ลองทำแบบประเมินใหม่อีกครั้งในภายหลัง"
-    }
+      advice: "แนะนำให้ลองทำแบบประเมินใหม่อีกครั้งในภายหลัง",
+    },
   });
 }
 
 // -------------------------------------------------
 
 export async function getAISummary(
-  education: string, 
-  skills: string[], 
-  experience: string
+  education: string,
+  skills: string[],
+  experience: string,
 ) {
   const summaryText = await executeWithFallback<string>({
     agentName: "AI Summary",
     prompt: getSummaryPrompt(education, skills, experience),
     isJsonResponse: false,
-    mockResponse: `A motivated candidate with background in ${education} and skills in ${skills.slice(0, 3).join(", ")}.`
+    mockResponse: `A motivated candidate with background in ${education} and skills in ${skills.slice(0, 3).join(", ")}.`,
   });
 
   return { summary: summaryText, error: null };
@@ -193,18 +228,19 @@ export async function getAISummary(
 // -------------------------------------------------
 
 export async function getMatchmakerRecommendations(userSkills: string[], jobs: any[]) {
-  return executeWithFallback<any>({
+  return executeWithFallback<MatchmakerResult>({
     agentName: "AI Matchmaker",
     prompt: getMatchmakerPrompt(userSkills, jobs),
     isJsonResponse: true,
+    schema: matchmakerResponseSchema,
     timeoutMs: 15000, // แมทช์อาชีพใช้เวลาคิดนานกว่าปกติ
     mockResponse: {
-      recommendations: jobs.slice(0, 3).map(j => ({
-        job_id: j.id || j.job_id,
+      recommendations: jobs.slice(0, 3).map((j) => ({
+        job_id: String(j.id || j.job_id),
         match_reason: "ระบบ AI ขัดข้องชั่วคราว นี่คืองานแนะนำจากระบบสำรองของเรา",
-        match_percentage: 75
-      }))
-    }
+        match_percentage: 75,
+      })),
+    },
   });
 }
 
@@ -213,13 +249,14 @@ export async function getMatchmakerRecommendations(userSkills: string[], jobs: a
 export async function getHintResponse(currentQuestion: string, userSkills: string) {
   const finalPrompt = `คำถามล่าสุดที่ผู้สมัครนึกคำตอบไม่ออก: "${currentQuestion}"\nจงให้คำใบ้เป็น Guideline สั้นๆ (ไม่เกิน 2-3 ประโยค)`;
 
-  return executeWithFallback<any>({
+  return executeWithFallback<HintResult>({
     agentName: "The Whisperer (Hint)",
     prompt: finalPrompt,
     system: getHintPrompt(userSkills),
     isJsonResponse: true,
+    schema: hintResponseSchema,
     mockResponse: {
-      hint: "ระบบคำใบ้ขัดข้อง ลองใช้โครงสร้าง STAR Method ในการตอบคำถามดูนะครับ"
-    }
+      hint: "ระบบคำใบ้ขัดข้อง ลองใช้โครงสร้าง STAR Method ในการตอบคำถามดูนะครับ",
+    },
   });
 }
