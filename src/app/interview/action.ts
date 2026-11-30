@@ -1,8 +1,10 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { getInitialQuestion } from "@/services/ai/router";
-import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
+import {
+  getHRGenderFromSessionId,
+  getInitialGreetingQuestion,
+} from "@/services/ai/prompts/interview";
 
 export async function startInterviewSession(jobId: string, difficulty: string = "intermediate") {
   if (!jobId) {
@@ -26,17 +28,6 @@ export async function startInterviewSession(jobId: string, difficulty: string = 
     throw new Error("Job not found");
   }
 
-  const { data: resume } = await supabase
-    .from("resumes")
-    .select("skills")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  const skillsArray = resume?.skills 
-    ? (Array.isArray(resume.skills) ? resume.skills : JSON.parse(resume.skills as string))
-    : [];
-  const skillsString = skillsArray.join(", ");
-
   const { data: session, error: sessionError } = await supabase
     .from("interview_sessions")
     .insert({
@@ -53,14 +44,14 @@ export async function startInterviewSession(jobId: string, difficulty: string = 
   }
 
   const hrGender = getHRGenderFromSessionId(session.session_id);
-  const aiResponse = await getInitialQuestion(job.title, skillsString, difficulty, hrGender);
+  const firstQuestion = getInitialGreetingQuestion(job.title, difficulty, hrGender);
 
   const { error: logError } = await supabase
     .from("interview_logs")
     .insert({
       session_id: session.session_id,
       turn_number: 1,
-      question_text: aiResponse.next_question
+      question_text: firstQuestion
     })
     .select()
     .single();

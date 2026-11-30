@@ -2,7 +2,6 @@ import { generateText } from 'ai';
 import type { z } from 'zod';
 import {
   getInterviewPrompt,
-  getInitialQuestionPrompt,
   HRGender,
   normalizeHRGenderText,
 } from './prompts/interview';
@@ -13,12 +12,10 @@ import { getEvaluatorPrompt } from './prompts/evaluator';
 import { geminiModel } from './providers/gemini';
 import { compoundModel, gptOssModel, qwenModel } from './providers/groq';
 import {
-  initialQuestionSchema,
   hrResponseSchema,
   evaluatorResponseSchema,
   matchmakerResponseSchema,
   hintResponseSchema,
-  type InitialQuestionResult,
   type HRResponseResult,
   type EvaluatorResult,
   type MatchmakerResult,
@@ -108,37 +105,6 @@ async function executeWithFallback<T>({
   console.error(`[${agentName}] ❌ AI ทุกค่ายขัดข้อง ใช้ Fallback Mock Response`);
   return mockResponse;
 }
-
-export async function getInitialQuestion(
-  jobTitle: string,
-  userSkills: string,
-  difficulty: string = 'intermediate',
-  gender: HRGender = 'male',
-) {
-  const finalPrompt = `จงเริ่มบทสนทนาการสัมภาษณ์ด้วยการทักทายและคำถามแรก`;
-
-  const response = await executeWithFallback<InitialQuestionResult>({
-    agentName: "AI Interviewer (Init)",
-    prompt: finalPrompt,
-    system: getInitialQuestionPrompt(jobTitle, userSkills, difficulty, gender),
-    isJsonResponse: true,
-    schema: initialQuestionSchema,
-    mockResponse: {
-      next_question:
-        gender === 'female'
-          ? `สวัสดีค่ะ ดิฉันเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยนะคะ`
-          : `สวัสดีครับ ผมเป็นตัวแทน HR ของบริษัท ยินดีต้อนรับสู่การสัมภาษณ์ในตำแหน่ง ${jobTitle} รบกวนคุณแนะนำตัวและเล่าประสบการณ์ที่เกี่ยวข้องให้ฟังหน่อยครับ`,
-    },
-  });
-
-  if (response?.next_question) {
-    response.next_question = normalizeHRGenderText(response.next_question, gender);
-  }
-
-  return response;
-}
-
-// -------------------------------------------------
 
 export async function getHRResponse(
   userAnswer: string,
