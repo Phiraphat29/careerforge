@@ -47,17 +47,32 @@ export default function InterviewInputArea({
       if (!currentAnswer || isSending || isEvaluating) return;
     }
 
-    const success = await onSend(currentAnswer);
-    if (success) {
-      setAnswer("");
-      setStarSituation("");
-      setStarTask("");
-      setStarAction("");
-      setStarResult("");
+    const prevValues = {
+      answer,
+      starSituation,
+      starTask,
+      starAction,
+      starResult,
+    };
 
-      document.querySelectorAll("textarea").forEach((el) => {
-        el.style.height = "auto";
-      });
+    // Clear input fields immediately on send
+    setAnswer("");
+    setStarSituation("");
+    setStarTask("");
+    setStarAction("");
+    setStarResult("");
+    document.querySelectorAll("textarea").forEach((el) => {
+      el.style.height = "auto";
+    });
+
+    const success = await onSend(currentAnswer);
+    if (!success) {
+      // Restore input values if sending failed so user doesn't lose their answer
+      setAnswer(prevValues.answer);
+      setStarSituation(prevValues.starSituation);
+      setStarTask(prevValues.starTask);
+      setStarAction(prevValues.starAction);
+      setStarResult(prevValues.starResult);
     }
   };
 

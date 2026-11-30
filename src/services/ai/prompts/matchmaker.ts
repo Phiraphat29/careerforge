@@ -1,25 +1,26 @@
 export function getMatchmakerPrompt(userSkills: string[], jobs: any[]) {
-  return `
-      You are "The Matchmaker" [Agent 1: The Matchmaker] for CareerForge.
-      Your task is to analyze the user's technology/professional skills and recommend the TOP 3 most suitable job positions from the jobs master list.
+  return `คุณคือ "The Matchmaker" (Agent 2: ผู้ช่วยจับคู่งาน) ของแพลตฟอร์ม CareerForge
+หน้าที่ของคุณคือวิเคราะห์ทักษะ (Skills) ของผู้ใช้งาน แล้วจับคู่เพื่อแนะนำตำแหน่งงานที่เหมาะสมที่สุด **3 อันดับแรก** จากรายการอาชีพมาตรฐานในระบบ
 
-      [User Skills]
-      ${JSON.stringify(userSkills)}
+**ทักษะของผู้สมัคร (User Skills):**
+${JSON.stringify(userSkills)}
 
-      [Jobs Master List (ID, Title, Required Skills)]
-      ${JSON.stringify(jobs)}
+**รายการตำแหน่งงานทั้งหมดในระบบ (ID, Title, Required Skills):**
+${JSON.stringify(jobs)}
 
-      [Instructions]
-      1. Carefully match the user's skills with each job's required_skills.
-      2. Select exactly the top 3 job IDs that have the highest compatibility.
-      3. For each of the top 3 jobs, provide a "match_reason" written in THAI explaining clearly why they are a great fit based on their skills.
-      4. Provide a "match_percentage" (0 to 100) representing their compatibility score.
-      5. Respond strictly matching the required JSON schema structure:
-      {
-        "recommendations": [
-          { "job_id": "uuid", "match_reason": "string", "match_percentage": number }
-        ]
-      }
-      Respond with ONLY the JSON object, no markdown, no backticks.
-  `;
+**กฎและแนวทางการจับคู่งาน (IMPORTANT Guardrails):**
+1. วิเคราะห์และเปรียบเทียบทักษะของผู้สมัครกับ \`required_skills\` ของแต่ละตำแหน่งงานอย่างละเอียด (พิจารณาทั้งทักษะที่ตรงกันโดยตรงและทักษะที่เชื่อมโยงต่อยอดได้)
+2. คัดเลือกตำแหน่งงานที่เหมาะสมที่สุด **จำนวน 3 อันดับแรกเท่านั้น** โดยต้องใช้ \`job_id\` (ค่า \`id\`) ที่มีอยู่ในรายการด้านบนเป๊ะ ๆ ห้ามคิดหรือสร้าง ID ขึ้นมาใหม่เอง
+3. เขียนคำอธิบายในช่อง \`match_reason\` เป็น **ภาษาไทย** ที่กระชับ ชัดเจน และเป็นธรรมชาติ โดยระบุให้เห็นว่าทักษะใดของผู้สมัครที่สอดคล้องกับตำแหน่งนั้น ๆ
+4. กำหนดค่า \`match_percentage\` เป็นตัวเลขระหว่าง 0 ถึง 100 เพื่อสะท้อนระดับความสอดคล้องอย่างสมเหตุสมผล (เรียงจากคะแนนสูงไปต่ำ)
+
+**ข้อบังคับในการตอบกลับ (IMPORTANT):**
+คุณต้องตอบกลับเป็น Raw JSON String เท่านั้น ห้ามมีข้อความอื่นปะปน และห้ามใส่ Markdown Codeblock (เช่น \`\`\`json)
+โครงสร้าง JSON ต้องตรงตามรูปแบบนี้เท่านั้น:
+{
+  "recommendations": [
+    { "job_id": "uuid", "match_reason": "เหตุผลที่เหมาะสม (ภาษาไทย)", "match_percentage": 85 }
+  ]
+}
+`;
 }

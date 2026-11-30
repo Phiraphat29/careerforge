@@ -266,15 +266,15 @@ export default function StepThree() {
             type="button"
             onClick={handleGenerateAI}
             disabled={isGenerating || isStreamingSummary}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all duration-300 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all duration-300 ${
               isGenerating || isStreamingSummary
-                ? "bg-muted text-muted-foreground/60 border border-border cursor-not-allowed"
-                : "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-95"
+                ? "bg-primary/15 text-primary border border-primary/30 cursor-not-allowed"
+                : "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-95 cursor-pointer"
             }`}
           >
             {isGenerating ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
                 <span>AI กำลังเขียน...</span>
               </>
             ) : isStreamingSummary ? (

@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     // 1. Validate session
     const { data: session, error: sessionError } = await supabase
       .from("interview_sessions")
-      .select("status")
+      .select("status, difficulty")
       .eq("session_id", sessionId)
       .eq("user_id", user.id)
       .maybeSingle();
@@ -60,8 +60,12 @@ export async function POST(req: Request) {
       ).join("\n\n");
     }
 
-    // 4. Call AI (Agent 3: Evaluator)
-    const reportData = await getEvaluatorResponse(chatHistory, unfocusCount);
+    // 4. Call AI 
+    const reportData = await getEvaluatorResponse(
+      chatHistory,
+      unfocusCount,
+      session.difficulty || "intermediate",
+    );
 
     // 5. Update Session Status to completed
     await supabase

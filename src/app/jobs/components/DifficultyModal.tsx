@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { BrainCircuit, X, ArrowRight } from "lucide-react";
+import { BrainCircuit, X, ArrowRight, ShieldCheck } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { startInterviewSession } from "@/app/interview/action";
@@ -176,6 +176,14 @@ export default function DifficultyModal({
                       </div>
                     </div>
                   </label>
+                </div>
+
+                <div className="flex items-start gap-2.5 rounded-xl bg-surface-raised/70 border border-border-subtle px-3.5 py-3 text-xs leading-relaxed text-muted">
+                  <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground font-semibold">หมายเหตุ:</strong>{" "}
+                    ระบบไม่ส่งข้อมูลติดต่อส่วนตัวให้ AI แนะนำให้หลีกเลี่ยงการพิมพ์ข้อมูลความลับหรือข้อมูลอ่อนไหวในช่องแชท
+                  </span>
                 </div>
               </div>
 

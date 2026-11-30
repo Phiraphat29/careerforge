@@ -37,6 +37,9 @@ export default async function InterviewSessionPage({
       *,
       jobs (
         title
+      ),
+      report_cards (
+        report_id
       )
     `,
     )
@@ -49,7 +52,14 @@ export default async function InterviewSessionPage({
   }
 
   if (session.status === "completed") {
-    redirect(`/report/${sessionId}`);
+    const reportCard = Array.isArray(session.report_cards)
+      ? session.report_cards[0]
+      : session.report_cards;
+
+    if (reportCard?.report_id) {
+      redirect(`/report/${reportCard.report_id}`);
+    }
+    redirect("/history");
   }
 
   const { data: logs } = await supabase
