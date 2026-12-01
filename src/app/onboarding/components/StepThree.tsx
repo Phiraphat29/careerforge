@@ -279,7 +279,7 @@ export default function StepThree() {
               </>
             ) : isStreamingSummary ? (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-spin" />
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
                 <span>AI กำลังพิมพ์คำโปรย...</span>
               </>
             ) : (
@@ -310,7 +310,9 @@ export default function StepThree() {
                   setValue("summary", textSoFar, { shouldValidate: false });
                 }}
                 onFinish={() => {
-                  setValue("summary", streamingSummary, { shouldValidate: true });
+                  setValue("summary", streamingSummary, {
+                    shouldValidate: true,
+                  });
                   setIsStreamingSummary(false);
                   setTimeout(() => setFocus("summary"), 50);
                 }}

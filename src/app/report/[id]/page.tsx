@@ -53,14 +53,30 @@ export default async function ReportPage({
   }
 
   let canViewCandidateResume = false;
-  if (!isOwnProfile && report.user_id) {
-    const { data: candidateResume } = await supabase
-      .from("resumes")
-      .select("is_public_profile")
+  let candidateAvatarUrl: string | null = isOwnProfile
+    ? user.user_metadata?.avatar_url || null
+    : null;
+
+  if (report.user_id) {
+    const { data: candidateProfile } = await supabase
+      .from("profiles")
+      .select("avatar_url")
       .eq("user_id", report.user_id)
       .maybeSingle();
 
-    canViewCandidateResume = !!candidateResume?.is_public_profile;
+    if (candidateProfile?.avatar_url) {
+      candidateAvatarUrl = candidateProfile.avatar_url;
+    }
+
+    if (!isOwnProfile) {
+      const { data: candidateResume } = await supabase
+        .from("resumes")
+        .select("is_public_profile")
+        .eq("user_id", report.user_id)
+        .maybeSingle();
+
+      canViewCandidateResume = !!candidateResume?.is_public_profile;
+    }
   }
 
   // Fetch chat transcript
@@ -98,6 +114,7 @@ export default async function ReportPage({
       difficulty={report.interview_sessions?.difficulty || null}
       candidateUserId={report.user_id || null}
       canViewCandidateResume={canViewCandidateResume}
+      candidateAvatarUrl={candidateAvatarUrl}
     />
   );
 }

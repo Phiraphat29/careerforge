@@ -13,12 +13,15 @@ import {
   MessageCircle,
   RotateCcw,
   FileText,
+  UserRound,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import ShareSessionAlertDialog from "@/app/report/components/ShareSessionAlertDialog";
 import DifficultyModal from "@/app/jobs/components/DifficultyModal";
+import HrAvatar from "@/components/HrAvatar";
 import { toggleInterviewVisibility } from "@/app/actions/consent";
+import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
 
 interface ReportData {
   overall_score: number;
@@ -47,6 +50,7 @@ interface ReportClientProps {
   difficulty?: string | null;
   candidateUserId?: string | null;
   canViewCandidateResume?: boolean;
+  candidateAvatarUrl?: string | null;
 }
 
 export default function ReportClient({
@@ -61,8 +65,12 @@ export default function ReportClient({
   difficulty,
   candidateUserId,
   canViewCandidateResume = false,
+  candidateAvatarUrl,
 }: ReportClientProps) {
   const router = useRouter();
+  const hrGender = getHRGenderFromSessionId(sessionId);
+  const resolvedCandidateAvatar =
+    candidateAvatarUrl || (isOwnProfile ? user.user_metadata?.avatar_url || null : null);
   const [isPublic, setIsPublic] = useState(isShared);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -252,9 +260,7 @@ export default function ReportClient({
                   <div key={idx} className="space-y-4">
                     {/* HR Question */}
                     <div className="flex gap-3 sm:gap-4 max-w-[90%] mr-auto">
-                      <div className="w-8 h-8 rounded-full shrink-0 bg-primary/10 text-primary flex items-center justify-center font-bold text-[10px] border border-primary/20">
-                        HR
-                      </div>
+                      <HrAvatar gender={hrGender} />
                       <div className="flex flex-col items-start">
                         <div className="p-3 sm:p-4 rounded-2xl bg-surface-raised text-foreground border border-border/50 rounded-tl-xs">
                           <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
@@ -266,9 +272,18 @@ export default function ReportClient({
 
                     {/* Candidate Answer */}
                     <div className="flex gap-3 sm:gap-4 max-w-[90%] ml-auto flex-row-reverse">
-                      <div className="w-8 h-8 rounded-full shrink-0 bg-surface-raised text-muted flex items-center justify-center font-bold text-[10px] border border-border">
-                        ME
-                      </div>
+                      {resolvedCandidateAvatar ? (
+                        <img
+                          src={resolvedCandidateAvatar}
+                          alt="Candidate Avatar"
+                          referrerPolicy="no-referrer"
+                          className="w-8 h-8 rounded-full object-cover shrink-0 border border-border shadow-xs"
+                        />
+                      ) : (
+                        <div className="w-8 h-8 rounded-full shrink-0 bg-primary text-primary-foreground flex items-center justify-center border border-primary/20">
+                          <UserRound className="w-4 h-4" />
+                        </div>
+                      )}
                       <div className="flex flex-col items-end">
                         <div className="p-3 sm:p-4 rounded-2xl bg-primary text-primary-foreground rounded-tr-xs shadow-xs">
                           <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-left">

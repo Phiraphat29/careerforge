@@ -3,14 +3,16 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
-import { Button, Card, Spinner, Avatar } from "@heroui/react";
-import { CheckCircle2, Lightbulb, LogOut, Bot, UserRound, AlertTriangle, Mic } from "lucide-react";
+import { Button, Card, Spinner } from "@heroui/react";
+import { CheckCircle2, Lightbulb, LogOut, UserRound, AlertTriangle, Mic } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import DeleteSessionAlertDialog from "@/components/DeleteSessionAlertDialog";
 import InterviewInputArea from "../components/InterviewInputArea";
 import WarningModal from "../components/WarningModal";
 import StreamingMessage from "../components/StreamingMessage";
+import HrAvatar from "@/components/HrAvatar";
+import { getHRGenderFromSessionId } from "@/services/ai/prompts/interview";
 
 interface InterviewClientProps {
   user: User;
@@ -33,6 +35,8 @@ export default function InterviewClient({
   logs,
 }: InterviewClientProps) {
   const router = useRouter();
+  const hrGender = getHRGenderFromSessionId(session.session_id);
+  const candidateAvatarUrl = user.user_metadata?.avatar_url || null;
 
   // Construct initial messages and turn from DB logs
   const initialMessages: Message[] = [];
@@ -347,16 +351,20 @@ export default function InterviewClient({
                 key={idx}
                 className={`flex gap-3 sm:gap-4 max-w-[90%] select-none ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
               >
-                <Avatar
-                  className={`shrink-0 ${msg.role === "ai" ? "bg-surface-raised text-primary" : "bg-primary text-primary-foreground"}`}
-                  size="sm"
-                >
-                  {msg.role === "ai" ? (
-                    <Bot size={24} />
-                  ) : (
-                    <UserRound size={24} />
-                  )}
-                </Avatar>
+                {msg.role === "ai" ? (
+                  <HrAvatar gender={hrGender} />
+                ) : candidateAvatarUrl ? (
+                  <img
+                    src={candidateAvatarUrl}
+                    alt="Candidate Avatar"
+                    referrerPolicy="no-referrer"
+                    className="w-8 h-8 rounded-full object-cover shrink-0 border border-border shadow-xs"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-full shrink-0 bg-primary text-primary-foreground flex items-center justify-center shadow-xs">
+                    <UserRound className="w-4 h-4" />
+                  </div>
+                )}
 
                 <div
                   className={`flex flex-col select-none ${msg.role === "user" ? "items-end" : "items-start"}`}
