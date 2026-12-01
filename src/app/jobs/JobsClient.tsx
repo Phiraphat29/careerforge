@@ -138,7 +138,8 @@ export default function JobsClient({ user }: { user: User }) {
               <span>ตำแหน่งงานที่แนะนำสำหรับคุณ</span>
             </h1>
             <p className="text-muted text-sm mt-1">
-              วิเคราะห์จากทักษะและประสบการณ์ในเรซูเม่ เพื่อจับคู่กับสายงานที่เหมาะสมที่สุด
+              วิเคราะห์จากทักษะและประสบการณ์ในเรซูเม่
+              เพื่อจับคู่กับสายงานที่เหมาะสมที่สุด
             </p>
           </div>
 
@@ -167,7 +168,11 @@ export default function JobsClient({ user }: { user: User }) {
                   การจับคู่ล้มเหลว
                 </h3>
                 <p className="max-w-md text-sm">{error}</p>
-                <Button onPress={() => window.location.reload()} size="sm" className="rounded-xl">
+                <Button
+                  onPress={() => window.location.reload()}
+                  size="sm"
+                  className="rounded-xl"
+                >
                   ลองใหม่อีกครั้ง
                 </Button>
               </div>
@@ -182,7 +187,11 @@ export default function JobsClient({ user }: { user: User }) {
                 <p className="text-sm">
                   กรุณาตรวจสอบข้อมูลทักษะในโปรไฟล์ของคุณอีกครั้ง
                 </p>
-                <Button size="sm" onPress={() => router.push("/onboarding")} className="rounded-xl">
+                <Button
+                  size="sm"
+                  onPress={() => router.push("/onboarding")}
+                  className="rounded-xl"
+                >
                   กรอกข้อมูลทักษะใหม่
                 </Button>
               </div>
@@ -201,9 +210,7 @@ export default function JobsClient({ user }: { user: User }) {
                         <h3 className="text-lg font-bold text-foreground tracking-wide truncate">
                           {job.title}
                         </h3>
-                        <p className="text-muted text-xs">
-                          อาชีพมาตรฐานในระบบ
-                        </p>
+                        <p className="text-muted text-xs">อาชีพมาตรฐานในระบบ</p>
                       </div>
                       {/* Match Score Gauge */}
                       <div className="flex flex-col items-start sm:items-end shrink-0">
@@ -237,7 +244,7 @@ export default function JobsClient({ user }: { user: User }) {
                       <div>
                         <h4 className="text-foreground text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
-                          <span>ทักษะที่จำเป็น:</span>
+                          <span>ทักษะที่ควรมี:</span>
                         </h4>
                         <div className="flex flex-wrap gap-1.5">
                           {parseSkills(job.required_skills).map(
@@ -297,7 +304,8 @@ export default function JobsClient({ user }: { user: User }) {
                           </span>
                         </div>
                         <p className="text-xs text-muted mt-0.5">
-                          อยากลองซ้อมข้ามสายงานหรือตำแหน่งอื่น ๆ ที่ไม่ได้อยู่ใน 3 อันดับแรก กดเพื่อเลือกซ้อมได้ทันที
+                          อยากลองซ้อมข้ามสายงานหรือตำแหน่งอื่น ๆ ที่ไม่ได้อยู่ใน
+                          3 อันดับแรก กดเพื่อเลือกซ้อมได้ทันที
                         </p>
                       </div>
                     </div>
@@ -308,7 +316,9 @@ export default function JobsClient({ user }: { user: User }) {
                       </span>
                       <div
                         className={`w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-300 ${
-                          isOtherJobsOpen ? "rotate-180 bg-primary/10 text-primary" : "text-muted"
+                          isOtherJobsOpen
+                            ? "rotate-180 bg-primary/10 text-primary"
+                            : "text-muted"
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" />
@@ -342,7 +352,8 @@ export default function JobsClient({ user }: { user: User }) {
 
                           {filteredOtherJobs.length === 0 ? (
                             <div className="text-center py-8 text-muted text-sm">
-                              ไม่พบตำแหน่งงานที่ตรงกับ &ldquo;{searchQuery}&rdquo;
+                              ไม่พบตำแหน่งงานที่ตรงกับ &ldquo;{searchQuery}
+                              &rdquo;
                             </div>
                           ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -412,9 +423,7 @@ export default function JobsClient({ user }: { user: User }) {
             </CardHeader>
             <div className="p-4 space-y-4">
               <div className="flex justify-between items-center py-2">
-                <span className="text-sm text-muted">
-                  ประวัติการสัมภาษณ์
-                </span>
+                <span className="text-sm text-muted">ประวัติการสัมภาษณ์</span>
                 <Button
                   size="sm"
                   className="bg-primary/10 text-primary font-bold hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer rounded-xl"
@@ -455,7 +464,8 @@ export default function JobsClient({ user }: { user: User }) {
               </h4>
               <p className="text-muted text-xs leading-relaxed">
                 การซ้อมสัมภาษณ์จะจำลองสถานการณ์จริง <b>5 คำถาม</b> ต่อหนึ่งรอบ
-                ระบบจะประเมินตามโครงสร้าง <b>STAR Method</b> เพื่อให้คำแนะนำที่นำไปปรับใช้ได้จริง
+                ระบบจะประเมินตามโครงสร้าง <b>STAR Method</b>{" "}
+                เพื่อให้คำแนะนำที่นำไปปรับใช้ได้จริง
                 <br />
                 <br />
                 <b>S (Situation)</b>: เล่าบริบทหรือสถานการณ์ที่เคยเจอ

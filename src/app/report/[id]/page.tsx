@@ -52,6 +52,17 @@ export default async function ReportPage({
     redirect("/recruiter");
   }
 
+  let canViewCandidateResume = false;
+  if (!isOwnProfile && report.user_id) {
+    const { data: candidateResume } = await supabase
+      .from("resumes")
+      .select("is_public_profile")
+      .eq("user_id", report.user_id)
+      .maybeSingle();
+
+    canViewCandidateResume = !!candidateResume?.is_public_profile;
+  }
+
   // Fetch chat transcript
   const { data: logs } = await supabase
     .from("interview_logs")
@@ -72,6 +83,7 @@ export default async function ReportPage({
     <ReportClient
       user={user}
       reportId={id as string}
+      jobId={report.interview_sessions?.job_id || null}
       jobTitle={jobTitle}
       reportData={{
         overall_score: report.overall_score || 0,
@@ -84,6 +96,8 @@ export default async function ReportPage({
       isShared={isShared}
       sessionId={report.session_id!}
       difficulty={report.interview_sessions?.difficulty || null}
+      candidateUserId={report.user_id || null}
+      canViewCandidateResume={canViewCandidateResume}
     />
   );
 }

@@ -11,10 +11,13 @@ import {
   AlertTriangle,
   Lightbulb,
   MessageCircle,
+  RotateCcw,
+  FileText,
 } from "lucide-react";
 import DashboardNavbar from "@/components/DashboardNavbar";
 import Footer from "@/components/Footer";
 import ShareSessionAlertDialog from "@/app/report/components/ShareSessionAlertDialog";
+import DifficultyModal from "@/app/jobs/components/DifficultyModal";
 import { toggleInterviewVisibility } from "@/app/actions/consent";
 
 interface ReportData {
@@ -34,6 +37,7 @@ interface Log {
 interface ReportClientProps {
   user: User;
   reportId: string;
+  jobId?: string | null;
   jobTitle: string;
   reportData: ReportData;
   logs: Log[];
@@ -41,10 +45,13 @@ interface ReportClientProps {
   isShared?: boolean;
   sessionId: string;
   difficulty?: string | null;
+  candidateUserId?: string | null;
+  canViewCandidateResume?: boolean;
 }
 
 export default function ReportClient({
   user,
+  jobId,
   jobTitle,
   reportData,
   logs,
@@ -52,11 +59,14 @@ export default function ReportClient({
   isShared = false,
   sessionId,
   difficulty,
+  candidateUserId,
+  canViewCandidateResume = false,
 }: ReportClientProps) {
   const router = useRouter();
   const [isPublic, setIsPublic] = useState(isShared);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isDifficultyModalOpen, setIsDifficultyModalOpen] = useState(false);
 
   const handleToggle = async (val: boolean) => {
     if (val) {
@@ -76,16 +86,23 @@ export default function ReportClient({
     setIsUpdating(false);
   };
 
-  // Parse bullets if AI returns a numbered list or bulleted string
-  const formatList = (text: string) => {
-    return text
+  // Parse bullets if AI returns a numbered list (newline or inline) or bulleted string
+  const formatList = (text: string, textClassName = "text-muted") => {
+    if (!text) return null;
+
+    let normalized = text.trim();
+    if (/(?:^|\s)1\.\s/.test(normalized) && /\s2\.\s/.test(normalized)) {
+      normalized = normalized.replace(/\s+(?=\d+\.\s)/g, "\n");
+    }
+
+    return normalized
       .split("\n")
       .filter((line) => line.trim().length > 0)
       .map((line, idx) => {
-        // Remove starting bullet (- or *) or numbers
-        const cleanLine = line.replace(/^[\s*\-\d\.]+\s*/, "").trim();
+        // Remove starting bullet (-, •, *) or numbers (1., 2.)
+        const cleanLine = line.replace(/^\s*(?:[-•*]|\d+\.)\s*/, "").trim();
         return (
-          <li key={idx} className="text-muted leading-relaxed text-sm">
+          <li key={idx} className={`${textClassName} leading-relaxed text-sm`}>
             {cleanLine}
           </li>
         );
@@ -158,7 +175,7 @@ export default function ReportClient({
           <div className="lg:col-span-1">
             <Card className="bg-surface border border-border shadow-xs p-8 flex flex-col items-center justify-center h-full text-center rounded-2xl">
               <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
-                คะแนนภาพรวม (Overall Score)
+                คะแนนภาพรวม
               </h2>
 
               <div
@@ -170,9 +187,7 @@ export default function ReportClient({
                 >
                   {reportData.overall_score}
                 </span>
-                <span className="text-muted font-bold text-sm mt-1">
-                  / 100
-                </span>
+                <span className="text-muted font-bold text-sm mt-1">/ 100</span>
               </div>
 
               <p className="text-sm text-muted max-w-50 leading-relaxed">
@@ -187,13 +202,11 @@ export default function ReportClient({
             <Card className="bg-surface border border-success/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-success/10 border-b border-success/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <Target className="w-5 h-5 text-success" />
-                <h3 className="font-bold text-success">
-                  จุดแข็งที่พบ (Strengths)
-                </h3>
+                <h3 className="font-bold text-success">จุดแข็งที่พบ</h3>
               </div>
               <div className="p-5">
-                <ul className="space-y-3 list-disc list-inside">
-                  {formatList(reportData.strengths)}
+                <ul className="space-y-2.5 list-disc pl-5">
+                  {formatList(reportData.strengths, "text-muted")}
                 </ul>
               </div>
             </Card>
@@ -202,13 +215,11 @@ export default function ReportClient({
             <Card className="bg-surface border border-warning/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-warning/10 border-b border-warning/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-warning" />
-                <h3 className="font-bold text-warning">
-                  สิ่งที่ควรพัฒนา (Areas for Improvement)
-                </h3>
+                <h3 className="font-bold text-warning">สิ่งที่ควรพัฒนา</h3>
               </div>
               <div className="p-5">
-                <ul className="space-y-3 list-disc list-inside">
-                  {formatList(reportData.weaknesses)}
+                <ul className="space-y-2.5 list-disc pl-5">
+                  {formatList(reportData.weaknesses, "text-muted")}
                 </ul>
               </div>
             </Card>
@@ -217,14 +228,12 @@ export default function ReportClient({
             <Card className="bg-surface border border-primary/30 shadow-xs overflow-hidden rounded-2xl">
               <div className="bg-primary/10 border-b border-primary/20 px-5 py-4 rounded-t-2xl flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-primary" />
-                <h3 className="font-bold text-primary">
-                  คำแนะนำจาก HR AI (Advice)
-                </h3>
+                <h3 className="font-bold text-primary">คำแนะนำจาก AI</h3>
               </div>
               <div className="p-5">
-                <p className="text-foreground leading-relaxed text-sm whitespace-pre-wrap">
-                  {reportData.advice}
-                </p>
+                <ul className="space-y-2.5 list-disc pl-5">
+                  {formatList(reportData.advice, "text-foreground")}
+                </ul>
               </div>
             </Card>
           </div>
@@ -300,14 +309,27 @@ export default function ReportClient({
             {isOwnProfile ? "กลับไปหน้าหางาน" : "กลับหน้า Recruiter"}
           </Button>
 
-          {isOwnProfile && (
+          {isOwnProfile && jobId && (
             <Button
               size="lg"
-              onPress={() => router.push("/jobs")}
-              className="bg-primary hover:bg-primary-hover shadow-xs text-primary-foreground font-semibold flex items-center gap-2 rounded-xl"
+              onPress={() => setIsDifficultyModalOpen(true)}
+              className="bg-primary hover:bg-primary-hover shadow-xs text-primary-foreground font-semibold flex items-center gap-2 rounded-xl cursor-pointer"
             >
-              <Trophy className="w-4 h-4" />
-              ไปดูงานที่ระบบแนะนำ
+              <RotateCcw className="w-4 h-4" />
+              ซ้อมสัมภาษณ์ตำแหน่งนี้อีกครั้ง
+            </Button>
+          )}
+
+          {!isOwnProfile && canViewCandidateResume && candidateUserId && (
+            <Button
+              size="lg"
+              onPress={() =>
+                router.push(`/resume-preview?userId=${candidateUserId}`)
+              }
+              className="bg-primary hover:bg-primary-hover shadow-xs text-primary-foreground font-semibold flex items-center gap-2 rounded-xl cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              ดูเรซูเม่ของผู้สมัคร
             </Button>
           )}
         </div>
@@ -317,6 +339,12 @@ export default function ReportClient({
         isOpen={isShareModalOpen}
         onOpenChange={setIsShareModalOpen}
         onConfirm={handleConfirmShare}
+      />
+
+      <DifficultyModal
+        isOpen={isDifficultyModalOpen}
+        onOpenChange={setIsDifficultyModalOpen}
+        jobId={jobId ?? null}
       />
 
       <Footer />
